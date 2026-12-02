@@ -1,0 +1,20 @@
+{
+  "name": "morning-music",
+  "version": "0.0.1",
+  "description": "A list of music to check out featuring trombone, electronics, and improvisation suggested by Gemini every morning.",
+  "keywords": [
+    "music",
+    "morning",
+    "AI",
+    "trombone",
+    "electronics",
+    "improvisation"
+  ],
+  "license": "MIT",
+  "author": "Westbrook Johnson",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
