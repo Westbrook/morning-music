@@ -1,0 +1,61 @@
+[
+  {
+    "id": "2026-12-03-rage-thormbones-things-in-the-dark",
+    "dateSuggested": "2026-12-03",
+    "track": "things in the dark that ought not to exist",
+    "duration": "20:49",
+    "artist": "RAGE Thormbones",
+    "album": "Breaking Ships",
+    "label": "Tripticks Tapes",
+    "releaseYear": 2024,
+    "hometown": "Los Angeles, CA / Berlin, Germany",
+    "members": [
+      {
+        "name": "Mattie Barbier",
+        "instruments": ["trombone", "extended techniques", "electronics"],
+        "hometown": "Los Angeles, CA"
+      },
+      {
+        "name": "Weston Olencki",
+        "instruments": ["trombone", "preparations", "electronics", "synthesis"],
+        "hometown": "Berlin, Germany"
+      }
+    ],
+    "genres": [
+      "Experimental",
+      "Electroacoustic Improvisation",
+      "Drone",
+      "Noise",
+      "Microtonal",
+      "Avant-Garde Brass"
+    ],
+    "instruments": [
+      "Trombone",
+      "Extended Techniques",
+      "Hand-Built Preparations",
+      "Amplification",
+      "Live Electronics",
+      "Synthesis"
+    ],
+    "sonicTags": [
+      "subterranean",
+      "visceral",
+      "psychoacoustic",
+      "rumbling",
+      "tactile",
+      "long-form"
+    ],
+    "intro": "Two trombones pushed past the threshold of brass into something geological. On this 20-minute opener from Breaking Ships, Mattie Barbier and Weston Olencki use millimeter-scale shifts in airflow, hand-built preparations, close amplification, and electronic processing to turn paired low brass into a breathing, speaker-rattling organism.",
+    "whyListen": "It dissolves the boundary between acoustic trombone and physical-modeling synthesis—you hear beating difference tones, metallic creaks, and subterranean pressure waves that feel less like a jazz horn and more like a ship's hull groaning in deep water.",
+    "artworkUrl": "https://f4.bcbits.com/img/a1714936130_16.jpg",
+    "listenUrls": {
+      "bandcamp": "https://triptickstapes.bandcamp.com/album/breaking-ships",
+      "artistSite": "https://www.ragethormbones.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "3087504689",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=3087504689/size=large/bgcol=111111/linkcol=e85d04/tracklist=true/artwork=small/transparent=true/"
+    }
+  }
+]
