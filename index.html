@@ -325,6 +325,82 @@
       padding: 0.2rem 0.5rem;
     }
 
+    /* Per-entry visceral theme: BEAM SPLITTER — Rough Tongue */
+    .entry--crimson {
+      --entry-accent: #e0533c;
+      --entry-accent-hot: #ff7659;
+      --entry-accent-dim: rgba(224, 83, 60, 0.14);
+      border-left-color: var(--entry-accent);
+    }
+
+    .entry--crimson .entry-date,
+    .entry--crimson .artist-name,
+    .entry--crimson .why-listen .label {
+      color: var(--entry-accent-hot);
+    }
+
+    .entry--crimson .why-listen {
+      background: var(--entry-accent-dim);
+      border-left-color: var(--entry-accent);
+    }
+
+    .entry--crimson .btn-link {
+      background: var(--entry-accent);
+    }
+
+    .entry--crimson .btn-link:hover {
+      background: var(--entry-accent-hot);
+    }
+
+    .entry--crimson .btn-link.secondary {
+      background: transparent;
+    }
+
+    .entry--crimson .btn-link.secondary:hover {
+      border-color: var(--entry-accent);
+      color: var(--entry-accent-hot);
+    }
+
+    .vinyl-side-cue {
+      border: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(224, 83, 60, 0.1), transparent 70%);
+      padding: 0.75rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .vinyl-side-cue .cue-label {
+      color: var(--entry-accent-hot);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.66rem;
+    }
+
+    .vinyl-side-cue .cue-poem {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .pulse-bar {
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--entry-accent), transparent 35%, var(--entry-accent-hot) 60%, transparent);
+      background-size: 200% 100%;
+      animation: breath-sweep 7s ease-in-out infinite;
+    }
+
+    @keyframes breath-sweep {
+      0%, 100% { background-position: 0% 50%; opacity: 0.55; }
+      50% { background-position: 100% 50%; opacity: 1; }
+    }
+
     footer {
       margin-top: 4rem;
       padding-top: 1.25rem;
@@ -350,6 +426,95 @@
 
     <main id="feed" class="feed">
       <!-- NEW ENTRIES PREPENDED HERE -->
+
+      <article class="entry entry--crimson" id="2026-12-04-beam-splitter-sweet-nothings" data-date="2026-12-04">
+        <div class="entry-header">
+          <span class="entry-date">2026-12-04 // ENTRY 002</span>
+          <span>22:15 · BERLIN (TRONDHEIM / CHICAGO)</span>
+        </div>
+        <div class="pulse-bar" aria-hidden="true"></div>
+
+        <div class="entry-grid">
+          <div class="entry-visual">
+            <div class="artwork-wrap">
+              <img
+                src="https://f4.bcbits.com/img/a1001535514_16.jpg"
+                alt="Rough Tongue album artwork by BEAM SPLITTER"
+                loading="lazy"
+              >
+            </div>
+            <div class="artwork-caption">
+              <strong>Rough Tongue</strong>
+              <span>Corvo Records (core 013) · 2017</span>
+              <span>Recorded live · 2016</span>
+              <span>Format: Vinyl LP / Digital</span>
+            </div>
+          </div>
+
+          <div class="entry-body">
+            <div class="track-meta">
+              <div class="artist-name">BEAM SPLITTER</div>
+              <h2 class="track-title">Sweet Nothings</h2>
+              <div class="album-line">Side B of <em>Rough Tongue</em> (2017) · Corvo Records</div>
+            </div>
+
+            <p class="intro">
+              On the 22-minute Side B centerpiece of their debut LP <em>Rough Tongue</em>, Norwegian trombonist Henrik Munkeby Nørstebø and Taiwanese-American vocalist Audrey Chen lock into a ferocious, hyper-intimate duet. Captured live in 2016 with close amplification and raw analog electronics, trombone and voice stop behaving like separate instruments and fuse into a single scarred, breathing nervous system.
+            </p>
+
+            <div class="vinyl-side-cue">
+              <span class="cue-label">LP Architecture · Side A (10 vignettes) → Side B (22:15)</span>
+              <span class="cue-poem">“Smoke, flames, and strange music, hummed and made of honey” — then the room collapses into <strong>Sweet Nothings</strong>.</span>
+            </div>
+
+            <div class="why-listen">
+              <span class="label">Why this hits</span>
+              Where solo brass can feel architectural, Beam Splitter makes it anatomical: you hear wet glottal clicks, split-tone brass multiphonics, and crackling mic proximity colliding so tightly that you lose track of which sound is lung, which is slide, and which is circuit.
+            </div>
+
+            <div class="musicians">
+              <div class="musician">
+                <div class="musician-name">Henrik Munkeby Nørstebø</div>
+                <div class="musician-role">Trombone, close amplification, analog electronics · Trondheim / Berlin</div>
+              </div>
+              <div class="musician">
+                <div class="musician-name">Audrey Chen</div>
+                <div class="musician-role">Voice, close amplification, analog electronics · Chicago / Berlin</div>
+              </div>
+            </div>
+
+            <div class="player-block">
+              <iframe
+                style="height: 240px;"
+                src="https://bandcamp.com/EmbeddedPlayer/album=1079422106/size=large/bgcol=111111/linkcol=e0533c/tracklist=true/artwork=small/transparent=true/"
+                seamless
+                title="BEAM SPLITTER - Rough Tongue on Bandcamp"
+              >
+                <a href="https://corvorecords.bandcamp.com/album/rough-tongue">Rough Tongue by BEAM SPLITTER</a>
+              </iframe>
+            </div>
+
+            <div class="links-row">
+              <a class="btn-link" href="https://corvorecords.bandcamp.com/album/rough-tongue" target="_blank" rel="noopener noreferrer">
+                Listen on Bandcamp ↗
+              </a>
+              <a class="btn-link secondary" href="https://beamsplitter.org/" target="_blank" rel="noopener noreferrer">
+                BEAM SPLITTER Site ↗
+              </a>
+            </div>
+
+            <div class="tags">
+              <span class="tag">Electroacoustic Improvisation</span>
+              <span class="tag">Free Improvisation</span>
+              <span class="tag">Avant-Garde Brass</span>
+              <span class="tag">Extended Vocal Technique</span>
+              <span class="tag">Close Amplification</span>
+              <span class="tag">Analog Electronics</span>
+              <span class="tag">Live Recording</span>
+            </div>
+          </div>
+        </div>
+      </article>
 
       <article class="entry" id="2026-12-03-rage-thormbones-things-in-the-dark" data-date="2026-12-03">
         <div class="entry-header">

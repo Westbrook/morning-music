@@ -1,5 +1,68 @@
 [
   {
+    "id": "2026-12-04-beam-splitter-sweet-nothings",
+    "dateSuggested": "2026-12-04",
+    "track": "Sweet Nothings",
+    "duration": "22:15",
+    "artist": "BEAM SPLITTER",
+    "album": "Rough Tongue",
+    "catalogNumber": "core 013",
+    "label": "Corvo Records",
+    "releaseYear": 2017,
+    "releaseDate": "2017-12-19",
+    "recordingDate": "2016 (live concerts)",
+    "hometown": "Berlin, Germany (Trondheim, Norway / Chicago, IL)",
+    "members": [
+      {
+        "name": "Henrik Munkeby Nørstebø",
+        "instruments": ["trombone", "close amplification", "extended techniques", "analog electronics"],
+        "hometown": "Trondheim, Norway / Berlin, Germany"
+      },
+      {
+        "name": "Audrey Chen",
+        "instruments": ["voice", "close amplification", "extended vocal techniques", "analog electronics"],
+        "hometown": "Chicago, IL / Berlin, Germany"
+      }
+    ],
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Free Improvisation",
+      "Experimental",
+      "Avant-Garde Brass",
+      "Extended Vocal Technique",
+      "Noise"
+    ],
+    "instruments": [
+      "Trombone",
+      "Voice",
+      "Close Amplification",
+      "Analog Electronics",
+      "Extended Techniques",
+      "Feedback"
+    ],
+    "sonicTags": [
+      "visceral",
+      "corporeal",
+      "intimate",
+      "raw",
+      "breath-driven",
+      "friction",
+      "long-form"
+    ],
+    "intro": "On the 22-minute Side B centerpiece of their debut LP Rough Tongue, Norwegian trombonist Henrik Munkeby Nørstebø and Taiwanese-American vocalist Audrey Chen lock into a ferocious, hyper-intimate duet. Captured live in 2016 with close amplification and raw analog electronics, trombone and voice stop behaving like separate instruments and fuse into a single scarred, breathing nervous system.",
+    "whyListen": "Where solo brass can feel architectural, Beam Splitter makes it anatomical: you hear wet glottal clicks, split-tone brass multiphonics, and crackling mic proximity colliding so tightly that you lose track of which sound is lung, which is slide, and which is circuit.",
+    "artworkUrl": "https://f4.bcbits.com/img/a1001535514_16.jpg",
+    "listenUrls": {
+      "bandcamp": "https://corvorecords.bandcamp.com/album/rough-tongue",
+      "artistSite": "https://beamsplitter.org/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "1079422106",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=1079422106/size=large/bgcol=111111/linkcol=e0533c/tracklist=true/artwork=small/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-03-rage-thormbones-things-in-the-dark",
     "dateSuggested": "2026-12-03",
     "track": "things in the dark that ought not to exist",
