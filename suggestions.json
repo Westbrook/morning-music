@@ -1,5 +1,73 @@
 [
   {
+    "id": "2026-12-05-kalia-vandever-recollections-from-shore",
+    "dateSuggested": "2026-12-05",
+    "track": "Recollections From Shore",
+    "duration": "3:53",
+    "artist": "Kalia Vandever",
+    "album": "We Fell in Turn",
+    "catalogNumber": "AKP016",
+    "label": "AKP Recordings",
+    "releaseYear": 2023,
+    "releaseDate": "2023-03-31",
+    "recordingDate": "2022 (three-day session at Koda Sound, upstate New York)",
+    "hometown": "Brooklyn, NY (originally Los Angeles, CA)",
+    "members": [
+      {
+        "name": "Kalia Vandever",
+        "instruments": [
+          "trombone",
+          "effects pedals",
+          "delay",
+          "looping",
+          "voice",
+          "electronics"
+        ],
+        "hometown": "Brooklyn, NY"
+      }
+    ],
+    "credits": {
+      "artworkAndLayout": "Francie Chang",
+      "photography": "Bao Ngo"
+    },
+    "genres": [
+      "Ambient Jazz",
+      "Electroacoustic Improvisation",
+      "Solo Brass",
+      "Minimalism",
+      "Experimental",
+      "Avant-Garde Jazz"
+    ],
+    "instruments": [
+      "Trombone",
+      "Effects Pedals",
+      "Delay & Looping",
+      "Voice",
+      "Breath"
+    ],
+    "sonicTags": [
+      "tidal",
+      "liminal",
+      "hypnotic",
+      "sparse",
+      "nocturnal",
+      "meditative",
+      "resonant"
+    ],
+    "intro": "Recorded over three solitary days at Koda Sound in upstate New York, Kalia Vandever opens her debut solo LP We Fell in Turn by turning the trombone into a tide pool of memory. Using subtle delay pedals, looping, and ghostly vocal breath, she stretches single improvised brass phrases until they blur into warm, salt-washed ambient horizons.",
+    "whyListen": "After the geological rumble of RAGE Thormbones and the raw anatomical friction of Beam Splitter, Vandever reveals the opposite pole of electroacoustic trombone: radical stillness. Each slide inflection hangs in suspended decay, hovering in the hypnagogic space between waking and dreaming.",
+    "artworkUrl": "https://f4.bcbits.com/img/a2577417450_16.jpg",
+    "listenUrls": {
+      "bandcamp": "https://kaliavandever.bandcamp.com/album/we-fell-in-turn",
+      "artistSite": "https://www.kaliavandever.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "837343015",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=837343015/size=large/bgcol=111111/linkcol=4a9ebb/tracklist=true/artwork=small/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-04-beam-splitter-sweet-nothings",
     "dateSuggested": "2026-12-04",
     "track": "Sweet Nothings",
