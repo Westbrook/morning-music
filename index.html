@@ -480,6 +480,102 @@
       letter-spacing: 0.01em;
     }
 
+    /* Per-entry visceral theme: Machinefabriek & Hilary Jeffery — The Hilary Jeffery Tape */
+    .entry--cassette {
+      --entry-accent: #ff6b1a;
+      --entry-accent-hot: #ff9248;
+      --entry-accent-dim: rgba(255, 107, 26, 0.13);
+      border-left-color: var(--entry-accent);
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 107, 26, 0.022) 0px,
+          rgba(255, 107, 26, 0.022) 1px,
+          transparent 1px,
+          transparent 6px
+        ),
+        var(--surface);
+    }
+
+    .entry--cassette .entry-date,
+    .entry--cassette .artist-name,
+    .entry--cassette .why-listen .label {
+      color: var(--entry-accent-hot);
+    }
+
+    .entry--cassette .why-listen {
+      background: var(--entry-accent-dim);
+      border-left-color: var(--entry-accent);
+    }
+
+    .entry--cassette .btn-link {
+      background: var(--entry-accent);
+    }
+
+    .entry--cassette .btn-link:hover {
+      background: var(--entry-accent-hot);
+    }
+
+    .entry--cassette .btn-link.secondary {
+      background: transparent;
+    }
+
+    .entry--cassette .btn-link.secondary:hover {
+      border-color: var(--entry-accent);
+      color: var(--entry-accent-hot);
+    }
+
+    .tape-reel-bar {
+      height: 3px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--entry-accent) 0px,
+        var(--entry-accent) 14px,
+        transparent 14px,
+        transparent 22px,
+        var(--entry-accent-hot) 22px,
+        var(--entry-accent-hot) 26px,
+        transparent 26px,
+        transparent 38px
+      );
+      background-size: 190px 100%;
+      animation: tape-transport 9s linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes tape-transport {
+      0% { background-position: 0 0; }
+      100% { background-position: 190px 0; }
+    }
+
+    .cassette-cue {
+      border: 1px dashed rgba(255, 107, 26, 0.45);
+      background: linear-gradient(95deg, rgba(255, 107, 26, 0.11), rgba(140, 82, 42, 0.06) 60%, transparent);
+      padding: 0.75rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .cassette-cue .cue-label {
+      color: var(--entry-accent-hot);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.66rem;
+    }
+
+    .cassette-cue .cue-stamp {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
     footer {
       margin-top: 4rem;
       padding-top: 1.25rem;
@@ -505,6 +601,98 @@
 
     <main id="feed" class="feed">
       <!-- NEW ENTRIES PREPENDED HERE -->
+
+      <article class="entry entry--cassette" id="2026-12-06-machinefabriek-hilary-jeffery-hilary" data-date="2026-12-06">
+        <div class="entry-header">
+          <span class="entry-date">2026-12-06 // ENTRY 004</span>
+          <span>05:16 · ROTTERDAM / BERLIN</span>
+        </div>
+        <div class="tape-reel-bar" aria-hidden="true"></div>
+
+        <div class="entry-grid">
+          <div class="entry-visual">
+            <div class="artwork-wrap">
+              <img
+                src="https://f4.bcbits.com/img/a0089710636_16.jpg"
+                alt="Dubbeltjes album artwork by Machinefabriek featuring The Hilary Jeffery Tape"
+                loading="lazy"
+              >
+            </div>
+            <div class="artwork-caption">
+              <strong>The Hilary Jeffery Tape</strong>
+              <span>Compiled on <em>Dubbeltjes</em> (Zoharum · 2014)</span>
+              <span>Orig. 100 Orange C10 Cassettes · 2010</span>
+              <span>Track 3: "Hilary" · Track 4: "Jeffery"</span>
+            </div>
+          </div>
+
+          <div class="entry-body">
+            <div class="track-meta">
+              <div class="artist-name">Machinefabriek &amp; Hilary Jeffery</div>
+              <h2 class="track-title">Hilary</h2>
+              <div class="album-line">Side A of <em>The Hilary Jeffery Tape</em> (2010) · Archived on <em>Dubbeltjes</em> (Zoharum)</div>
+            </div>
+
+            <p class="intro">
+              Originally issued in August 2010 as a run of 100 bright orange C10 cassettes in hand-stamped brown carton sleeves, <em>The Hilary Jeffery Tape</em> pairs Dutch sound artist Rutger Zuydervelt (Machinefabriek) with British-born, Berlin-based trombonist Hilary Jeffery—known for his microtonal low-brass work and custom "tromboscillator" setups. On Side A's <em>Hilary</em>, Jeffery's improvised trombone phrases are stretched, layered, and dissolved through Zuydervelt's granular electronics into a smoldering, fog-bound horizon.
+            </p>
+
+            <div class="cassette-cue">
+              <span class="cue-label">Artifact · C10 Orange Cassette (Side A 05:16 / Side B 04:43)</span>
+              <span class="cue-stamp">Stamped carton sleeve, magnetic hiss, and microtonal low brass — select Track 3 ("Hilary") in the Dubbeltjes player below.</span>
+            </div>
+
+            <div class="why-listen">
+              <span class="label">Why this hits</span>
+              It bridges live brass improvisation and tactile tape-era sound design: instead of treating electronics as an effect pedal on top of the horn, Zuydervelt sculpts Jeffery's breath and overtones into a slow-moving, cinematic architecture where acoustic brass and magnetic hiss become indistinguishable.
+            </div>
+
+            <div class="musicians">
+              <div class="musician">
+                <div class="musician-name">Hilary Jeffery</div>
+                <div class="musician-role">Trombone, extended brass techniques, improvisation · Berlin / UK</div>
+              </div>
+              <div class="musician">
+                <div class="musician-name">Rutger Zuydervelt (Machinefabriek)</div>
+                <div class="musician-role">Electronics, tape manipulation, electroacoustic processing · Rotterdam</div>
+              </div>
+            </div>
+
+            <div class="player-block">
+              <iframe
+                style="height: 240px;"
+                src="https://bandcamp.com/EmbeddedPlayer/album=3296427177/size=large/bgcol=111111/linkcol=ff6b1a/tracklist=true/artwork=small/transparent=true/"
+                seamless
+                title="Machinefabriek - Dubbeltjes (featuring The Hilary Jeffery Tape) on Bandcamp"
+              >
+                <a href="https://machinefabriek.bandcamp.com/album/dubbeltjes">Dubbeltjes by Machinefabriek</a>
+              </iframe>
+            </div>
+
+            <div class="links-row">
+              <a class="btn-link" href="https://machinefabriek.bandcamp.com/album/dubbeltjes" target="_blank" rel="noopener noreferrer">
+                Listen on Bandcamp ↗
+              </a>
+              <a class="btn-link secondary" href="https://hiljef.com/" target="_blank" rel="noopener noreferrer">
+                Hilary Jeffery Site ↗
+              </a>
+              <a class="btn-link secondary" href="https://www.machinefabriek.nu/" target="_blank" rel="noopener noreferrer">
+                Machinefabriek Site ↗
+              </a>
+            </div>
+
+            <div class="tags">
+              <span class="tag">Electroacoustic</span>
+              <span class="tag">Ambient Drone</span>
+              <span class="tag">Improvised Brass</span>
+              <span class="tag">Tape Music</span>
+              <span class="tag">Microtonal</span>
+              <span class="tag">Minimalism</span>
+              <span class="tag">C10 Cassette</span>
+            </div>
+          </div>
+        </div>
+      </article>
 
       <article class="entry entry--pelagic" id="2026-12-05-kalia-vandever-recollections-from-shore" data-date="2026-12-05">
         <div class="entry-header">

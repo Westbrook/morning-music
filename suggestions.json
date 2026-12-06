@@ -1,5 +1,78 @@
 [
   {
+    "id": "2026-12-06-machinefabriek-hilary-jeffery-hilary",
+    "dateSuggested": "2026-12-06",
+    "track": "Hilary",
+    "duration": "5:16",
+    "artist": "Machinefabriek & Hilary Jeffery",
+    "album": "The Hilary Jeffery Tape (compiled on Dubbeltjes)",
+    "catalogNumber": "ZOHAR 066-2 (Dubbeltjes) / Self-released C10 (2010)",
+    "label": "Machinefabriek / Zoharum",
+    "releaseYear": 2010,
+    "releaseDate": "2010-08-01",
+    "reissueDate": "2014-02-01",
+    "recordingDate": "2010",
+    "hometown": "Rotterdam, Netherlands / Berlin, Germany (UK)",
+    "members": [
+      {
+        "name": "Hilary Jeffery",
+        "instruments": [
+          "trombone",
+          "extended brass techniques",
+          "improvisation"
+        ],
+        "hometown": "Berlin, Germany (originally UK)"
+      },
+      {
+        "name": "Rutger Zuydervelt (Machinefabriek)",
+        "instruments": [
+          "electronics",
+          "tape manipulation",
+          "electroacoustic processing",
+          "composition"
+        ],
+        "hometown": "Rotterdam, Netherlands"
+      }
+    ],
+    "genres": [
+      "Electroacoustic",
+      "Ambient Drone",
+      "Experimental",
+      "Improvised Brass",
+      "Tape Music",
+      "Minimalism"
+    ],
+    "instruments": [
+      "Trombone",
+      "Electronics",
+      "Tape Manipulation",
+      "Electroacoustic Processing",
+      "Microtonal Brass"
+    ],
+    "sonicTags": [
+      "cinematic",
+      "magnetic",
+      "smoldering",
+      "microtonal",
+      "hazy",
+      "cassette-warmth",
+      "slow-burn"
+    ],
+    "intro": "Originally issued in August 2010 as a run of 100 bright orange C10 cassettes in hand-stamped brown carton sleeves, The Hilary Jeffery Tape pairs Dutch sound artist Rutger Zuydervelt (Machinefabriek) with British-born, Berlin-based trombonist Hilary Jeffery—known for his microtonal low-brass work and custom 'tromboscillator' setups. On Side A's 'Hilary', Jeffery's improvised trombone phrases are stretched, layered, and dissolved through Zuydervelt's granular electronics into a smoldering, fog-bound horizon.",
+    "whyListen": "It bridges live brass improvisation and tactile tape-era sound design: instead of treating electronics as an effect pedal on top of the horn, Zuydervelt sculpts Jeffery's breath and overtones into a slow-moving, cinematic architecture where acoustic brass and magnetic hiss become indistinguishable.",
+    "artworkUrl": "https://f4.bcbits.com/img/a0089710636_16.jpg",
+    "listenUrls": {
+      "bandcamp": "https://machinefabriek.bandcamp.com/album/dubbeltjes",
+      "artistSite": "https://hiljef.com/",
+      "collaboratorSite": "https://www.machinefabriek.nu/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "3296427177",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=3296427177/size=large/bgcol=111111/linkcol=ff6b1a/tracklist=true/artwork=small/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-05-kalia-vandever-recollections-from-shore",
     "dateSuggested": "2026-12-05",
     "track": "Recollections From Shore",
