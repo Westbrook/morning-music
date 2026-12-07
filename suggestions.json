@@ -1,5 +1,72 @@
 [
   {
+    "id": "2026-12-07-maria-bertel-sci-fi",
+    "dateSuggested": "2026-12-07",
+    "track": "Sci-fi",
+    "duration": "7:06",
+    "artist": "Maria Bertel",
+    "album": "Monophonic",
+    "label": "Relative Pitch Records",
+    "releaseYear": 2024,
+    "releaseDate": "2024-05-24",
+    "hometown": "Copenhagen, Denmark",
+    "members": [
+      {
+        "name": "Maria Bertel",
+        "instruments": [
+          "amplified trombone",
+          "electronics",
+          "extended brass techniques",
+          "circular breathing",
+          "improvisation"
+        ],
+        "hometown": "Copenhagen, Denmark"
+      }
+    ],
+    "credits": {
+      "recordedBy": "P.O. Jørgensen",
+      "mixedBy": "Ingo Krauss",
+      "masteredBy": "Stephan Mathieu",
+      "coverArt": "Signe Lubnov"
+    },
+    "genres": [
+      "Electroacoustic",
+      "Avant-Garde Brass",
+      "Noise",
+      "Drone",
+      "Free Improvisation",
+      "Experimental"
+    ],
+    "instruments": [
+      "Amplified Trombone",
+      "Electronics",
+      "Feedback",
+      "Circular Breathing",
+      "Extended Techniques"
+    ],
+    "sonicTags": [
+      "microscopic",
+      "overdriven",
+      "sci-fi",
+      "metallic",
+      "monolithic",
+      "hypnotic",
+      "physical"
+    ],
+    "intro": "Best known as the brass engine of Copenhagen's ferocious noise-improv quartet Selvhenter, Danish trombonist Maria Bertel treats amplification as a magnifying glass on her solo Relative Pitch album Monophonic. Opening with the 7-minute 'Sci-fi', she pushes mouthpiece buzz, shifting harmonics, valve clicks, and circular-breathed multiphonics through high-gain electronics until a single acoustic horn mutates into a swarming, alien transmission.",
+    "whyListen": "Mastered by electroacoustic wizard Stephan Mathieu, 'Sci-fi' turns the trombone inside out—exposing the normally inaudible micro-acoustics of breath, spit, and vibrating metal at towering, sci-fi scale without ever losing the raw physicality of live improvisation.",
+    "artworkUrl": "https://f4.bcbits.com/img/a1340235803_16.jpg",
+    "listenUrls": {
+      "bandcamp": "https://relativepitchrecords.bandcamp.com/album/monophonic",
+      "labelSite": "https://relativepitchrecords.bandcamp.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "2338561617",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=2338561617/size=large/bgcol=111111/linkcol=c6f432/tracklist=true/artwork=small/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-06-machinefabriek-hilary-jeffery-hilary",
     "dateSuggested": "2026-12-06",
     "track": "Hilary",

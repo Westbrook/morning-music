@@ -576,6 +576,99 @@
       letter-spacing: 0.01em;
     }
 
+    /* Per-entry visceral theme: Maria Bertel — Monophonic */
+    .entry--monophonic {
+      --entry-accent: #c6f432;
+      --entry-accent-hot: #e2ff70;
+      --entry-accent-dim: rgba(198, 244, 50, 0.11);
+      border-left-color: var(--entry-accent);
+      background:
+        linear-gradient(90deg, rgba(198, 244, 50, 0.025) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(198, 244, 50, 0.025) 1px, transparent 1px),
+        var(--surface);
+      background-size: 28px 28px;
+    }
+
+    .entry--monophonic .entry-date,
+    .entry--monophonic .artist-name,
+    .entry--monophonic .why-listen .label {
+      color: var(--entry-accent-hot);
+    }
+
+    .entry--monophonic .why-listen {
+      background: var(--entry-accent-dim);
+      border-left-color: var(--entry-accent);
+    }
+
+    .entry--monophonic .btn-link {
+      background: var(--entry-accent);
+      color: #0b0a09;
+    }
+
+    .entry--monophonic .btn-link:hover {
+      background: var(--entry-accent-hot);
+    }
+
+    .entry--monophonic .btn-link.secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .entry--monophonic .btn-link.secondary:hover {
+      border-color: var(--entry-accent);
+      color: var(--entry-accent-hot);
+    }
+
+    .amp-signal-bar {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(198, 244, 50, 0.25) 20%,
+        var(--entry-accent) 48%,
+        var(--entry-accent-hot) 50%,
+        var(--entry-accent) 52%,
+        rgba(198, 244, 50, 0.25) 80%,
+        transparent 100%
+      );
+      background-size: 220% 100%;
+      animation: signal-sweep 5.5s ease-in-out infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes signal-sweep {
+      0%, 100% { background-position: 0% 50%; opacity: 0.55; }
+      50% { background-position: 100% 50%; opacity: 1; }
+    }
+
+    .monophonic-cue {
+      border: 1px solid rgba(198, 244, 50, 0.32);
+      background: linear-gradient(100deg, rgba(198, 244, 50, 0.09), rgba(198, 244, 50, 0.02) 65%, transparent);
+      padding: 0.75rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .monophonic-cue .cue-label {
+      color: var(--entry-accent-hot);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.66rem;
+    }
+
+    .monophonic-cue .cue-readout {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
     footer {
       margin-top: 4rem;
       padding-top: 1.25rem;
@@ -601,6 +694,91 @@
 
     <main id="feed" class="feed">
       <!-- NEW ENTRIES PREPENDED HERE -->
+
+      <article class="entry entry--monophonic" id="2026-12-07-maria-bertel-sci-fi" data-date="2026-12-07">
+        <div class="entry-header">
+          <span class="entry-date">2026-12-07 // ENTRY 005</span>
+          <span>07:06 · COPENHAGEN, DENMARK</span>
+        </div>
+        <div class="amp-signal-bar" aria-hidden="true"></div>
+
+        <div class="entry-grid">
+          <div class="entry-visual">
+            <div class="artwork-wrap">
+              <img
+                src="https://f4.bcbits.com/img/a1340235803_16.jpg"
+                alt="Monophonic album artwork by Signe Lubnov for Maria Bertel"
+                loading="lazy"
+              >
+            </div>
+            <div class="artwork-caption">
+              <strong>Monophonic</strong>
+              <span>Relative Pitch Records · 2024</span>
+              <span>Rec: P.O. Jørgensen · Master: Stephan Mathieu</span>
+              <span>Cover Art: Signe Lubnov</span>
+            </div>
+          </div>
+
+          <div class="entry-body">
+            <div class="track-meta">
+              <div class="artist-name">Maria Bertel</div>
+              <h2 class="track-title">Sci-fi</h2>
+              <div class="album-line">Opener of <em>Monophonic</em> (2024) · Relative Pitch Records</div>
+            </div>
+
+            <p class="intro">
+              Best known as the brass engine of Copenhagen's ferocious noise-improv quartet Selvhenter, Danish trombonist Maria Bertel treats amplification as a magnifying glass on her solo Relative Pitch album <em>Monophonic</em>. Opening with the 7-minute <em>Sci-fi</em>, she pushes mouthpiece buzz, shifting harmonics, valve clicks, and circular-breathed multiphonics through high-gain electronics until a single acoustic horn mutates into a swarming, alien transmission.
+            </p>
+
+            <div class="monophonic-cue">
+              <span class="cue-label">Signal Chain · Amplified Trombone &rarr; Microscopic Gain</span>
+              <span class="cue-readout">Breath, spit, and vibrating brass magnified to monolithic scale — one player, one horn, zero safety net.</span>
+            </div>
+
+            <div class="why-listen">
+              <span class="label">Why this hits</span>
+              Mastered by electroacoustic wizard Stephan Mathieu, <em>Sci-fi</em> turns the trombone inside out—exposing the normally inaudible micro-acoustics of breath, metal, and overdriven resonance at towering, sci-fi scale without ever losing the raw physicality of live improvisation.
+            </div>
+
+            <div class="musicians">
+              <div class="musician">
+                <div class="musician-name">Maria Bertel</div>
+                <div class="musician-role">Amplified trombone, electronics, circular breathing, extended techniques · Copenhagen</div>
+              </div>
+            </div>
+
+            <div class="player-block">
+              <iframe
+                style="height: 240px;"
+                src="https://bandcamp.com/EmbeddedPlayer/album=2338561617/size=large/bgcol=111111/linkcol=c6f432/tracklist=true/artwork=small/transparent=true/"
+                seamless
+                title="Maria Bertel - Monophonic (featuring Sci-fi) on Bandcamp"
+              >
+                <a href="https://relativepitchrecords.bandcamp.com/album/monophonic">Monophonic by Maria Bertel</a>
+              </iframe>
+            </div>
+
+            <div class="links-row">
+              <a class="btn-link" href="https://relativepitchrecords.bandcamp.com/album/monophonic" target="_blank" rel="noopener noreferrer">
+                Listen on Bandcamp ↗
+              </a>
+              <a class="btn-link secondary" href="https://relativepitchrecords.bandcamp.com/" target="_blank" rel="noopener noreferrer">
+                Relative Pitch Records ↗
+              </a>
+            </div>
+
+            <div class="tags">
+              <span class="tag">Electroacoustic</span>
+              <span class="tag">Avant-Garde Brass</span>
+              <span class="tag">Noise</span>
+              <span class="tag">Drone</span>
+              <span class="tag">Free Improvisation</span>
+              <span class="tag">Amplified Trombone</span>
+              <span class="tag">Circular Breathing</span>
+            </div>
+          </div>
+        </div>
+      </article>
 
       <article class="entry entry--cassette" id="2026-12-06-machinefabriek-hilary-jeffery-hilary" data-date="2026-12-06">
         <div class="entry-header">
