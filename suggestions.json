@@ -1,5 +1,110 @@
 [
   {
+    "id": "2026-12-08-gianluca-petrella-cosmic-renaissance-unknown-dimension",
+    "dateSuggested": "2026-12-08",
+    "track": "Unknown Dimension",
+    "duration": "5:08",
+    "artist": "Gianluca Petrella & Cosmic Renaissance",
+    "album": "Universal Language",
+    "catalogNumber": "SCLP 513 / SCCD 513",
+    "label": "Schema Records",
+    "releaseYear": 2022,
+    "releaseDate": "2022-10-14",
+    "hometown": "Bari / Milan, Italy",
+    "members": [
+      {
+        "name": "Gianluca Petrella",
+        "instruments": [
+          "trombone",
+          "synthesizer",
+          "electronics",
+          "sounds",
+          "production",
+          "arrangements",
+          "improvisation"
+        ],
+        "hometown": "Bari / Florence, Italy"
+      },
+      {
+        "name": "Mirco Rubegni",
+        "instruments": [
+          "trumpet",
+          "improvisation"
+        ],
+        "hometown": "Italy"
+      },
+      {
+        "name": "Riccardo Di Vinci",
+        "instruments": [
+          "electric bass",
+          "double bass"
+        ],
+        "hometown": "Italy"
+      },
+      {
+        "name": "Simone Padovani",
+        "instruments": [
+          "percussion"
+        ],
+        "hometown": "Italy"
+      },
+      {
+        "name": "Federico Scettri",
+        "instruments": [
+          "drums",
+          "sampler",
+          "laptop"
+        ],
+        "hometown": "Italy"
+      }
+    ],
+    "credits": {
+      "artwork": "V3rbo",
+      "layout": "Eugenio Crippa",
+      "photography": "Roberto Manzi"
+    },
+    "genres": [
+      "Afro-Futurist Jazz",
+      "Nu-Jazz",
+      "Electronic Jazz",
+      "Cosmic Jazz",
+      "Spiritual Jazz",
+      "Improvisation"
+    ],
+    "instruments": [
+      "Trombone",
+      "Synthesizer",
+      "Electronics",
+      "Trumpet",
+      "Electric Bass",
+      "Double Bass",
+      "Percussion",
+      "Drums",
+      "Sampler"
+    ],
+    "sonicTags": [
+      "cosmic",
+      "kinetic",
+      "afro-futurist",
+      "polyrhythmic",
+      "groove-driven",
+      "expansive",
+      "electrifying"
+    ],
+    "intro": "Pivoting sharply from solitary noise and subterranean drone into kinetic Afro-futurist propulsion, Italian trombonist and producer Gianluca Petrella opens Universal Language with a five-minute launch sequence. Leading his five-piece Cosmic Renaissance collective, Petrella threads fiery, effects-laced trombone improvisation through analog synthesizers, interlocking percussion, and live-sampled drums until Sun Ra's cosmic jazz lineage collides head-on with Milanese electronic club culture.",
+    "whyListen": "Petrella refuses to choose between virtuoso jazz horn playing and full-bodied electronic production: his trombone darts in and out of billowing synth pads, trumpet counter-lines, and elastic bass grooves with a joyful, swaggering urgency that shakes the catalog awake.",
+    "artworkUrl": "https://f4.bcbits.com/img/a0059786817_16.jpg",
+    "listenUrls": {
+      "bandcamp": "https://cosmicrenaissance.bandcamp.com/album/universal-language",
+      "physicalEdition": "https://gianlucapetrella.bandcamp.com/album/cosmic-renaissance-universal-language"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "551930569",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=551930569/size=large/bgcol=111111/linkcol=c855ff/tracklist=true/artwork=small/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-07-maria-bertel-sci-fi",
     "dateSuggested": "2026-12-07",
     "track": "Sci-fi",

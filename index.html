@@ -669,6 +669,99 @@
       letter-spacing: 0.01em;
     }
 
+    /* Per-entry visceral theme: Gianluca Petrella & Cosmic Renaissance — Universal Language */
+    .entry--cosmic {
+      --entry-accent: #c855ff;
+      --entry-accent-hot: #e394ff;
+      --entry-accent-gold: #f5c249;
+      --entry-accent-dim: rgba(200, 85, 255, 0.12);
+      border-left-color: var(--entry-accent);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(200, 85, 255, 0.1), transparent 44%),
+        radial-gradient(circle at 14% 88%, rgba(245, 194, 73, 0.06), transparent 40%),
+        var(--surface);
+    }
+
+    .entry--cosmic .entry-date,
+    .entry--cosmic .artist-name,
+    .entry--cosmic .why-listen .label {
+      color: var(--entry-accent-hot);
+    }
+
+    .entry--cosmic .why-listen {
+      background: var(--entry-accent-dim);
+      border-left-color: var(--entry-accent);
+    }
+
+    .entry--cosmic .btn-link {
+      background: var(--entry-accent);
+      color: #0b0a09;
+    }
+
+    .entry--cosmic .btn-link:hover {
+      background: var(--entry-accent-hot);
+    }
+
+    .entry--cosmic .btn-link.secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .entry--cosmic .btn-link.secondary:hover {
+      border-color: var(--entry-accent);
+      color: var(--entry-accent-hot);
+    }
+
+    .orbital-bar {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(200, 85, 255, 0.35) 20%,
+        var(--entry-accent) 42%,
+        var(--entry-accent-gold) 52%,
+        var(--entry-accent-hot) 62%,
+        rgba(200, 85, 255, 0.2) 82%,
+        transparent 100%
+      );
+      background-size: 240% 100%;
+      animation: orbital-drift 8.5s ease-in-out infinite;
+      opacity: 0.92;
+    }
+
+    @keyframes orbital-drift {
+      0%, 100% { background-position: 0% 50%; opacity: 0.6; }
+      50% { background-position: 100% 50%; opacity: 1; }
+    }
+
+    .cosmic-cue {
+      border: 1px solid rgba(200, 85, 255, 0.32);
+      background: linear-gradient(100deg, rgba(200, 85, 255, 0.1), rgba(245, 194, 73, 0.04) 65%, transparent);
+      padding: 0.75rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .cosmic-cue .cue-label {
+      color: var(--entry-accent-gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.66rem;
+    }
+
+    .cosmic-cue .cue-orbit {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
     footer {
       margin-top: 4rem;
       padding-top: 1.25rem;
@@ -694,6 +787,107 @@
 
     <main id="feed" class="feed">
       <!-- NEW ENTRIES PREPENDED HERE -->
+
+      <article class="entry entry--cosmic" id="2026-12-08-gianluca-petrella-cosmic-renaissance-unknown-dimension" data-date="2026-12-08">
+        <div class="entry-header">
+          <span class="entry-date">2026-12-08 // ENTRY 006</span>
+          <span>05:08 · BARI / MILAN, ITALY</span>
+        </div>
+        <div class="orbital-bar" aria-hidden="true"></div>
+
+        <div class="entry-grid">
+          <div class="entry-visual">
+            <div class="artwork-wrap">
+              <img
+                src="https://f4.bcbits.com/img/a0059786817_16.jpg"
+                alt="Universal Language album artwork by V3rbo for Gianluca Petrella & Cosmic Renaissance"
+                loading="lazy"
+              >
+            </div>
+            <div class="artwork-caption">
+              <strong>Universal Language</strong>
+              <span>Schema Records · SCLP/SCCD 513 · 2022</span>
+              <span>Artwork: V3rbo · Layout: Eugenio Crippa</span>
+              <span>Photography: Roberto Manzi</span>
+            </div>
+          </div>
+
+          <div class="entry-body">
+            <div class="track-meta">
+              <div class="artist-name">Gianluca Petrella &amp; Cosmic Renaissance</div>
+              <h2 class="track-title">Unknown Dimension</h2>
+              <div class="album-line">Opener of <em>Universal Language</em> (2022) · Schema Records</div>
+            </div>
+
+            <p class="intro">
+              Pivoting sharply from solitary noise and subterranean drone into kinetic Afro-futurist propulsion, Italian trombonist and producer Gianluca Petrella opens <em>Universal Language</em> with a five-minute launch sequence. Leading his five-piece Cosmic Renaissance collective, Petrella threads fiery, effects-laced trombone improvisation through analog synthesizers, interlocking percussion, and live-sampled drums until Sun Ra's cosmic jazz lineage collides head-on with Milanese electronic club culture.
+            </p>
+
+            <div class="cosmic-cue">
+              <span class="cue-label">Signal Chain · Trombone &amp; Analog Synths &rarr; Afro-Futurist Orbit</span>
+              <span class="cue-orbit">Slide brass soaring over polyrhythmic percussion and modular circuitry—ancestral pulse wired for deep space.</span>
+            </div>
+
+            <div class="why-listen">
+              <span class="label">Why this hits</span>
+              Petrella refuses to choose between virtuoso jazz horn playing and full-bodied electronic production: his trombone darts in and out of billowing synth pads, trumpet counter-lines, and elastic bass grooves with a joyful, swaggering urgency that shakes the catalog awake.
+            </div>
+
+            <div class="musicians">
+              <div class="musician">
+                <div class="musician-name">Gianluca Petrella</div>
+                <div class="musician-role">Trombone, synthesizer, electronics, arrangements · Bari / Florence</div>
+              </div>
+              <div class="musician">
+                <div class="musician-name">Mirco Rubegni</div>
+                <div class="musician-role">Trumpet · Italy</div>
+              </div>
+              <div class="musician">
+                <div class="musician-name">Riccardo Di Vinci</div>
+                <div class="musician-role">Electric bass, double bass · Italy</div>
+              </div>
+              <div class="musician">
+                <div class="musician-name">Simone Padovani</div>
+                <div class="musician-role">Percussion · Italy</div>
+              </div>
+              <div class="musician">
+                <div class="musician-name">Federico Scettri</div>
+                <div class="musician-role">Drums, sampler, laptop · Italy</div>
+              </div>
+            </div>
+
+            <div class="player-block">
+              <iframe
+                style="height: 240px;"
+                src="https://bandcamp.com/EmbeddedPlayer/album=551930569/size=large/bgcol=111111/linkcol=c855ff/tracklist=true/artwork=small/transparent=true/"
+                seamless
+                title="Gianluca Petrella & Cosmic Renaissance - Universal Language (featuring Unknown Dimension) on Bandcamp"
+              >
+                <a href="https://cosmicrenaissance.bandcamp.com/album/universal-language">Universal Language by Cosmic Renaissance</a>
+              </iframe>
+            </div>
+
+            <div class="links-row">
+              <a class="btn-link" href="https://cosmicrenaissance.bandcamp.com/album/universal-language" target="_blank" rel="noopener noreferrer">
+                Listen on Bandcamp ↗
+              </a>
+              <a class="btn-link secondary" href="https://gianlucapetrella.bandcamp.com/album/cosmic-renaissance-universal-language" target="_blank" rel="noopener noreferrer">
+                Vinyl &amp; CD Edition ↗
+              </a>
+            </div>
+
+            <div class="tags">
+              <span class="tag">Afro-Futurist Jazz</span>
+              <span class="tag">Nu-Jazz</span>
+              <span class="tag">Electronic Jazz</span>
+              <span class="tag">Improvisation</span>
+              <span class="tag">Trombone</span>
+              <span class="tag">Synthesizers</span>
+              <span class="tag">Cosmic Jazz</span>
+            </div>
+          </div>
+        </div>
+      </article>
 
       <article class="entry entry--monophonic" id="2026-12-07-maria-bertel-sci-fi" data-date="2026-12-07">
         <div class="entry-header">
