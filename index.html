@@ -87,10 +87,6 @@
       overflow-x: clip;
     }
 
-    body.is-loading {
-      overflow: hidden;
-    }
-
     a {
       color: inherit;
       text-decoration: none;
@@ -132,70 +128,6 @@
 
     .skip-link:focus-visible {
       transform: translateY(0);
-    }
-
-    /* ── Preloader ─────────────────────────────────────────── */
-    .preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1.5rem;
-      padding: var(--gutter);
-      transition: transform 720ms var(--ease-drawer), opacity 520ms var(--ease-out);
-    }
-
-    .preloader.is-done {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .preloader-wordmark {
-      overflow: hidden;
-      padding-block: 0.16em;
-      margin-block: -0.16em;
-      padding-inline: 0.08em;
-      margin-inline: -0.08em;
-    }
-
-    .preloader-wordmark span {
-      display: block;
-      font-family: var(--font-display);
-      font-size: var(--size-display);
-      font-weight: 400;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      transform: translateY(105%);
-      animation: preloader-rise 620ms var(--ease-out) 60ms forwards;
-    }
-
-    .preloader-track {
-      width: min(200px, 50vw);
-      height: 1px;
-      background: var(--line);
-      overflow: hidden;
-    }
-
-    .preloader-bar {
-      height: 100%;
-      width: 100%;
-      background: var(--ink);
-      transform-origin: left center;
-      transform: scaleX(0);
-      animation: preloader-fill 780ms var(--ease-out) 100ms forwards;
-    }
-
-    @keyframes preloader-rise {
-      to { transform: translateY(0); }
-    }
-
-    @keyframes preloader-fill {
-      to { transform: scaleX(1); }
     }
 
     /* ── Full-bleed Background Canvas ──────────────────────── */
@@ -1319,9 +1251,6 @@
         scroll-behavior: auto;
       }
 
-      .preloader,
-      .preloader-wordmark span,
-      .preloader-bar,
       .backdrop-layer,
       .reveal-inner,
       .archive-item,
@@ -1337,10 +1266,6 @@
         transition: none !important;
       }
 
-      .preloader {
-        display: none;
-      }
-
       .reveal-inner,
       .archive-item {
         transform: none;
@@ -1349,18 +1274,8 @@
     }
   </style>
 </head>
-<body class="is-loading">
+<body>
   <a class="skip-link" href="#stage">Skip to content</a>
-
-  <!-- Preloader -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-wordmark">
-      <span translate="no">Morning Music</span>
-    </div>
-    <div class="preloader-track">
-      <div class="preloader-bar"></div>
-    </div>
-  </div>
 
   <!-- Full-bleed switchable background -->
   <div class="backdrop" aria-hidden="true">
@@ -1734,7 +1649,6 @@
 
     const stage = document.getElementById("stage");
     const stageScroll = document.getElementById("stage-scroll");
-    const preloader = document.getElementById("preloader");
     const siteHeader = document.getElementById("site-header");
     const bgA = document.getElementById("bg-a");
     const bgB = document.getElementById("bg-b");
@@ -2197,20 +2111,9 @@
         img.src = art;
       });
 
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const finishPreloader = () => {
-        preloader.classList.add("is-done");
-        document.body.classList.remove("is-loading");
-        requestAnimationFrame(() => {
-          stage.classList.add("is-revealed");
-        });
-      };
-
-      if (reduceMotion) {
-        finishPreloader();
-      } else {
-        setTimeout(finishPreloader, 920);
-      }
+      requestAnimationFrame(() => {
+        stage.classList.add("is-revealed");
+      });
     }
 
     init();
