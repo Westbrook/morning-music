@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://f4.bcbits.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -27,6 +27,7 @@
       /* Typefaces */
       --font-display: "Instrument Serif", Georgia, serif;
       --font-body: "DM Sans", system-ui, sans-serif;
+      --font-mono: "DM Mono", ui-monospace, monospace;
 
       /* Strict 3-size typographic scale */
       --size-display: clamp(2.85rem, 7.2vw, 5.75rem);
@@ -832,10 +833,13 @@
     }
 
     .archive-duration {
+      font-family: var(--font-mono);
       font-size: var(--size-body);
       color: var(--ink-faint);
       text-align: right;
       font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      letter-spacing: -0.02em;
     }
 
     /* ── Footer ────────────────────────────────────────────── */
