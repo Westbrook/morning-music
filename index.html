@@ -1095,6 +1095,91 @@
       text-decoration-color: var(--accent);
     }
 
+    /* ── PWA Update Toast ──────────────────────────────────── */
+    .update-toast {
+      position: fixed;
+      right: var(--pad-right);
+      bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.45rem 0.45rem 0.45rem 1.05rem;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      box-shadow:
+        0 0 0 1px oklch(1 0 0 / 0.14),
+        0 14px 36px rgba(0, 0, 0, 0.52);
+      font-size: var(--size-body);
+      color: var(--ink-soft);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: transform 240ms var(--ease-out), opacity 200ms var(--ease-out), visibility 0s linear 240ms;
+    }
+
+    .update-toast.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+      transition: transform 360ms var(--ease-out), opacity 280ms var(--ease-out), visibility 0s linear 0s;
+    }
+
+    .update-toast-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: var(--size-body);
+      font-weight: 500;
+      transition: background-color 180ms ease, transform 150ms var(--ease-out);
+    }
+
+    .update-toast-btn:hover {
+      background: var(--accent);
+    }
+
+    .update-toast-btn:active {
+      transform: scale(0.96);
+    }
+
+    .update-toast-dismiss {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-faint);
+      transition: color 160ms ease, background-color 160ms ease, transform 150ms var(--ease-out);
+    }
+
+    .update-toast-dismiss::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+    }
+
+    .update-toast-dismiss:hover {
+      color: var(--ink);
+      background: rgba(245, 240, 232, 0.08);
+    }
+
+    .update-toast-dismiss:active {
+      transform: scale(0.96);
+    }
+
+    .update-toast-dismiss svg {
+      width: 14px;
+      height: 14px;
+    }
+
     /* ── Responsive / Mobile ───────────────────────────────── */
     @media (max-width: 900px) {
       .stage-grid {
@@ -1203,6 +1288,21 @@
       body.has-player .site-footer {
         padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
       }
+
+      .update-toast {
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, 14px);
+        max-width: calc(100vw - 2rem);
+      }
+
+      .update-toast.is-visible {
+        transform: translateX(-50%);
+      }
+
+      body.has-player .update-toast {
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      }
     }
 
     @media (max-width: 600px) {
@@ -1281,6 +1381,7 @@
       .player-dock-row,
       .player-dock-embed iframe,
       .player-dock-close,
+      .update-toast,
       .btn-label,
       .btn-icon {
         animation: none !important;
@@ -1443,6 +1544,17 @@
     <span><span translate="no">Morning&nbsp;Music</span> — Trombone, electronics &amp; improvisation</span>
     <a href="./suggestions.json">suggestions.json</a>
   </footer>
+
+  <!-- PWA Update Prompt -->
+  <div class="update-toast" id="update-toast" role="status" aria-live="polite" aria-hidden="true">
+    <span>New version available</span>
+    <button class="update-toast-btn" id="update-apply" type="button">Update</button>
+    <button class="update-toast-dismiss" id="update-dismiss" type="button" aria-label="Dismiss update notification">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 4l8 8M12 4l-8 8" />
+      </svg>
+    </button>
+  </div>
 
   <script>
     const FALLBACK_ENTRIES = [
@@ -2150,8 +2262,56 @@
     init();
 
     if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+      const updateToast = document.getElementById("update-toast");
+      const updateApplyBtn = document.getElementById("update-apply");
+      const updateDismissBtn = document.getElementById("update-dismiss");
+      let waitingWorker = null;
+      let isRefreshing = false;
+
+      const showUpdateToast = (worker) => {
+        waitingWorker = worker;
+        updateToast.classList.add("is-visible");
+        updateToast.setAttribute("aria-hidden", "false");
+      };
+
+      const hideUpdateToast = () => {
+        updateToast.classList.remove("is-visible");
+        updateToast.setAttribute("aria-hidden", "true");
+      };
+
+      updateApplyBtn.addEventListener("click", () => {
+        if (!waitingWorker) return;
+        updateApplyBtn.textContent = "Updating…";
+        updateApplyBtn.disabled = true;
+        waitingWorker.postMessage("SKIP_WAITING");
+      });
+
+      updateDismissBtn.addEventListener("click", hideUpdateToast);
+
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (isRefreshing) return;
+        isRefreshing = true;
+        window.location.reload();
+      });
+
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker
+          .register("./sw.js")
+          .then((reg) => {
+            if (reg.waiting) {
+              showUpdateToast(reg.waiting);
+            }
+            reg.addEventListener("updatefound", () => {
+              const installing = reg.installing;
+              if (!installing) return;
+              installing.addEventListener("statechange", () => {
+                if (installing.state === "installed" && navigator.serviceWorker.controller) {
+                  showUpdateToast(installing);
+                }
+              });
+            });
+          })
+          .catch(() => {});
       });
     }
   </script>
