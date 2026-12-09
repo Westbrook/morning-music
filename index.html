@@ -1650,15 +1650,15 @@
 
     function compactEmbedSrc(src, { slim = false } = {}) {
       if (!src) return "";
-      let next = src.replace("artwork=small", "artwork=none");
       if (slim) {
-        next = next
+        return src
           .replace("size=large", "size=small")
-          .replace(/\/tracklist=(true|false)/, "");
-      } else {
-        next = next.replace("tracklist=true", "tracklist=false");
+          .replace(/\/tracklist=(true|false)/, "")
+          .replace(/\/artwork=(small|large|none)/, "");
       }
-      return next;
+      return src
+        .replace("tracklist=true", "tracklist=false")
+        .replace("artwork=small", "artwork=none");
     }
 
     function syncUrl(entryId) {
