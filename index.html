@@ -569,159 +569,142 @@
       transform: translate(2px, -2px);
     }
 
-    /* Expandable Player & Credits Drawer */
-    .drawer {
+    /* Inline expandable Notes & Personnel inside .hero-side */
+    .entry-notes {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      margin-inline: calc(var(--pad-left) * -1) calc(var(--pad-right) * -1);
-      transition: grid-template-rows 380ms var(--ease-drawer), opacity 260ms var(--ease-out);
+      transition: grid-template-rows 320ms var(--ease-drawer), opacity 220ms var(--ease-out);
     }
 
-    .drawer.is-open {
+    .entry-notes.is-open {
       grid-template-rows: 1fr;
       opacity: 1;
     }
 
-    .drawer-inner {
+    .entry-notes-inner {
       overflow: hidden;
-      visibility: hidden;
-      pointer-events: none;
-      transition: visibility 0s linear 380ms;
     }
 
-    .drawer.is-open .drawer-inner {
-      visibility: visible;
-      pointer-events: auto;
-      transition-delay: 0s;
-    }
-
-    /* Pad inside drawer-inner so elevated shadow & outer ring never clip */
-    .drawer-pad {
-      padding: 6px var(--pad-right) 28px var(--pad-left);
-    }
-
-    /* Concentric radius: outer 16px, padding 20px, inner 8px; elevation via layered shadow */
-    .drawer-content {
-      padding: clamp(1.25rem, 2.5vw, 1.75rem);
-      background: var(--surface-elevated);
-      border-radius: 16px;
-      box-shadow:
-        0 0 0 1px oklch(1 0 0 / 0.1),
-        0 14px 28px rgba(0, 0, 0, 0.48);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 1.75rem;
-      align-items: start;
-    }
-
-    .drawer-player {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      min-width: 0;
-    }
-
-    .drawer-status {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      min-width: 0;
-    }
-
-    .drawer-now-playing {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      min-width: 0;
-      min-height: 36px;
-      padding: 0.2rem 0.65rem;
-      margin-inline-start: -0.65rem;
-      border-radius: 999px;
-      font-size: var(--size-body);
-      color: var(--ink-soft);
-      text-align: left;
-      transition: color 160ms ease;
-    }
-
-    .drawer-now-playing:hover {
-      color: var(--ink);
-    }
-
-    .drawer-now-playing-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .drawer-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .drawer-stop {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      padding: 0.2rem 0.75rem;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      font-size: var(--size-body);
-      color: var(--ink-soft);
-      flex-shrink: 0;
-      transition: border-color 160ms ease, color 160ms ease, transform 150ms var(--ease-out);
-    }
-
-    .drawer-stop:hover {
-      border-color: var(--accent);
-      color: var(--ink);
-    }
-
-    .drawer-stop:active {
-      transform: scale(0.96);
-    }
-
-    .drawer-embed iframe {
-      display: block;
-      width: 100%;
-      height: 120px;
-      border: 0;
-      border-radius: 8px;
-    }
-
-    /* Keep cross-origin iframe mounted and playing when collapsed without OOPIF paint bleed */
-    .drawer:not(.is-open) .drawer-embed iframe {
-      position: fixed;
-      left: -9999px;
-      top: 0;
-      width: 400px;
-      height: 120px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .drawer-meta {
+    .entry-notes-body {
+      padding-top: 1.1rem;
+      margin-top: 0.25rem;
+      border-top: 1px solid var(--line);
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      min-width: 0;
     }
 
-    .drawer-why {
+    .notes-why {
       font-size: var(--size-body);
       color: var(--ink-soft);
       line-height: 1.65;
       text-wrap: pretty;
     }
 
-    .drawer-credits {
+    .notes-members {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .notes-member {
       font-size: var(--size-body);
       color: var(--ink-faint);
-      line-height: 1.6;
+      line-height: 1.5;
+    }
+
+    .notes-member strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .notes-meta {
+      font-size: var(--size-body);
+      color: var(--ink-faint);
+      line-height: 1.5;
+    }
+
+    /* ── Persistent Docked Player ──────────────────────────── */
+    /* Desktop: hideaway side pane peeking the 120px Bandcamp art + play button on the right edge;
+       expands smoothly on hover, focus-within, or .is-expanded. Zero status bar needed. */
+    .player-dock {
+      position: fixed;
+      top: calc(var(--header-h) + 1.25rem);
+      right: 0;
+      z-index: 50;
+      width: min(392px, calc(100vw - 1.5rem));
+      padding: 8px;
+      border-radius: 16px 0 0 16px;
+      background: var(--surface-elevated);
+      box-shadow:
+        0 0 0 1px oklch(1 0 0 / 0.14),
+        0 18px 48px rgba(0, 0, 0, 0.56);
+      transform: translateX(108%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 380ms var(--ease-drawer), opacity 240ms var(--ease-out);
+    }
+
+    .player-dock.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(calc(100% - 134px));
+    }
+
+    .player-dock.is-active:hover,
+    .player-dock.is-active:focus-within,
+    .player-dock.is-active.is-expanded {
+      transform: translateX(0);
+    }
+
+    .player-dock-close {
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface-elevated);
+      color: var(--ink-soft);
+      border: 1px solid oklch(1 0 0 / 0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 180ms ease, transform 180ms var(--ease-out), color 160ms ease, border-color 160ms ease;
+    }
+
+    .player-dock.is-active:hover .player-dock-close,
+    .player-dock.is-active:focus-within .player-dock-close,
+    .player-dock.is-active.is-expanded .player-dock-close {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .player-dock-close:hover {
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+
+    .player-dock-close:active {
+      transform: scale(0.94);
+    }
+
+    .player-dock-close svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .player-dock-embed iframe {
+      display: block;
+      width: 100%;
+      height: 120px;
+      border: 0;
+      border-radius: 8px;
     }
 
     /* ── Background Switcher ───────────────────────────────── */
@@ -1014,10 +997,6 @@
         max-width: 56ch;
       }
 
-      .drawer-content {
-        grid-template-columns: 1fr;
-      }
-
       .archive-row {
         grid-template-columns: minmax(0, 1fr) auto;
         gap: 0.35rem 1rem;
@@ -1081,6 +1060,43 @@
         display: none;
       }
 
+      /* Mobile: sticky bottom footer player */
+      .player-dock {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        border-radius: 16px 16px 0 0;
+        padding: 10px var(--pad-right) max(10px, env(safe-area-inset-bottom, 0px)) var(--pad-left);
+        transform: translateY(108%);
+      }
+
+      .player-dock.is-active,
+      .player-dock.is-active:hover,
+      .player-dock.is-active:focus-within,
+      .player-dock.is-active.is-expanded {
+        transform: translateY(0);
+      }
+
+      .player-dock-close {
+        top: -16px;
+        left: auto;
+        right: var(--pad-right);
+        width: 36px;
+        height: 36px;
+        opacity: 1;
+        transform: none;
+      }
+
+      body.has-player .stage {
+        padding-bottom: calc(144px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.has-player .site-footer {
+        padding-bottom: calc(156px + env(safe-area-inset-bottom, 0px));
+      }
+
       .archive-row:hover .archive-title {
         transform: none;
       }
@@ -1097,7 +1113,8 @@
       .backdrop-layer,
       .reveal-inner,
       .archive-item,
-      .drawer,
+      .entry-notes,
+      .player-dock,
       .btn-icon {
         animation: none !important;
         transition: none !important;
@@ -1176,9 +1193,20 @@
                 </span>
               </p>
 
+              <!-- Inline additional notes & personnel with instruments -->
+              <div class="entry-notes" id="entry-notes">
+                <div class="entry-notes-inner">
+                  <div class="entry-notes-body">
+                    <p class="notes-why" id="notes-why"></p>
+                    <ul class="notes-members" id="notes-members"></ul>
+                    <p class="notes-meta" id="notes-meta"></p>
+                  </div>
+                </div>
+              </div>
+
               <div class="hero-actions reveal reveal--unclipped reveal--d4">
                 <div class="reveal-inner hero-actions-row">
-                  <button class="btn-primary" id="toggle-player" type="button" aria-expanded="false" aria-controls="player-drawer">
+                  <button class="btn-primary" id="toggle-player" type="button" aria-expanded="false" aria-controls="player-dock">
                     <span class="btn-icon-stack" aria-hidden="true">
                       <svg class="btn-icon btn-icon--play" viewBox="0 0 16 16" fill="currentColor">
                         <path d="M4.25 3.1a.6.6 0 0 1 .9-.52l7.8 4.9a.6.6 0 0 1 0 1.04l-7.8 4.9a.6.6 0 0 1-.9-.52V3.1Z" />
@@ -1190,8 +1218,8 @@
                     <span id="toggle-player-label">Listen</span>
                   </button>
 
-                  <button class="btn-ghost" id="reveal-player" type="button" hidden>
-                    <span>Show Player</span>
+                  <button class="btn-ghost" id="toggle-notes" type="button" aria-expanded="false" aria-controls="entry-notes">
+                    <span id="toggle-notes-label">Notes</span>
                   </button>
 
                   <a class="btn-ghost" id="bandcamp-link" href="https://peterzummo.bandcamp.com/album/deep-drive-2" target="_blank" rel="noopener noreferrer">
@@ -1207,30 +1235,6 @@
                       <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
                     </svg>
                   </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Expandable Player & Credits Drawer -->
-          <div class="drawer" id="player-drawer">
-            <div class="drawer-inner">
-              <div class="drawer-pad">
-                <div class="drawer-content">
-                  <div class="drawer-player">
-                    <div class="drawer-status" id="drawer-status" hidden>
-                      <button class="drawer-now-playing" id="drawer-now-playing" type="button">
-                        <span class="drawer-dot" aria-hidden="true"></span>
-                        <span class="drawer-now-playing-text" id="drawer-now-playing-text"></span>
-                      </button>
-                      <button class="drawer-stop" id="stop-player" type="button">Stop</button>
-                    </div>
-                    <div class="drawer-embed" id="drawer-embed"></div>
-                  </div>
-                  <div class="drawer-meta">
-                    <p class="drawer-why" id="drawer-why"></p>
-                    <p class="drawer-credits" id="drawer-credits"></p>
-                  </div>
                 </div>
               </div>
             </div>
@@ -1270,6 +1274,16 @@
     <span><span translate="no">Morning&nbsp;Music</span> — Trombone, electronics &amp; improvisation</span>
     <a href="./suggestions.json">suggestions.json</a>
   </footer>
+
+  <!-- Persistent Docked Player (hideaway side pane on desktop, sticky footer on mobile) -->
+  <aside class="player-dock" id="player-dock" aria-label="Audio player">
+    <button class="player-dock-close" id="stop-player" type="button" aria-label="Stop and close player">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 4l8 8M12 4l-8 8" />
+      </svg>
+    </button>
+    <div class="player-dock-embed" id="player-embed"></div>
+  </aside>
 
   <script>
     const FALLBACK_ENTRIES = [
@@ -1464,7 +1478,7 @@
     let activeIndex = 0;
     let playingIndex = null;
     let activeBgSlot = "a";
-    let isDrawerOpen = false;
+    let isNotesOpen = false;
     let switchTimer = null;
 
     const stage = document.getElementById("stage");
@@ -1476,20 +1490,20 @@
     const heroTitle = document.getElementById("hero-title");
     const heroArtist = document.getElementById("hero-artist");
     const heroNote = document.getElementById("hero-note");
+    const entryNotes = document.getElementById("entry-notes");
+    const notesWhy = document.getElementById("notes-why");
+    const notesMembers = document.getElementById("notes-members");
+    const notesMeta = document.getElementById("notes-meta");
+    const toggleNotesBtn = document.getElementById("toggle-notes");
+    const toggleNotesLabel = document.getElementById("toggle-notes-label");
     const bandcampLink = document.getElementById("bandcamp-link");
     const artistLink = document.getElementById("artist-link");
     const artistLinkLabel = document.getElementById("artist-link-label");
     const togglePlayerBtn = document.getElementById("toggle-player");
     const togglePlayerLabel = document.getElementById("toggle-player-label");
-    const revealPlayerBtn = document.getElementById("reveal-player");
-    const playerDrawer = document.getElementById("player-drawer");
-    const drawerStatus = document.getElementById("drawer-status");
-    const drawerNowPlayingBtn = document.getElementById("drawer-now-playing");
-    const drawerNowPlayingText = document.getElementById("drawer-now-playing-text");
+    const playerDock = document.getElementById("player-dock");
+    const playerEmbed = document.getElementById("player-embed");
     const stopPlayerBtn = document.getElementById("stop-player");
-    const drawerEmbed = document.getElementById("drawer-embed");
-    const drawerWhy = document.getElementById("drawer-why");
-    const drawerCredits = document.getElementById("drawer-credits");
     const switcherThumbs = document.getElementById("switcher-thumbs");
     const archiveList = document.getElementById("archive-list");
     const archiveCount = document.getElementById("archive-count");
@@ -1567,32 +1581,21 @@
     }
 
     function updatePlayerControls() {
-      const isViewingPlaying = playingIndex === activeIndex;
       const hasLoadedTrack = playingIndex !== null;
+      const isViewingPlaying = playingIndex === activeIndex;
 
-      playerDrawer.classList.toggle("is-open", isDrawerOpen);
+      playerDock.classList.toggle("is-active", hasLoadedTrack);
+      document.body.classList.toggle("has-player", hasLoadedTrack);
 
       if (!hasLoadedTrack) {
         togglePlayerLabel.textContent = "Listen";
         togglePlayerBtn.setAttribute("aria-expanded", "false");
-        revealPlayerBtn.hidden = true;
-        drawerStatus.hidden = true;
       } else if (isViewingPlaying) {
-        togglePlayerLabel.textContent = isDrawerOpen ? "Hide Player" : "Show Player";
-        togglePlayerBtn.setAttribute("aria-expanded", String(isDrawerOpen));
-        revealPlayerBtn.hidden = true;
-        drawerStatus.hidden = false;
+        togglePlayerLabel.textContent = "Stop";
+        togglePlayerBtn.setAttribute("aria-expanded", "true");
       } else {
         togglePlayerLabel.textContent = "Play This Track";
         togglePlayerBtn.setAttribute("aria-expanded", "false");
-        revealPlayerBtn.hidden = false;
-        revealPlayerBtn.querySelector("span").textContent = isDrawerOpen ? "Hide Player" : "Show Player";
-        drawerStatus.hidden = false;
-      }
-
-      if (hasLoadedTrack) {
-        const playingEntry = entries[playingIndex];
-        drawerNowPlayingText.textContent = `${playingEntry.artist} — ${playingEntry.track}`;
       }
     }
 
@@ -1603,30 +1606,37 @@
 
       if (playingIndex !== index) {
         playingIndex = index;
-        drawerEmbed.innerHTML = `<iframe src="${embedSrc}" seamless title="${entry.artist} — ${entry.track} on Bandcamp"></iframe>`;
+        playerEmbed.innerHTML = `<iframe src="${embedSrc}" seamless title="${entry.artist} — ${entry.track} on Bandcamp"></iframe>`;
       }
 
-      isDrawerOpen = true;
+      // Slide full player out on desktop right away; tucks neatly to the 120px cover+play peek on mouseleave
+      playerDock.classList.add("is-expanded");
       updatePlayerControls();
-      if (stageScroll) {
-        requestAnimationFrame(() => {
-          stageScroll.scrollTo({ top: stageScroll.scrollHeight, behavior: "smooth" });
-        });
-      }
     }
 
     function stopPlayer() {
       playingIndex = null;
-      isDrawerOpen = false;
-      drawerEmbed.innerHTML = "";
+      playerDock.classList.remove("is-expanded");
+      playerEmbed.innerHTML = "";
       updatePlayerControls();
     }
 
-    function renderDrawerMeta(entry) {
-      drawerWhy.textContent = entry.whyListen || "";
-      const names = (entry.members || []).map((m) => m.name).join(", ");
-      const metaParts = [names, entry.label, entry.duration].filter(Boolean);
-      drawerCredits.textContent = metaParts.join(" · ");
+    function renderEntryNotes(entry) {
+      notesWhy.textContent = entry.whyListen || "";
+      notesMembers.innerHTML = "";
+
+      (entry.members || []).forEach((member) => {
+        const li = document.createElement("li");
+        li.className = "notes-member";
+        const instruments = Array.isArray(member.instruments) && member.instruments.length
+          ? ` — ${member.instruments.join(", ")}`
+          : "";
+        li.innerHTML = `<strong>${member.name}</strong>${instruments}`;
+        notesMembers.appendChild(li);
+      });
+
+      const metaParts = [entry.label, entry.recordingLocation, entry.duration].filter(Boolean);
+      notesMeta.textContent = metaParts.join(" · ");
       updatePlayerControls();
     }
 
@@ -1651,7 +1661,7 @@
         artistLink.hidden = true;
       }
 
-      renderDrawerMeta(entry);
+      renderEntryNotes(entry);
 
       document.querySelectorAll(".thumb-btn").forEach((btn, i) => {
         const active = i === activeIndex;
@@ -1753,26 +1763,34 @@
     }
 
     togglePlayerBtn.addEventListener("click", () => {
-      if (playingIndex !== activeIndex) {
-        loadPlayerFor(activeIndex);
+      if (playingIndex === activeIndex) {
+        stopPlayer();
       } else {
-        isDrawerOpen = !isDrawerOpen;
-        updatePlayerControls();
+        loadPlayerFor(activeIndex);
       }
     });
 
-    revealPlayerBtn.addEventListener("click", () => {
-      isDrawerOpen = !isDrawerOpen;
-      updatePlayerControls();
+    toggleNotesBtn.addEventListener("click", () => {
+      isNotesOpen = !isNotesOpen;
+      entryNotes.classList.toggle("is-open", isNotesOpen);
+      toggleNotesBtn.setAttribute("aria-expanded", String(isNotesOpen));
+      toggleNotesLabel.textContent = isNotesOpen ? "Hide Notes" : "Notes";
     });
 
-    drawerNowPlayingBtn.addEventListener("click", () => {
-      if (playingIndex !== null && playingIndex !== activeIndex) {
-        setActiveEntry(playingIndex, { mode: "switch", scrollToTop: true });
+    playerDock.addEventListener("mouseleave", () => {
+      playerDock.classList.remove("is-expanded");
+    });
+
+    playerDock.addEventListener("click", () => {
+      if (playingIndex !== null && !playerDock.classList.contains("is-expanded")) {
+        playerDock.classList.add("is-expanded");
       }
     });
 
-    stopPlayerBtn.addEventListener("click", stopPlayer);
+    stopPlayerBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stopPlayer();
+    });
 
     prevBtn.addEventListener("click", () => setActiveEntry(activeIndex - 1, { mode: "switch" }));
     nextBtn.addEventListener("click", () => setActiveEntry(activeIndex + 1, { mode: "switch" }));
@@ -1781,9 +1799,14 @@
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
       if (e.key === "ArrowRight") setActiveEntry(activeIndex + 1, { mode: "instant" });
       if (e.key === "ArrowLeft") setActiveEntry(activeIndex - 1, { mode: "instant" });
-      if (e.key === "Escape" && isDrawerOpen) {
-        isDrawerOpen = false;
-        updatePlayerControls();
+      if (e.key === "Escape") {
+        if (isNotesOpen) {
+          isNotesOpen = false;
+          entryNotes.classList.remove("is-open");
+          toggleNotesBtn.setAttribute("aria-expanded", "false");
+          toggleNotesLabel.textContent = "Notes";
+        }
+        playerDock.classList.remove("is-expanded");
       }
     });
 
