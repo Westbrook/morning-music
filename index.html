@@ -565,34 +565,67 @@
       transition: transform 180ms var(--ease-out);
     }
 
-    .btn-ghost:hover svg {
+    a.btn-ghost:hover svg {
       transform: translate(2px, -2px);
     }
 
-    /* Inline expandable Notes & Personnel inside .hero-side */
-    .entry-notes {
+    .btn-ghost--toggle[aria-pressed="true"] {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    .btn-ghost--toggle svg {
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .btn-ghost--toggle[aria-pressed="true"] svg {
+      transform: rotate(45deg);
+    }
+
+    /* Zero-shift in-place swap between Overview (.hero-note) and Notes & Personnel (.entry-notes) */
+    .hero-swap {
       display: grid;
-      grid-template-rows: 0fr;
+      grid-template: 1fr / 1fr;
+      align-items: end;
+    }
+
+    .hero-swap > * {
+      grid-area: 1 / 1;
+      transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out), visibility 0s linear 0s;
+    }
+
+    .hero-swap.is-notes .hero-note {
       opacity: 0;
-      transition: grid-template-rows 320ms var(--ease-drawer), opacity 220ms var(--ease-out);
+      transform: translateY(-6px);
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out), visibility 0s linear 180ms;
     }
 
-    .entry-notes.is-open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    .entry-notes-inner {
-      overflow: hidden;
-    }
-
-    .entry-notes-body {
-      padding-top: 1.1rem;
-      margin-top: 0.25rem;
-      border-top: 1px solid var(--line);
+    .entry-notes {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      visibility: hidden;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.75rem;
+      max-height: min(260px, 34svh);
+      overflow-y: auto;
+      scrollbar-width: none;
+      transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out), visibility 0s linear 180ms;
+    }
+
+    .entry-notes::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hero-swap.is-notes .entry-notes {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      visibility: visible;
+      transition: opacity 220ms var(--ease-out) 60ms, transform 260ms var(--ease-out) 60ms, visibility 0s linear 0s;
     }
 
     .notes-why {
@@ -1220,20 +1253,18 @@
             </div>
 
             <div class="hero-side">
-              <p class="hero-note reveal reveal--d3">
-                <span class="reveal-inner" id="hero-note">
-                  A pillar of New York’s downtown avant-garde—and the unmistakable trombone voice alongside Arthur Russell—Peter Zummo describes his open-form idiom as “minimalism plus a whole lot more.”
-                </span>
-              </p>
+              <div class="hero-swap" id="hero-swap">
+                <p class="hero-note reveal reveal--d3">
+                  <span class="reveal-inner" id="hero-note">
+                    A pillar of New York’s downtown avant-garde—and the unmistakable trombone voice alongside Arthur Russell—Peter Zummo describes his open-form idiom as “minimalism plus a whole lot more.”
+                  </span>
+                </p>
 
-              <!-- Inline additional notes & personnel with instruments -->
-              <div class="entry-notes" id="entry-notes">
-                <div class="entry-notes-inner">
-                  <div class="entry-notes-body">
-                    <p class="notes-why" id="notes-why"></p>
-                    <ul class="notes-members" id="notes-members"></ul>
-                    <p class="notes-meta" id="notes-meta"></p>
-                  </div>
+                <!-- Inline Notes & Personnel sharing the same grid cell (zero layout shift) -->
+                <div class="entry-notes" id="entry-notes" aria-hidden="true">
+                  <p class="notes-why" id="notes-why"></p>
+                  <ul class="notes-members" id="notes-members"></ul>
+                  <p class="notes-meta" id="notes-meta"></p>
                 </div>
               </div>
 
@@ -1251,8 +1282,11 @@
                     <span id="toggle-player-label">Listen</span>
                   </button>
 
-                  <button class="btn-ghost" id="toggle-notes" type="button" aria-expanded="false" aria-controls="entry-notes">
-                    <span id="toggle-notes-label">Notes</span>
+                  <button class="btn-ghost btn-ghost--toggle" id="toggle-notes" type="button" aria-pressed="false" aria-controls="entry-notes">
+                    <span>Notes</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                      <path d="M8 3.5v9M3.5 8h9" />
+                    </svg>
                   </button>
 
                   <a class="btn-ghost" id="bandcamp-link" href="https://peterzummo.bandcamp.com/album/deep-drive-2" target="_blank" rel="noopener noreferrer">
@@ -1536,13 +1570,13 @@
     const bgB = document.getElementById("bg-b");
     const heroTitle = document.getElementById("hero-title");
     const heroArtist = document.getElementById("hero-artist");
+    const heroSwap = document.getElementById("hero-swap");
     const heroNote = document.getElementById("hero-note");
     const entryNotes = document.getElementById("entry-notes");
     const notesWhy = document.getElementById("notes-why");
     const notesMembers = document.getElementById("notes-members");
     const notesMeta = document.getElementById("notes-meta");
     const toggleNotesBtn = document.getElementById("toggle-notes");
-    const toggleNotesLabel = document.getElementById("toggle-notes-label");
     const bandcampLink = document.getElementById("bandcamp-link");
     const artistLink = document.getElementById("artist-link");
     const artistLinkLabel = document.getElementById("artist-link-label");
@@ -1864,11 +1898,15 @@
       }
     });
 
+    function setNotesOpen(open) {
+      isNotesOpen = open;
+      heroSwap.classList.toggle("is-notes", isNotesOpen);
+      toggleNotesBtn.setAttribute("aria-pressed", String(isNotesOpen));
+      entryNotes.setAttribute("aria-hidden", String(!isNotesOpen));
+    }
+
     toggleNotesBtn.addEventListener("click", () => {
-      isNotesOpen = !isNotesOpen;
-      entryNotes.classList.toggle("is-open", isNotesOpen);
-      toggleNotesBtn.setAttribute("aria-expanded", String(isNotesOpen));
-      toggleNotesLabel.textContent = isNotesOpen ? "Hide Notes" : "Notes";
+      setNotesOpen(!isNotesOpen);
     });
 
     playerDock.addEventListener("mouseenter", () => {
@@ -1900,12 +1938,7 @@
       if (e.key === "ArrowRight") setActiveEntry(activeIndex + 1, { mode: "instant" });
       if (e.key === "ArrowLeft") setActiveEntry(activeIndex - 1, { mode: "instant" });
       if (e.key === "Escape") {
-        if (isNotesOpen) {
-          isNotesOpen = false;
-          entryNotes.classList.remove("is-open");
-          toggleNotesBtn.setAttribute("aria-expanded", "false");
-          toggleNotesLabel.textContent = "Notes";
-        }
+        if (isNotesOpen) setNotesOpen(false);
         playerDock.classList.remove("is-expanded");
       }
     });
