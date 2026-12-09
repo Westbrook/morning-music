@@ -549,6 +549,31 @@
       filter: blur(0px);
     }
 
+    /* Constant-width stacked label so Listen ↔ Stop never shifts adjacent actions */
+    .btn-label-stack {
+      display: inline-grid;
+      grid-template: 1fr / 1fr;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .btn-label {
+      grid-area: 1 / 1;
+      transition: opacity 180ms var(--ease-out);
+    }
+
+    .btn-label--stop {
+      opacity: 0;
+    }
+
+    .btn-primary[aria-expanded="true"] .btn-label--listen {
+      opacity: 0;
+    }
+
+    .btn-primary[aria-expanded="true"] .btn-label--stop {
+      opacity: 1;
+    }
+
     .btn-ghost {
       display: inline-flex;
       align-items: center;
@@ -1265,7 +1290,10 @@
                         <path d="M4 4l8 8M12 4l-8 8" />
                       </svg>
                     </span>
-                    <span id="toggle-player-label">Listen</span>
+                    <span class="btn-label-stack">
+                      <span class="btn-label btn-label--listen">Listen</span>
+                      <span class="btn-label btn-label--stop" aria-hidden="true">Stop</span>
+                    </span>
                   </button>
 
                   <button class="btn-ghost btn-ghost--toggle" id="toggle-notes" type="button" aria-pressed="false" aria-controls="entry-notes">
@@ -1553,7 +1581,6 @@
     const artistLink = document.getElementById("artist-link");
     const artistLinkLabel = document.getElementById("artist-link-label");
     const togglePlayerBtn = document.getElementById("toggle-player");
-    const togglePlayerLabel = document.getElementById("toggle-player-label");
     const playerDock = document.getElementById("player-dock");
     const playerEmbed = document.getElementById("player-embed");
     const stopPlayerBtn = document.getElementById("stop-player");
@@ -1664,16 +1691,8 @@
       playerDock.classList.toggle("is-active", hasLoadedTrack);
       document.body.classList.toggle("has-player", hasLoadedTrack);
 
-      if (!hasLoadedTrack) {
-        togglePlayerLabel.textContent = "Listen";
-        togglePlayerBtn.setAttribute("aria-expanded", "false");
-      } else if (isViewingPlaying) {
-        togglePlayerLabel.textContent = "Stop";
-        togglePlayerBtn.setAttribute("aria-expanded", "true");
-      } else {
-        togglePlayerLabel.textContent = "Play This Track";
-        togglePlayerBtn.setAttribute("aria-expanded", "false");
-      }
+      togglePlayerBtn.setAttribute("aria-expanded", String(isViewingPlaying));
+      togglePlayerBtn.setAttribute("aria-label", isViewingPlaying ? "Stop" : "Listen");
     }
 
     function loadPlayerFor(index) {
