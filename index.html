@@ -598,8 +598,9 @@
       border-top: 1px solid var(--line);
     }
 
-    /* Full-bleed horizontal scroll strip extending to both viewport edges
-       and gliding cleanly underneath the floating arrow controls */
+    /* Full-bleed horizontal scroll strip extending to both viewport edges;
+       mask-image dissolves pills cleanly into the artwork before the arrow controls
+       with zero dark gradient smudge over the background */
     .switcher-thumbs {
       display: flex;
       align-items: center;
@@ -611,7 +612,21 @@
       padding-block: 10px;
       margin-block: -10px;
       padding-inline-start: var(--pad-left);
-      padding-inline-end: calc(var(--pad-right) + 9rem);
+      padding-inline-end: calc(var(--pad-right) + 9.5rem);
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0,
+        #000 max(0px, calc(var(--pad-left) - 10px)),
+        #000 calc(100% - var(--pad-right) - 9.25rem),
+        transparent calc(100% - var(--pad-right) - 6.25rem)
+      );
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0,
+        #000 max(0px, calc(var(--pad-left) - 10px)),
+        #000 calc(100% - var(--pad-right) - 9.25rem),
+        transparent calc(100% - var(--pad-right) - 6.25rem)
+      );
     }
 
     .switcher-thumbs::-webkit-scrollbar {
@@ -674,17 +689,15 @@
       color: var(--ink);
     }
 
-    /* Arrow controls sit above the right edge of the full-bleed scroll track */
+    /* Arrow controls float cleanly with no backdrop bar; each button is a frosted glass lens */
     .switcher-arrows {
       position: absolute;
       top: calc(1.5rem - 10px);
       bottom: -10px;
-      right: calc(var(--pad-right) * -1);
-      padding-inline: 3rem var(--pad-right);
+      right: 0;
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      background: linear-gradient(90deg, rgba(10, 9, 8, 0) 0%, rgba(10, 9, 8, 0.86) 34%, rgba(10, 9, 8, 0.96) 100%);
       pointer-events: none;
     }
 
@@ -693,19 +706,22 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid var(--line);
+      border: 1px solid oklch(1 0 0 / 0.18);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--ink-soft);
-      background: rgba(10, 9, 8, 0.72);
+      color: var(--ink);
+      background: rgba(10, 9, 8, 0.54);
+      backdrop-filter: blur(14px) saturate(1.25);
+      -webkit-backdrop-filter: blur(14px) saturate(1.25);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.34);
       transition: border-color 180ms ease, color 160ms ease, background-color 180ms ease, transform 150ms var(--ease-out);
     }
 
     .arrow-btn:hover {
       border-color: var(--accent);
-      color: var(--ink);
-      background: rgba(10, 9, 8, 0.82);
+      color: var(--accent);
+      background: rgba(10, 9, 8, 0.78);
     }
 
     .arrow-btn:active {
@@ -907,12 +923,24 @@
 
       .switcher-thumbs {
         padding-inline-end: var(--pad-right);
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent 0,
+          #000 max(0px, calc(var(--pad-left) - 10px)),
+          #000 calc(100% - max(0px, calc(var(--pad-right) - 10px))),
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          90deg,
+          transparent 0,
+          #000 max(0px, calc(var(--pad-left) - 10px)),
+          #000 calc(100% - max(0px, calc(var(--pad-right) - 10px))),
+          transparent 100%
+        );
       }
 
       .switcher-arrows {
         position: static;
-        padding-inline: 0;
-        background: none;
         pointer-events: auto;
         justify-content: flex-end;
       }
