@@ -627,14 +627,14 @@
     }
 
     /* ── Persistent Docked Player ──────────────────────────── */
-    /* Desktop: hideaway side pane peeking the 120px Bandcamp art + play button on the right edge;
-       expands smoothly on hover, focus-within, or .is-expanded. Zero status bar needed. */
+    /* Desktop: hideaway side pane peeking the 120px album art on the right edge;
+       expands smoothly on hover, focus-within, or .is-expanded. */
     .player-dock {
       position: fixed;
       top: calc(var(--header-h) + 1.25rem);
       right: 0;
       z-index: 50;
-      width: min(392px, calc(100vw - 1.5rem));
+      width: min(492px, calc(100vw - 1.5rem));
       padding: 8px;
       border-radius: 16px 0 0 16px;
       background: var(--surface-elevated);
@@ -650,13 +650,36 @@
     .player-dock.is-active {
       opacity: 1;
       pointer-events: auto;
-      transform: translateX(calc(100% - 134px));
+      transform: translateX(calc(100% - 136px));
     }
 
     .player-dock.is-active:hover,
     .player-dock.is-active:focus-within,
     .player-dock.is-active.is-expanded {
       transform: translateX(0);
+    }
+
+    .player-dock-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .player-dock-art {
+      width: 120px;
+      height: 120px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+      outline: 1px solid oklch(1 0 0 / 0.14);
+      outline-offset: -1px;
+    }
+
+    .player-dock-embed {
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .player-dock-close {
@@ -1079,6 +1102,11 @@
         transform: translateY(0);
       }
 
+      .player-dock-art {
+        width: 84px;
+        height: 84px;
+      }
+
       .player-dock-close {
         top: -16px;
         left: auto;
@@ -1282,7 +1310,10 @@
         <path d="M4 4l8 8M12 4l-8 8" />
       </svg>
     </button>
-    <div class="player-dock-embed" id="player-embed"></div>
+    <div class="player-dock-row">
+      <img class="player-dock-art" id="player-art" src="" width="120" height="120" alt="">
+      <div class="player-dock-embed" id="player-embed"></div>
+    </div>
   </aside>
 
   <script>
@@ -1502,6 +1533,7 @@
     const togglePlayerBtn = document.getElementById("toggle-player");
     const togglePlayerLabel = document.getElementById("toggle-player-label");
     const playerDock = document.getElementById("player-dock");
+    const playerArt = document.getElementById("player-art");
     const playerEmbed = document.getElementById("player-embed");
     const stopPlayerBtn = document.getElementById("stop-player");
     const switcherThumbs = document.getElementById("switcher-thumbs");
@@ -1527,7 +1559,9 @@
 
     function compactEmbedSrc(src) {
       if (!src) return "";
-      return src.replace("tracklist=true", "tracklist=false");
+      return src
+        .replace("tracklist=true", "tracklist=false")
+        .replace("artwork=small", "artwork=none");
     }
 
     function syncUrl(entryId) {
@@ -1606,6 +1640,8 @@
 
       if (playingIndex !== index) {
         playingIndex = index;
+        playerArt.src = entry.artworkUrl || "";
+        playerArt.alt = `${entry.album} cover art`;
         playerEmbed.innerHTML = `<iframe src="${embedSrc}" seamless title="${entry.artist} — ${entry.track} on Bandcamp"></iframe>`;
       }
 
