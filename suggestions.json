@@ -96,6 +96,8 @@
     "intro": "A pillar of New York's downtown avant-garde—and the unmistakable trombone voice alongside Arthur Russell—Peter Zummo describes his open-form idiom as 'minimalism plus a whole lot more.' Captured in a single March 2020 Copenhagen session just before the world locked down, the 16-minute 'Prepare For Docking' gathers an inspired cross-generational ensemble—including Guatemalan experimental cellist Mabe Fratti and multi-instrumentalist Peter Broderick—to let Zummo's elastic, improvisatory trombone and didgeridoo drift through warm analog synthesizers, electric organ, and hypnotic ensemble pulse.",
     "whyListen": "Zummo plays trombone like a conversationalist who never rushes a sentence: his warm, vocalized glissandi and improvisatory turns weave effortlessly through Sebastian Rojas's glowing synths and Mabe Fratti's resonant cello, bridging 1980s loft minimalism and contemporary electroacoustic chamber improv.",
     "artworkUrl": "https://f4.bcbits.com/img/a3228069429_16.jpg",
+    "artworkFocalPoint": "50% 50%",
+    "accent": "#6fffe9",
     "listenUrls": {
       "bandcamp": "https://peterzummo.bandcamp.com/album/deep-drive-2",
       "artistSite": {
@@ -206,6 +208,11 @@
     "intro": "Pivoting sharply from solitary noise and subterranean drone into kinetic Afro-futurist propulsion, Italian trombonist and producer Gianluca Petrella opens Universal Language with a five-minute launch sequence. Leading his five-piece Cosmic Renaissance collective, Petrella threads fiery, effects-laced trombone improvisation through analog synthesizers, interlocking percussion, and live-sampled drums until Sun Ra's cosmic jazz lineage collides head-on with Milanese electronic club culture.",
     "whyListen": "Petrella refuses to choose between virtuoso jazz horn playing and full-bodied electronic production: his trombone darts in and out of billowing synth pads, trumpet counter-lines, and elastic bass grooves with a joyful, swaggering urgency that shakes the catalog awake.",
     "artworkUrl": "https://f4.bcbits.com/img/a0059786817_16.jpg",
+    "artworkFocalPoint": {
+      "desktop": "54% 62%",
+      "mobile": "50% 60%"
+    },
+    "accent": "#e394ff",
     "listenUrls": {
       "bandcamp": "https://cosmicrenaissance.bandcamp.com/album/universal-language",
       "physicalEdition": "https://gianlucapetrella.bandcamp.com/album/cosmic-renaissance-universal-language"
@@ -273,6 +280,8 @@
     "intro": "Best known as the brass engine of Copenhagen's ferocious noise-improv quartet Selvhenter, Danish trombonist Maria Bertel treats amplification as a magnifying glass on her solo Relative Pitch album Monophonic. Opening with the 7-minute 'Sci-fi', she pushes mouthpiece buzz, shifting harmonics, valve clicks, and circular-breathed multiphonics through high-gain electronics until a single acoustic horn mutates into a swarming, alien transmission.",
     "whyListen": "Mastered by electroacoustic wizard Stephan Mathieu, 'Sci-fi' turns the trombone inside out—exposing the normally inaudible micro-acoustics of breath, spit, and vibrating metal at towering, sci-fi scale without ever losing the raw physicality of live improvisation.",
     "artworkUrl": "https://f4.bcbits.com/img/a1340235803_16.jpg",
+    "artworkFocalPoint": "50% 45%",
+    "accent": "#d4f759",
     "listenUrls": {
       "bandcamp": "https://relativepitchrecords.bandcamp.com/album/monophonic",
       "labelSite": "https://relativepitchrecords.bandcamp.com/"
@@ -345,6 +354,8 @@
     "intro": "Originally issued in August 2010 as a run of 100 bright orange C10 cassettes in hand-stamped brown carton sleeves, The Hilary Jeffery Tape pairs Dutch sound artist Rutger Zuydervelt (Machinefabriek) with British-born, Berlin-based trombonist Hilary Jeffery—known for his microtonal low-brass work and custom 'tromboscillator' setups. On Side A's 'Hilary', Jeffery's improvised trombone phrases are stretched, layered, and dissolved through Zuydervelt's granular electronics into a smoldering, fog-bound horizon.",
     "whyListen": "It bridges live brass improvisation and tactile tape-era sound design: instead of treating electronics as an effect pedal on top of the horn, Zuydervelt sculpts Jeffery's breath and overtones into a slow-moving, cinematic architecture where acoustic brass and magnetic hiss become indistinguishable.",
     "artworkUrl": "https://f4.bcbits.com/img/a0089710636_16.jpg",
+    "artworkFocalPoint": "50% 45%",
+    "accent": "#ff9248",
     "listenUrls": {
       "bandcamp": "https://machinefabriek.bandcamp.com/album/dubbeltjes",
       "artistSite": "https://hiljef.com/",
@@ -414,6 +425,8 @@
     "intro": "Recorded over three solitary days at Koda Sound in upstate New York, Kalia Vandever opens her debut solo LP We Fell in Turn by turning the trombone into a tide pool of memory. Using subtle delay pedals, looping, and ghostly vocal breath, she stretches single improvised brass phrases until they blur into warm, salt-washed ambient horizons.",
     "whyListen": "After the geological rumble of RAGE Thormbones and the raw anatomical friction of Beam Splitter, Vandever reveals the opposite pole of electroacoustic trombone: radical stillness. Each slide inflection hangs in suspended decay, hovering in the hypnagogic space between waking and dreaming.",
     "artworkUrl": "https://f4.bcbits.com/img/a2577417450_16.jpg",
+    "artworkFocalPoint": "50% 38%",
+    "accent": "#7ec8e3",
     "listenUrls": {
       "bandcamp": "https://kaliavandever.bandcamp.com/album/we-fell-in-turn",
       "artistSite": "https://www.kaliavandever.com/"
@@ -477,6 +490,8 @@
     "intro": "On the 22-minute Side B centerpiece of their debut LP Rough Tongue, Norwegian trombonist Henrik Munkeby Nørstebø and Taiwanese-American vocalist Audrey Chen lock into a ferocious, hyper-intimate duet. Captured live in 2016 with close amplification and raw analog electronics, trombone and voice stop behaving like separate instruments and fuse into a single scarred, breathing nervous system.",
     "whyListen": "Where solo brass can feel architectural, Beam Splitter makes it anatomical: you hear wet glottal clicks, split-tone brass multiphonics, and crackling mic proximity colliding so tightly that you lose track of which sound is lung, which is slide, and which is circuit.",
     "artworkUrl": "https://f4.bcbits.com/img/a1001535514_16.jpg",
+    "artworkFocalPoint": "50% 46%",
+    "accent": "#ff7659",
     "listenUrls": {
       "bandcamp": "https://corvorecords.bandcamp.com/album/rough-tongue",
       "artistSite": "https://beamsplitter.org/"
@@ -536,6 +551,8 @@
     "intro": "Two trombones pushed past the threshold of brass into something geological. On this 20-minute opener from Breaking Ships, Mattie Barbier and Weston Olencki use millimeter-scale shifts in airflow, hand-built preparations, close amplification, and electronic processing to turn paired low brass into a breathing, speaker-rattling organism.",
     "whyListen": "It dissolves the boundary between acoustic trombone and physical-modeling synthesis—you hear beating difference tones, metallic creaks, and subterranean pressure waves that feel less like a jazz horn and more like a ship's hull groaning in deep water.",
     "artworkUrl": "https://f4.bcbits.com/img/a1714936130_16.jpg",
+    "artworkFocalPoint": "50% 54%",
+    "accent": "#f2a93b",
     "listenUrls": {
       "bandcamp": "https://triptickstapes.bandcamp.com/album/breaking-ships",
       "artistSite": "https://www.ragethormbones.com/"
