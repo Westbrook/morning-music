@@ -660,55 +660,37 @@
       line-height: 1.5;
     }
 
-    /* ── Persistent Docked Player ──────────────────────────── */
-    /* Desktop: hideaway side pane peeking the 120px album art on the right edge;
-       expands smoothly on hover, focus-within, or .is-expanded. */
+    /* ── Persistent Docked Player (Bandcamp size=small = 42px) ── */
+    /* Desktop (> 760px): centered cleanly inside the fixed header between .brand and .site-nav */
     .player-dock {
       position: fixed;
-      top: calc(var(--header-h) + 1.25rem);
-      right: 0;
+      top: calc((var(--header-h) - 50px) / 2);
+      left: 50%;
       z-index: 50;
-      width: min(492px, calc(100vw - 1.5rem));
-      padding: 8px;
-      border-radius: 16px 0 0 16px;
-      background: var(--surface-elevated);
+      width: min(390px, calc(100vw - 26rem));
+      padding: 4px 6px 4px 4px;
+      border-radius: 10px;
+      background: rgba(14, 13, 12, 0.88);
       box-shadow:
         0 0 0 1px oklch(1 0 0 / 0.14),
-        0 18px 48px rgba(0, 0, 0, 0.56);
-      transform: translateX(108%);
+        0 8px 24px rgba(0, 0, 0, 0.42);
+      transform: translate(-50%, -8px);
       opacity: 0;
       pointer-events: none;
-      transition: transform 380ms var(--ease-drawer), opacity 240ms var(--ease-out);
+      transition: transform 280ms var(--ease-out), opacity 220ms var(--ease-out);
     }
 
     .player-dock.is-active {
       opacity: 1;
       pointer-events: auto;
-      transform: translateX(calc(100% - 136px));
-    }
-
-    .player-dock.is-active:hover,
-    .player-dock.is-active:focus-within,
-    .player-dock.is-active.is-expanded {
-      transform: translateX(0);
+      transform: translate(-50%, 0);
     }
 
     .player-dock-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       min-width: 0;
-    }
-
-    .player-dock-art {
-      width: 120px;
-      height: 120px;
-      border-radius: 8px;
-      object-fit: cover;
-      display: block;
-      flex-shrink: 0;
-      outline: 1px solid oklch(1 0 0 / 0.14);
-      outline-offset: -1px;
     }
 
     .player-dock-embed {
@@ -716,35 +698,34 @@
       min-width: 0;
     }
 
+    .player-dock-embed iframe {
+      display: block;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 42px;
+      border: 0;
+      border-radius: 6px;
+      pointer-events: auto;
+    }
+
     .player-dock-close {
-      position: absolute;
-      top: -12px;
-      left: -12px;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: var(--surface-elevated);
+      flex-shrink: 0;
       color: var(--ink-soft);
-      border: 1px solid oklch(1 0 0 / 0.2);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      border: 1px solid transparent;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      opacity: 0;
-      transform: scale(0.9);
-      transition: opacity 180ms ease, transform 180ms var(--ease-out), color 160ms ease, border-color 160ms ease;
-    }
-
-    .player-dock.is-active:hover .player-dock-close,
-    .player-dock.is-active:focus-within .player-dock-close,
-    .player-dock.is-active.is-expanded .player-dock-close {
-      opacity: 1;
-      transform: scale(1);
+      transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, transform 150ms var(--ease-out);
     }
 
     .player-dock-close:hover {
       color: var(--ink);
       border-color: var(--accent);
+      background: rgba(245, 240, 232, 0.08);
     }
 
     .player-dock-close:active {
@@ -754,27 +735,6 @@
     .player-dock-close svg {
       width: 14px;
       height: 14px;
-    }
-
-    .player-dock-embed iframe {
-      display: block;
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 120px;
-      border: 0;
-      border-radius: 8px;
-      pointer-events: auto;
-    }
-
-    .player-dock.is-slim .player-dock-art {
-      width: 42px;
-      height: 42px;
-      border-radius: 6px;
-    }
-
-    .player-dock.is-slim .player-dock-embed iframe {
-      height: 42px;
     }
 
     /* ── Background Switcher ───────────────────────────────── */
@@ -1101,6 +1061,37 @@
       }
     }
 
+    @media (max-width: 760px) {
+      /* Compact viewports: sticky bottom footer player */
+      .player-dock {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        border-radius: 16px 16px 0 0;
+        padding: 10px var(--pad-right) max(10px, env(safe-area-inset-bottom, 0px)) var(--pad-left);
+        background: var(--surface-elevated);
+        transform: translateY(108%);
+      }
+
+      .player-dock.is-active {
+        transform: translateY(0);
+      }
+
+      .player-dock-close {
+        border-color: var(--line);
+      }
+
+      body.has-player .stage {
+        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.has-player .site-footer {
+        padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
     @media (max-width: 600px) {
       :root {
         --header-h: 4rem;
@@ -1136,56 +1127,6 @@
 
       .switcher-arrows {
         display: none;
-      }
-
-      /* Mobile: slim sticky bottom footer player (Bandcamp size=small = 42px) */
-      .player-dock {
-        top: auto;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        width: 100%;
-        border-radius: 16px 16px 0 0;
-        padding: 10px var(--pad-right) max(10px, env(safe-area-inset-bottom, 0px)) var(--pad-left);
-        transform: translateY(108%);
-      }
-
-      .player-dock.is-active,
-      .player-dock.is-active:hover,
-      .player-dock.is-active:focus-within,
-      .player-dock.is-active.is-expanded {
-        transform: translateY(0);
-      }
-
-      .player-dock-art {
-        width: 84px;
-        height: 84px;
-      }
-
-      .player-dock-close {
-        top: -16px;
-        left: auto;
-        right: var(--pad-right);
-        width: 34px;
-        height: 34px;
-        opacity: 1;
-        transform: none;
-      }
-
-      body.has-player .stage {
-        padding-bottom: calc(144px + env(safe-area-inset-bottom, 0px));
-      }
-
-      body.has-player .site-footer {
-        padding-bottom: calc(156px + env(safe-area-inset-bottom, 0px));
-      }
-
-      body.has-player.has-slim-player .stage {
-        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
-      }
-
-      body.has-player.has-slim-player .site-footer {
-        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
       }
 
       .archive-row:hover .archive-title {
@@ -1367,16 +1308,15 @@
     <a href="./suggestions.json">suggestions.json</a>
   </footer>
 
-  <!-- Persistent Docked Player (hideaway side pane on desktop, sticky footer on mobile) -->
+  <!-- Persistent Docked Player (centered in header on desktop, sticky footer on mobile) -->
   <aside class="player-dock" id="player-dock" aria-label="Audio player">
-    <button class="player-dock-close" id="stop-player" type="button" aria-label="Stop and close player">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-        <path d="M4 4l8 8M12 4l-8 8" />
-      </svg>
-    </button>
     <div class="player-dock-row">
-      <img class="player-dock-art" id="player-art" src="" width="120" height="120" alt="">
       <div class="player-dock-embed" id="player-embed"></div>
+      <button class="player-dock-close" id="stop-player" type="button" aria-label="Stop and close player">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" />
+        </svg>
+      </button>
     </div>
   </aside>
 
@@ -1585,7 +1525,6 @@
     let activeBgSlot = "a";
     let isNotesOpen = false;
     let switchTimer = null;
-    let dockCollapseTimer = null;
 
     const stage = document.getElementById("stage");
     const stageScroll = document.getElementById("stage-scroll");
@@ -1608,7 +1547,6 @@
     const togglePlayerBtn = document.getElementById("toggle-player");
     const togglePlayerLabel = document.getElementById("toggle-player-label");
     const playerDock = document.getElementById("player-dock");
-    const playerArt = document.getElementById("player-art");
     const playerEmbed = document.getElementById("player-embed");
     const stopPlayerBtn = document.getElementById("stop-player");
     const switcherThumbs = document.getElementById("switcher-thumbs");
@@ -1653,17 +1591,12 @@
       return null;
     }
 
-    function compactEmbedSrc(src, { slim = false } = {}) {
+    function compactEmbedSrc(src) {
       if (!src) return "";
-      if (slim) {
-        return src
-          .replace("size=large", "size=small")
-          .replace(/\/tracklist=(true|false)/, "")
-          .replace(/\/artwork=(small|large|none)/, "");
-      }
       return src
-        .replace("tracklist=true", "tracklist=false")
-        .replace("artwork=small", "artwork=none");
+        .replace("size=large", "size=small")
+        .replace(/\/tracklist=(true|false)/, "")
+        .replace(/\/artwork=(small|large|none)/, "");
     }
 
     function syncUrl(entryId) {
@@ -1735,43 +1668,22 @@
       }
     }
 
-    function scheduleDockCollapse(delayMs = 4500) {
-      clearTimeout(dockCollapseTimer);
-      dockCollapseTimer = setTimeout(() => {
-        if (!playerDock.matches(":hover") && !playerDock.matches(":focus-within")) {
-          playerDock.classList.remove("is-expanded");
-        }
-      }, delayMs);
-    }
-
     function loadPlayerFor(index) {
       const entry = entries[index];
-      const isMobile = window.matchMedia("(max-width: 600px)").matches;
       const rawEmbedSrc = resolveActiveUrl(entry && entry.embed && entry.embed.iframeSrc);
-      const embedSrc = compactEmbedSrc(rawEmbedSrc, { slim: isMobile });
+      const embedSrc = compactEmbedSrc(rawEmbedSrc);
       if (!embedSrc) return;
 
       if (playingIndex !== index) {
         playingIndex = index;
-        playerDock.classList.toggle("is-slim", isMobile);
-        document.body.classList.toggle("has-slim-player", isMobile);
-        const artUrl = resolveActiveUrl(entry.artworkUrl);
-        playerArt.src = artUrl || "";
-        playerArt.alt = `${entry.album} cover art`;
         playerEmbed.innerHTML = `<iframe src="${embedSrc}" allow="autoplay" seamless title="${entry.artist} — ${entry.track} on Bandcamp"></iframe>`;
       }
 
-      // Slide full player out on desktop right away, then auto-collapse to the 120px cover peek
-      playerDock.classList.add("is-expanded");
-      scheduleDockCollapse(4500);
       updatePlayerControls();
     }
 
     function stopPlayer() {
-      clearTimeout(dockCollapseTimer);
       playingIndex = null;
-      playerDock.classList.remove("is-expanded", "is-slim");
-      document.body.classList.remove("has-slim-player");
       playerEmbed.innerHTML = "";
       updatePlayerControls();
     }
@@ -1939,26 +1851,7 @@
       setNotesOpen(!isNotesOpen);
     });
 
-    playerDock.addEventListener("mouseenter", () => {
-      clearTimeout(dockCollapseTimer);
-    });
-
-    playerDock.addEventListener("mouseleave", () => {
-      clearTimeout(dockCollapseTimer);
-      playerDock.classList.remove("is-expanded");
-    });
-
-    playerDock.addEventListener("click", () => {
-      if (playingIndex !== null && !playerDock.classList.contains("is-expanded")) {
-        playerDock.classList.add("is-expanded");
-        scheduleDockCollapse(4500);
-      }
-    });
-
-    stopPlayerBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      stopPlayer();
-    });
+    stopPlayerBtn.addEventListener("click", stopPlayer);
 
     prevBtn.addEventListener("click", () => setActiveEntry(activeIndex - 1, { mode: "switch" }));
     nextBtn.addEventListener("click", () => setActiveEntry(activeIndex + 1, { mode: "switch" }));
@@ -1967,9 +1860,8 @@
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
       if (e.key === "ArrowRight") setActiveEntry(activeIndex + 1, { mode: "instant" });
       if (e.key === "ArrowLeft") setActiveEntry(activeIndex - 1, { mode: "instant" });
-      if (e.key === "Escape") {
-        if (isNotesOpen) setNotesOpen(false);
-        playerDock.classList.remove("is-expanded");
+      if (e.key === "Escape" && isNotesOpen) {
+        setNotesOpen(false);
       }
     });
 
