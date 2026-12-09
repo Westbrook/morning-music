@@ -235,41 +235,42 @@
       transform: scale(1);
     }
 
-    /* Multi-layer eased scrims (cubic ease stops eliminate Mach-band lines over artwork) */
+    /* Multi-layer eased scrims (cubic ease stops eliminate Mach-band lines while keeping strong text contrast) */
     .backdrop-scrim {
       position: absolute;
       inset: 0;
       background:
         linear-gradient(
           180deg,
-          rgba(10, 9, 8, 0.76) 0%,
-          rgba(10, 9, 8, 0.62) 6%,
-          rgba(10, 9, 8, 0.42) 13%,
-          rgba(10, 9, 8, 0.22) 20%,
+          rgba(10, 9, 8, 0.72) 0%,
+          rgba(10, 9, 8, 0.58) 6%,
+          rgba(10, 9, 8, 0.39) 13%,
+          rgba(10, 9, 8, 0.21) 20%,
           rgba(10, 9, 8, 0.09) 27%,
-          rgba(10, 9, 8, 0.025) 33%,
-          rgba(10, 9, 8, 0) 38%
+          rgba(10, 9, 8, 0.02) 32%,
+          rgba(10, 9, 8, 0) 36%
         ),
         linear-gradient(
           180deg,
-          rgba(10, 9, 8, 0) 36%,
-          rgba(10, 9, 8, 0.04) 46%,
-          rgba(10, 9, 8, 0.14) 56%,
-          rgba(10, 9, 8, 0.32) 66%,
-          rgba(10, 9, 8, 0.56) 77%,
-          rgba(10, 9, 8, 0.78) 88%,
+          rgba(10, 9, 8, 0) 24%,
+          rgba(10, 9, 8, 0.08) 34%,
+          rgba(10, 9, 8, 0.24) 45%,
+          rgba(10, 9, 8, 0.46) 56%,
+          rgba(10, 9, 8, 0.68) 68%,
+          rgba(10, 9, 8, 0.85) 82%,
           rgba(10, 9, 8, 0.94) 100%
         ),
         linear-gradient(
           90deg,
-          rgba(10, 9, 8, 0.64) 0%,
-          rgba(10, 9, 8, 0.52) 14%,
-          rgba(10, 9, 8, 0.36) 28%,
-          rgba(10, 9, 8, 0.21) 42%,
-          rgba(10, 9, 8, 0.1) 56%,
-          rgba(10, 9, 8, 0.03) 68%,
-          rgba(10, 9, 8, 0) 78%
-        );
+          rgba(10, 9, 8, 0.54) 0%,
+          rgba(10, 9, 8, 0.44) 16%,
+          rgba(10, 9, 8, 0.32) 32%,
+          rgba(10, 9, 8, 0.2) 48%,
+          rgba(10, 9, 8, 0.11) 64%,
+          rgba(10, 9, 8, 0.04) 76%,
+          rgba(10, 9, 8, 0) 88%
+        ),
+        rgba(10, 9, 8, 0.24);
     }
 
     /* ── Header ────────────────────────────────────────────── */
@@ -1233,24 +1234,25 @@
         background:
           linear-gradient(
             180deg,
-            rgba(10, 9, 8, 0.78) 0%,
-            rgba(10, 9, 8, 0.62) 6%,
-            rgba(10, 9, 8, 0.4) 13%,
-            rgba(10, 9, 8, 0.19) 20%,
-            rgba(10, 9, 8, 0.07) 26%,
+            rgba(10, 9, 8, 0.72) 0%,
+            rgba(10, 9, 8, 0.56) 6%,
+            rgba(10, 9, 8, 0.36) 13%,
+            rgba(10, 9, 8, 0.17) 20%,
+            rgba(10, 9, 8, 0.06) 26%,
             rgba(10, 9, 8, 0.015) 31%,
             rgba(10, 9, 8, 0) 35%
           ),
           linear-gradient(
             180deg,
-            rgba(10, 9, 8, 0) 28%,
-            rgba(10, 9, 8, 0.06) 38%,
-            rgba(10, 9, 8, 0.2) 50%,
-            rgba(10, 9, 8, 0.44) 62%,
-            rgba(10, 9, 8, 0.7) 75%,
-            rgba(10, 9, 8, 0.88) 88%,
+            rgba(10, 9, 8, 0) 18%,
+            rgba(10, 9, 8, 0.1) 28%,
+            rgba(10, 9, 8, 0.28) 40%,
+            rgba(10, 9, 8, 0.52) 54%,
+            rgba(10, 9, 8, 0.74) 68%,
+            rgba(10, 9, 8, 0.9) 84%,
             rgba(10, 9, 8, 0.96) 100%
-          );
+          ),
+          rgba(10, 9, 8, 0.26);
       }
 
       .switcher-thumbs {
