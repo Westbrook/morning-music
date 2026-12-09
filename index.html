@@ -52,6 +52,10 @@
       padding: 0;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     html {
       scroll-behavior: smooth;
       background-color: var(--bg);
@@ -549,6 +553,15 @@
 
     .drawer-inner {
       overflow: hidden;
+      visibility: hidden;
+      pointer-events: none;
+      transition: visibility 0s linear 380ms;
+    }
+
+    .drawer.is-open .drawer-inner {
+      visibility: visible;
+      pointer-events: auto;
+      transition-delay: 0s;
     }
 
     /* Pad inside drawer-inner so elevated shadow & outer ring never clip */
@@ -571,12 +584,93 @@
       overscroll-behavior: contain;
     }
 
+    .drawer-player {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .drawer-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .drawer-now-playing {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+      min-height: 36px;
+      padding: 0.2rem 0.65rem;
+      margin-inline-start: -0.65rem;
+      border-radius: 999px;
+      font-size: var(--size-body);
+      color: var(--ink-soft);
+      text-align: left;
+      transition: color 160ms ease;
+    }
+
+    .drawer-now-playing:hover {
+      color: var(--ink);
+    }
+
+    .drawer-now-playing-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .drawer-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .drawer-stop {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: var(--size-body);
+      color: var(--ink-soft);
+      flex-shrink: 0;
+      transition: border-color 160ms ease, color 160ms ease, transform 150ms var(--ease-out);
+    }
+
+    .drawer-stop:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .drawer-stop:active {
+      transform: scale(0.96);
+    }
+
     .drawer-embed iframe {
       display: block;
       width: 100%;
       height: 120px;
       border: 0;
       border-radius: 8px;
+    }
+
+    /* Keep cross-origin iframe mounted and playing when collapsed without OOPIF paint bleed */
+    .drawer:not(.is-open) .drawer-embed iframe {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 400px;
+      height: 120px;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .drawer-meta {
@@ -1070,6 +1164,10 @@
                 <span id="toggle-player-label">Listen</span>
               </button>
 
+              <button class="btn-ghost" id="reveal-player" type="button" hidden>
+                <span>Show Player</span>
+              </button>
+
               <a class="btn-ghost" id="bandcamp-link" href="https://peterzummo.bandcamp.com/album/deep-drive-2" target="_blank" rel="noopener noreferrer">
                 <span>Bandcamp</span>
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1093,7 +1191,16 @@
         <div class="drawer-inner">
           <div class="drawer-pad">
             <div class="drawer-content">
-              <div class="drawer-embed" id="drawer-embed"></div>
+              <div class="drawer-player">
+                <div class="drawer-status" id="drawer-status" hidden>
+                  <button class="drawer-now-playing" id="drawer-now-playing" type="button">
+                    <span class="drawer-dot" aria-hidden="true"></span>
+                    <span class="drawer-now-playing-text" id="drawer-now-playing-text"></span>
+                  </button>
+                  <button class="drawer-stop" id="stop-player" type="button">Stop</button>
+                </div>
+                <div class="drawer-embed" id="drawer-embed"></div>
+              </div>
               <div class="drawer-meta">
                 <p class="drawer-why" id="drawer-why"></p>
                 <p class="drawer-credits" id="drawer-credits"></p>
@@ -1327,6 +1434,7 @@
 
     let entries = FALLBACK_ENTRIES;
     let activeIndex = 0;
+    let playingIndex = null;
     let activeBgSlot = "a";
     let isDrawerOpen = false;
     let switchTimer = null;
@@ -1344,7 +1452,12 @@
     const artistLinkLabel = document.getElementById("artist-link-label");
     const togglePlayerBtn = document.getElementById("toggle-player");
     const togglePlayerLabel = document.getElementById("toggle-player-label");
+    const revealPlayerBtn = document.getElementById("reveal-player");
     const playerDrawer = document.getElementById("player-drawer");
+    const drawerStatus = document.getElementById("drawer-status");
+    const drawerNowPlayingBtn = document.getElementById("drawer-now-playing");
+    const drawerNowPlayingText = document.getElementById("drawer-now-playing-text");
+    const stopPlayerBtn = document.getElementById("stop-player");
     const drawerEmbed = document.getElementById("drawer-embed");
     const drawerWhy = document.getElementById("drawer-why");
     const drawerCredits = document.getElementById("drawer-credits");
@@ -1424,18 +1537,63 @@
       }
     }
 
-    function renderDrawer(entry) {
-      const embedSrc = compactEmbedSrc(entry.embed && entry.embed.iframeSrc);
-      if (isDrawerOpen && embedSrc) {
-        drawerEmbed.innerHTML = `<iframe src="${embedSrc}" seamless title="${entry.artist} — ${entry.track} on Bandcamp"></iframe>`;
-      } else if (!isDrawerOpen) {
-        drawerEmbed.innerHTML = "";
+    function updatePlayerControls() {
+      const isViewingPlaying = playingIndex === activeIndex;
+      const hasLoadedTrack = playingIndex !== null;
+
+      playerDrawer.classList.toggle("is-open", isDrawerOpen);
+
+      if (!hasLoadedTrack) {
+        togglePlayerLabel.textContent = "Listen";
+        togglePlayerBtn.setAttribute("aria-expanded", "false");
+        revealPlayerBtn.hidden = true;
+        drawerStatus.hidden = true;
+      } else if (isViewingPlaying) {
+        togglePlayerLabel.textContent = isDrawerOpen ? "Hide Player" : "Show Player";
+        togglePlayerBtn.setAttribute("aria-expanded", String(isDrawerOpen));
+        revealPlayerBtn.hidden = true;
+        drawerStatus.hidden = false;
+      } else {
+        togglePlayerLabel.textContent = "Play This Track";
+        togglePlayerBtn.setAttribute("aria-expanded", "false");
+        revealPlayerBtn.hidden = false;
+        revealPlayerBtn.querySelector("span").textContent = isDrawerOpen ? "Hide Player" : "Show Player";
+        drawerStatus.hidden = false;
       }
 
+      if (hasLoadedTrack) {
+        const playingEntry = entries[playingIndex];
+        drawerNowPlayingText.textContent = `${playingEntry.artist} — ${playingEntry.track}`;
+      }
+    }
+
+    function loadPlayerFor(index) {
+      const entry = entries[index];
+      const embedSrc = compactEmbedSrc(entry && entry.embed && entry.embed.iframeSrc);
+      if (!embedSrc) return;
+
+      if (playingIndex !== index) {
+        playingIndex = index;
+        drawerEmbed.innerHTML = `<iframe src="${embedSrc}" seamless title="${entry.artist} — ${entry.track} on Bandcamp"></iframe>`;
+      }
+
+      isDrawerOpen = true;
+      updatePlayerControls();
+    }
+
+    function stopPlayer() {
+      playingIndex = null;
+      isDrawerOpen = false;
+      drawerEmbed.innerHTML = "";
+      updatePlayerControls();
+    }
+
+    function renderDrawerMeta(entry) {
       drawerWhy.textContent = entry.whyListen || "";
       const names = (entry.members || []).map((m) => m.name).join(", ");
       const metaParts = [names, entry.label, entry.duration].filter(Boolean);
       drawerCredits.textContent = metaParts.join(" · ");
+      updatePlayerControls();
     }
 
     function applyEntryContent(entry) {
@@ -1459,7 +1617,7 @@
         artistLink.hidden = true;
       }
 
-      renderDrawer(entry);
+      renderDrawerMeta(entry);
 
       document.querySelectorAll(".thumb-btn").forEach((btn, i) => {
         const active = i === activeIndex;
@@ -1558,12 +1716,26 @@
     }
 
     togglePlayerBtn.addEventListener("click", () => {
-      isDrawerOpen = !isDrawerOpen;
-      playerDrawer.classList.toggle("is-open", isDrawerOpen);
-      togglePlayerBtn.setAttribute("aria-expanded", String(isDrawerOpen));
-      togglePlayerLabel.textContent = isDrawerOpen ? "Close Player" : "Listen";
-      renderDrawer(entries[activeIndex]);
+      if (playingIndex !== activeIndex) {
+        loadPlayerFor(activeIndex);
+      } else {
+        isDrawerOpen = !isDrawerOpen;
+        updatePlayerControls();
+      }
     });
+
+    revealPlayerBtn.addEventListener("click", () => {
+      isDrawerOpen = !isDrawerOpen;
+      updatePlayerControls();
+    });
+
+    drawerNowPlayingBtn.addEventListener("click", () => {
+      if (playingIndex !== null && playingIndex !== activeIndex) {
+        setActiveEntry(playingIndex, { mode: "switch", scrollToTop: true });
+      }
+    });
+
+    stopPlayerBtn.addEventListener("click", stopPlayer);
 
     prevBtn.addEventListener("click", () => setActiveEntry(activeIndex - 1, { mode: "switch" }));
     nextBtn.addEventListener("click", () => setActiveEntry(activeIndex + 1, { mode: "switch" }));
@@ -1572,7 +1744,10 @@
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
       if (e.key === "ArrowRight") setActiveEntry(activeIndex + 1, { mode: "instant" });
       if (e.key === "ArrowLeft") setActiveEntry(activeIndex - 1, { mode: "instant" });
-      if (e.key === "Escape" && isDrawerOpen) togglePlayerBtn.click();
+      if (e.key === "Escape" && isDrawerOpen) {
+        isDrawerOpen = false;
+        updatePlayerControls();
+      }
     });
 
     window.addEventListener("scroll", () => {
