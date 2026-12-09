@@ -1,5 +1,112 @@
 [
   {
+    "id": "2026-12-09-peter-zummo-prepare-for-docking",
+    "dateSuggested": "2026-12-09",
+    "track": "Prepare For Docking",
+    "duration": "16:12",
+    "artist": "Peter Zummo",
+    "album": "Deep Drive 2 +",
+    "label": "Tin Angel Records / Unheard of Hope",
+    "releaseYear": 2023,
+    "releaseDate": "2023-05-05",
+    "recordingDate": "2020-03-05",
+    "recordingLocation": "The Village Recording, Copenhagen, Denmark",
+    "hometown": "New York, NY",
+    "members": [
+      {
+        "name": "Peter Zummo",
+        "instruments": [
+          "trombone",
+          "voice",
+          "electric piano",
+          "didgeridoo",
+          "trumpet",
+          "improvisation",
+          "composition"
+        ],
+        "hometown": "New York, NY"
+      },
+      {
+        "name": "Mabe Fratti",
+        "instruments": [
+          "cello",
+          "vocals (The Docking Choir)"
+        ],
+        "hometown": "Guatemala City, Guatemala / Mexico City, Mexico"
+      },
+      {
+        "name": "Peter Broderick",
+        "instruments": [
+          "violin",
+          "drums",
+          "synthesizer",
+          "vocals (The Docking Choir)"
+        ],
+        "hometown": "Portland, OR / Ireland"
+      },
+      {
+        "name": "Sebastian Rojas",
+        "instruments": [
+          "synthesizer",
+          "electric organ",
+          "vocals (The Docking Choir)"
+        ]
+      },
+      {
+        "name": "Joe Carvell",
+        "instruments": [
+          "acoustic bass",
+          "electric bass",
+          "vocals (The Docking Choir)"
+        ]
+      }
+    ],
+    "credits": {
+      "recordedBy": "Rasmus at The Village Recording, Copenhagen"
+    },
+    "genres": [
+      "Minimalism Plus",
+      "Downtown Avant-Garde",
+      "Electroacoustic",
+      "Experimental",
+      "Chamber Improvisation",
+      "Ambient"
+    ],
+    "instruments": [
+      "Trombone",
+      "Synthesizer",
+      "Electric Organ",
+      "Cello",
+      "Violin",
+      "Drums",
+      "Acoustic Bass",
+      "Electric Bass",
+      "Didgeridoo",
+      "Voice"
+    ],
+    "sonicTags": [
+      "hypnotic",
+      "luminous",
+      "minimalist",
+      "elastic",
+      "warm",
+      "long-form",
+      "conversational"
+    ],
+    "intro": "A pillar of New York's downtown avant-garde—and the unmistakable trombone voice alongside Arthur Russell—Peter Zummo describes his open-form idiom as 'minimalism plus a whole lot more.' Captured in a single March 2020 Copenhagen session just before the world locked down, the 16-minute 'Prepare For Docking' gathers an inspired cross-generational ensemble—including Guatemalan experimental cellist Mabe Fratti and multi-instrumentalist Peter Broderick—to let Zummo's elastic, improvisatory trombone and didgeridoo drift through warm analog synthesizers, electric organ, and hypnotic ensemble pulse.",
+    "whyListen": "Zummo plays trombone like a conversationalist who never rushes a sentence: his warm, vocalized glissandi and improvisatory turns weave effortlessly through Sebastian Rojas's glowing synths and Mabe Fratti's resonant cello, bridging 1980s loft minimalism and contemporary electroacoustic chamber improv.",
+    "artworkUrl": "https://f4.bcbits.com/img/a3228069429_16.jpg",
+    "listenUrls": {
+      "bandcamp": "https://peterzummo.bandcamp.com/album/deep-drive-2",
+      "artistSite": "https://peterzummo.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "3898327031",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=3898327031/size=large/bgcol=111111/linkcol=2ec4b6/tracklist=true/artwork=small/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-08-gianluca-petrella-cosmic-renaissance-unknown-dimension",
     "dateSuggested": "2026-12-08",
     "track": "Unknown Dimension",

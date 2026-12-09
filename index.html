@@ -762,6 +762,99 @@
       letter-spacing: 0.01em;
     }
 
+    /* Per-entry visceral theme: Peter Zummo — Deep Drive 2 + */
+    .entry--docking {
+      --entry-accent: #2ec4b6;
+      --entry-accent-hot: #6fffe9;
+      --entry-accent-warm: #f4d35e;
+      --entry-accent-dim: rgba(46, 196, 182, 0.12);
+      border-left-color: var(--entry-accent);
+      background:
+        radial-gradient(circle at 86% 16%, rgba(46, 196, 182, 0.09), transparent 44%),
+        linear-gradient(135deg, rgba(244, 211, 94, 0.03) 0%, transparent 45%),
+        var(--surface);
+    }
+
+    .entry--docking .entry-date,
+    .entry--docking .artist-name,
+    .entry--docking .why-listen .label {
+      color: var(--entry-accent-hot);
+    }
+
+    .entry--docking .why-listen {
+      background: var(--entry-accent-dim);
+      border-left-color: var(--entry-accent);
+    }
+
+    .entry--docking .btn-link {
+      background: var(--entry-accent);
+      color: #0b0a09;
+    }
+
+    .entry--docking .btn-link:hover {
+      background: var(--entry-accent-hot);
+    }
+
+    .entry--docking .btn-link.secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .entry--docking .btn-link.secondary:hover {
+      border-color: var(--entry-accent);
+      color: var(--entry-accent-hot);
+    }
+
+    .docking-bar {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(46, 196, 182, 0.25) 22%,
+        var(--entry-accent) 44%,
+        var(--entry-accent-hot) 50%,
+        var(--entry-accent-warm) 56%,
+        rgba(46, 196, 182, 0.25) 78%,
+        transparent 100%
+      );
+      background-size: 240% 100%;
+      animation: docking-lock 10s ease-in-out infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes docking-lock {
+      0%, 100% { background-position: 0% 50%; opacity: 0.55; }
+      50% { background-position: 100% 50%; opacity: 1; }
+    }
+
+    .docking-cue {
+      border: 1px solid rgba(46, 196, 182, 0.34);
+      background: linear-gradient(100deg, rgba(46, 196, 182, 0.1), rgba(244, 211, 94, 0.04) 65%, transparent);
+      padding: 0.75rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .docking-cue .cue-label {
+      color: var(--entry-accent-warm);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.66rem;
+    }
+
+    .docking-cue .cue-vector {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
     footer {
       margin-top: 4rem;
       padding-top: 1.25rem;
@@ -787,6 +880,107 @@
 
     <main id="feed" class="feed">
       <!-- NEW ENTRIES PREPENDED HERE -->
+
+      <article class="entry entry--docking" id="2026-12-09-peter-zummo-prepare-for-docking" data-date="2026-12-09">
+        <div class="entry-header">
+          <span class="entry-date">2026-12-09 // ENTRY 007</span>
+          <span>16:12 · NEW YORK, NY / COPENHAGEN, DENMARK</span>
+        </div>
+        <div class="docking-bar" aria-hidden="true"></div>
+
+        <div class="entry-grid">
+          <div class="entry-visual">
+            <div class="artwork-wrap">
+              <img
+                src="https://f4.bcbits.com/img/a3228069429_16.jpg"
+                alt="Deep Drive 2 + album artwork for Peter Zummo"
+                loading="lazy"
+              >
+            </div>
+            <div class="artwork-caption">
+              <strong>Deep Drive 2 +</strong>
+              <span>Tin Angel / Unheard of Hope · 2023</span>
+              <span>Recorded Mar 5, 2020 · Copenhagen</span>
+              <span>Engineered by Rasmus · The Village Recording</span>
+            </div>
+          </div>
+
+          <div class="entry-body">
+            <div class="track-meta">
+              <div class="artist-name">Peter Zummo</div>
+              <h2 class="track-title">Prepare For Docking</h2>
+              <div class="album-line">Centerpiece of <em>Deep Drive 2 +</em> (2023) · Tin Angel / Unheard of Hope</div>
+            </div>
+
+            <p class="intro">
+              A pillar of New York's downtown avant-garde—and the unmistakable trombone voice alongside Arthur Russell—Peter Zummo describes his open-form idiom as "minimalism plus a whole lot more." Captured in a single March 2020 Copenhagen session just before the world locked down, the 16-minute "Prepare For Docking" gathers an inspired cross-generational ensemble—including Guatemalan experimental cellist Mabe Fratti and multi-instrumentalist Peter Broderick—to let Zummo's elastic, improvisatory trombone and didgeridoo drift through warm analog synthesizers, electric organ, and hypnotic ensemble pulse.
+            </p>
+
+            <div class="docking-cue">
+              <span class="cue-label">Signal Chain · Trombone, Voice &amp; Analog Synths &rarr; Minimalism Plus</span>
+              <span class="cue-vector">Downtown New York brass intuition locking into a slow, luminous orbit of cello, electric organ, and choral drift.</span>
+            </div>
+
+            <div class="why-listen">
+              <span class="label">Why this hits</span>
+              Zummo plays trombone like a conversationalist who never rushes a sentence: his warm, vocalized glissandi and improvisatory turns weave effortlessly through Sebastian Rojas's glowing synths and Mabe Fratti's resonant cello, bridging 1980s loft minimalism and contemporary electroacoustic chamber improv.
+            </div>
+
+            <div class="musicians">
+              <div class="musician">
+                <div class="musician-name">Peter Zummo</div>
+                <div class="musician-role">Trombone, voice, electric piano, didgeridoo, trumpet · New York, NY</div>
+              </div>
+              <div class="musician">
+                <div class="musician-name">Mabe Fratti</div>
+                <div class="musician-role">Cello, Docking Choir · Guatemala / Mexico City</div>
+              </div>
+              <div class="musician">
+                <div class="musician-name">Peter Broderick</div>
+                <div class="musician-role">Violin, drums, synthesizer, Docking Choir · Portland, OR / Ireland</div>
+              </div>
+              <div class="musician">
+                <div class="musician-name">Sebastian Rojas</div>
+                <div class="musician-role">Synthesizer, electric organ, Docking Choir</div>
+              </div>
+              <div class="musician">
+                <div class="musician-name">Joe Carvell</div>
+                <div class="musician-role">Acoustic &amp; electric bass, Docking Choir</div>
+              </div>
+            </div>
+
+            <div class="player-block">
+              <iframe
+                style="height: 240px;"
+                src="https://bandcamp.com/EmbeddedPlayer/album=3898327031/size=large/bgcol=111111/linkcol=2ec4b6/tracklist=true/artwork=small/transparent=true/"
+                seamless
+                title="Peter Zummo - Deep Drive 2 + (featuring Prepare For Docking) on Bandcamp"
+              >
+                <a href="https://peterzummo.bandcamp.com/album/deep-drive-2">Deep Drive 2 + by Peter Zummo</a>
+              </iframe>
+            </div>
+
+            <div class="links-row">
+              <a class="btn-link" href="https://peterzummo.bandcamp.com/album/deep-drive-2" target="_blank" rel="noopener noreferrer">
+                Listen on Bandcamp ↗
+              </a>
+              <a class="btn-link secondary" href="https://peterzummo.com/" target="_blank" rel="noopener noreferrer">
+                Peter Zummo Site ↗
+              </a>
+            </div>
+
+            <div class="tags">
+              <span class="tag">Minimalism Plus</span>
+              <span class="tag">Downtown Avant-Garde</span>
+              <span class="tag">Electroacoustic</span>
+              <span class="tag">Improvisation</span>
+              <span class="tag">Trombone</span>
+              <span class="tag">Synthesizers</span>
+              <span class="tag">Chamber Improv</span>
+            </div>
+          </div>
+        </div>
+      </article>
 
       <article class="entry entry--cosmic" id="2026-12-08-gianluca-petrella-cosmic-renaissance-unknown-dimension" data-date="2026-12-08">
         <div class="entry-header">
