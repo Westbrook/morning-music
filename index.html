@@ -383,14 +383,12 @@
     }
 
     /* Scrollable content region above the pinned switcher bar.
-       Full-bleed inline padding prevents overflow-y: auto from clipping shadows/focus rings;
-       clip-path: inset(0) clips cross-origin Bandcamp iframes cleanly inside the scroll region. */
+       Full-bleed inline padding prevents overflow-y: auto from clipping shadows/focus rings. */
     .stage-scroll {
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
       overflow-anchor: none;
-      clip-path: inset(0);
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       display: flex;
@@ -646,6 +644,14 @@
       transform: translate(2px, -2px);
     }
 
+    .btn-ghost--toggle {
+      transition: color 160ms ease, text-decoration-color 180ms ease, transform 150ms var(--ease-out);
+    }
+
+    .btn-ghost--toggle:active {
+      transform: scale(0.96);
+    }
+
     .btn-ghost--toggle[aria-pressed="true"] {
       color: var(--accent);
       text-decoration-color: var(--accent);
@@ -747,8 +753,8 @@
       width: 100%;
       max-width: calc(340px + (var(--close-size) + var(--close-gap)) * 2);
       min-width: 0;
-      padding-block: 4px;
-      margin-block: -4px;
+      padding: 6px;
+      margin: -6px;
       overflow: hidden;
       visibility: hidden;
       pointer-events: none;
@@ -806,6 +812,7 @@
     }
 
     .player-dock-close {
+      position: relative;
       width: var(--close-size);
       height: var(--close-size);
       border-radius: 50%;
@@ -821,6 +828,13 @@
       transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), color 160ms ease, border-color 160ms ease, background-color 160ms ease;
     }
 
+    /* Extend hit area to 44x44px while keeping visual button compact */
+    .player-dock-close::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+    }
+
     .player-dock-close.is-visible {
       opacity: 1;
       pointer-events: auto;
@@ -834,7 +848,7 @@
     }
 
     .player-dock-close:active {
-      transform: scale(0.94);
+      transform: scale(0.96);
     }
 
     .player-dock-close svg {
@@ -1192,7 +1206,7 @@
         width: 100%;
         max-width: none;
         padding: 10px var(--pad-right) max(10px, env(safe-area-inset-bottom, 0px)) var(--pad-left);
-        margin-block: 0;
+        margin: 0;
         overflow: visible;
         background: var(--surface-elevated);
         border-top: 1px solid var(--line);
@@ -1311,9 +1325,13 @@
       .backdrop-layer,
       .reveal-inner,
       .archive-item,
+      .hero-swap > *,
       .entry-notes,
       .player-dock,
       .player-dock-row,
+      .player-dock-embed iframe,
+      .player-dock-close,
+      .btn-label,
       .btn-icon {
         animation: none !important;
         transition: none !important;
@@ -1927,10 +1945,12 @@
       (entry.members || []).forEach((member) => {
         const li = document.createElement("li");
         li.className = "notes-member";
-        const instruments = Array.isArray(member.instruments) && member.instruments.length
-          ? ` — ${member.instruments.join(", ")}`
-          : "";
-        li.innerHTML = `<strong>${member.name}</strong>${instruments}`;
+        const strong = document.createElement("strong");
+        strong.textContent = member.name;
+        li.appendChild(strong);
+        if (Array.isArray(member.instruments) && member.instruments.length) {
+          li.appendChild(document.createTextNode(` — ${member.instruments.join(", ")}`));
+        }
         notesMembers.appendChild(li);
       });
 
