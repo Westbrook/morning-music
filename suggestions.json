@@ -1,9 +1,9 @@
 [
   {
-    "id": "2026-12-09-peter-zummo-prepare-for-docking",
+    "id": "2026-12-09-peter-zummo-another-way-than-expected",
     "dateSuggested": "2026-12-09",
-    "track": "Prepare For Docking",
-    "duration": "16:12",
+    "track": "Another Way Than Expected",
+    "duration": "13:25",
     "artist": "Peter Zummo",
     "album": "Deep Drive 2 +",
     "label": "Tin Angel Records / Unheard of Hope",
@@ -93,8 +93,8 @@
       "long-form",
       "conversational"
     ],
-    "intro": "A pillar of New York's downtown avant-garde—and the unmistakable trombone voice alongside Arthur Russell—Peter Zummo describes his open-form idiom as 'minimalism plus a whole lot more.' Captured in a single March 2020 Copenhagen session just before the world locked down, the 16-minute 'Prepare For Docking' gathers an inspired cross-generational ensemble—including Guatemalan experimental cellist Mabe Fratti and multi-instrumentalist Peter Broderick—to let Zummo's elastic, improvisatory trombone and didgeridoo drift through warm analog synthesizers, electric organ, and hypnotic ensemble pulse.",
-    "whyListen": "Zummo plays trombone like a conversationalist who never rushes a sentence: his warm, vocalized glissandi and improvisatory turns weave effortlessly through Sebastian Rojas's glowing synths and Mabe Fratti's resonant cello, bridging 1980s loft minimalism and contemporary electroacoustic chamber improv.",
+    "intro": "A pillar of New York's downtown avant-garde—and the unmistakable trombone voice alongside Arthur Russell—Peter Zummo describes his open-form idiom as 'minimalism plus a whole lot more.' Captured in a March 2020 Copenhagen session just before the world locked down, the 13-minute 'Another Way Than Expected' gathers an inspired cross-generational ensemble—including Guatemalan experimental cellist Mabe Fratti and multi-instrumentalist Peter Broderick—to let Zummo's elastic, improvisatory trombone drift through warm analog synthesizers, electric organ, and hypnotic ensemble pulse.",
+    "whyListen": "Zummo plays trombone like a conversationalist who never rushes a sentence: on 'Another Way Than Expected', his warm, vocalized glissandi and unhurried improvisatory turns weave effortlessly through Sebastian Rojas's glowing synths and Mabe Fratti's resonant cello, bridging 1980s loft minimalism and contemporary electroacoustic chamber improv.",
     "artworkUrl": "https://f4.bcbits.com/img/a3228069429_16.jpg",
     "artworkFocalPoint": "50% 50%",
     "accent": "#6fffe9",
@@ -110,7 +110,8 @@
     "embed": {
       "provider": "bandcamp",
       "albumId": "3898327031",
-      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=3898327031/size=large/bgcol=111111/linkcol=2ec4b6/tracklist=true/artwork=small/transparent=true/"
+      "trackId": "559304650",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=3898327031/size=large/bgcol=111111/linkcol=2ec4b6/tracklist=true/artwork=small/track=559304650/transparent=true/"
     }
   },
   {
@@ -364,7 +365,8 @@
     "embed": {
       "provider": "bandcamp",
       "albumId": "3296427177",
-      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=3296427177/size=large/bgcol=111111/linkcol=ff6b1a/tracklist=true/artwork=small/transparent=true/"
+      "trackId": "1461132972",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=3296427177/size=large/bgcol=111111/linkcol=ff6b1a/tracklist=true/artwork=small/track=1461132972/transparent=true/"
     }
   },
   {
@@ -499,7 +501,8 @@
     "embed": {
       "provider": "bandcamp",
       "albumId": "1079422106",
-      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=1079422106/size=large/bgcol=111111/linkcol=e0533c/tracklist=true/artwork=small/transparent=true/"
+      "trackId": "104343751",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=1079422106/size=large/bgcol=111111/linkcol=e0533c/tracklist=true/artwork=small/track=104343751/transparent=true/"
     }
   },
   {

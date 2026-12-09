@@ -1445,7 +1445,7 @@
           <div class="stage-grid">
             <div class="hero-copy">
               <h1 class="hero-title reveal reveal--d1">
-                <span class="reveal-inner" id="hero-title">Prepare For Docking</span>
+                <span class="reveal-inner" id="hero-title">Another Way Than Expected</span>
               </h1>
               <p class="hero-artist reveal reveal--d2">
                 <span class="reveal-inner" id="hero-artist">Peter Zummo — <em>Deep Drive 2 +</em> (2023)</span>
@@ -1559,10 +1559,10 @@
   <script>
     const FALLBACK_ENTRIES = [
       {
-        id: "2026-12-09-peter-zummo-prepare-for-docking",
+        id: "2026-12-09-peter-zummo-another-way-than-expected",
         dateSuggested: "2026-12-09",
-        track: "Prepare For Docking",
-        duration: "16:12",
+        track: "Another Way Than Expected",
+        duration: "13:25",
         artist: "Peter Zummo",
         album: "Deep Drive 2 +",
         label: "Tin Angel Records / Unheard of Hope",
@@ -1575,8 +1575,8 @@
           { name: "Sebastian Rojas", instruments: ["synthesizer", "electric organ", "vocals (The Docking Choir)"] },
           { name: "Joe Carvell", instruments: ["acoustic bass", "electric bass", "vocals (The Docking Choir)"] }
         ],
-        intro: "A pillar of New York’s downtown avant-garde—and the unmistakable trombone voice alongside Arthur Russell—Peter Zummo describes his open-form idiom as “minimalism plus a whole lot more.” Captured in a single March 2020 Copenhagen session just before the world locked down, the 16-minute “Prepare For Docking” lets Zummo’s elastic, improvisatory trombone drift through warm analog synthesizers, electric organ, and hypnotic ensemble pulse.",
-        whyListen: "Zummo plays trombone like a conversationalist who never rushes a sentence: his warm, vocalized glissandi and improvisatory turns weave effortlessly through Sebastian Rojas’s glowing synths and Mabe Fratti’s resonant cello.",
+        intro: "A pillar of New York’s downtown avant-garde—and the unmistakable trombone voice alongside Arthur Russell—Peter Zummo describes his open-form idiom as “minimalism plus a whole lot more.” Captured in a March 2020 Copenhagen session just before the world locked down, the 13-minute “Another Way Than Expected” lets Zummo’s elastic, improvisatory trombone drift through warm analog synthesizers, electric organ, and hypnotic ensemble pulse.",
+        whyListen: "Zummo plays trombone like a conversationalist who never rushes a sentence: on “Another Way Than Expected”, his warm, vocalized glissandi and unhurried improvisatory turns weave effortlessly through Sebastian Rojas’s glowing synths and Mabe Fratti’s resonant cello.",
         artworkUrl: "https://f4.bcbits.com/img/a3228069429_16.jpg",
         artworkFocalPoint: "50% 50%",
         accent: "#6fffe9",
@@ -1590,7 +1590,8 @@
           }
         },
         embed: {
-          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=3898327031/size=large/bgcol=111111/linkcol=2ec4b6/tracklist=false/artwork=small/transparent=true/"
+          trackId: "559304650",
+          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=3898327031/size=large/bgcol=111111/linkcol=2ec4b6/tracklist=false/artwork=small/track=559304650/transparent=true/"
         }
       },
       {
@@ -1670,7 +1671,8 @@
           artistSite: "https://hiljef.com/"
         },
         embed: {
-          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=3296427177/size=large/bgcol=111111/linkcol=ff6b1a/tracklist=false/artwork=small/transparent=true/"
+          trackId: "1461132972",
+          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=3296427177/size=large/bgcol=111111/linkcol=ff6b1a/tracklist=false/artwork=small/track=1461132972/transparent=true/"
         }
       },
       {
@@ -1721,7 +1723,8 @@
           artistSite: "https://beamsplitter.org/"
         },
         embed: {
-          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=1079422106/size=large/bgcol=111111/linkcol=e0533c/tracklist=false/artwork=small/transparent=true/"
+          trackId: "104343751",
+          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=1079422106/size=large/bgcol=111111/linkcol=e0533c/tracklist=false/artwork=small/track=104343751/transparent=true/"
         }
       },
       {
@@ -1843,12 +1846,16 @@
       return null;
     }
 
-    function compactEmbedSrc(src) {
+    function compactEmbedSrc(src, trackId) {
       if (!src) return "";
-      return src
+      let next = src
         .replace("size=large", "size=small")
         .replace(/\/tracklist=(true|false)/, "")
         .replace(/\/artwork=(small|large|none)/, "");
+      if (trackId && !next.includes("/track=")) {
+        next = next.replace(/\/transparent=true\/?$/, `/track=${trackId}/transparent=true/`);
+      }
+      return next;
     }
 
     function syncUrl(entryId) {
@@ -1942,7 +1949,7 @@
     function loadPlayerFor(index) {
       const entry = entries[index];
       const rawEmbedSrc = resolveActiveUrl(entry && entry.embed && entry.embed.iframeSrc);
-      const embedSrc = compactEmbedSrc(rawEmbedSrc);
+      const embedSrc = compactEmbedSrc(rawEmbedSrc, entry && entry.embed && entry.embed.trackId);
       if (!embedSrc) return;
 
       clearTimeout(stopTimer);
