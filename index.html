@@ -1083,7 +1083,7 @@
         display: none;
       }
 
-      /* Mobile: sticky bottom footer player */
+      /* Mobile: slim sticky bottom footer player (Bandcamp size=small = 42px) */
       .player-dock {
         top: auto;
         bottom: 0;
@@ -1103,26 +1103,31 @@
       }
 
       .player-dock-art {
-        width: 84px;
-        height: 84px;
+        width: 42px;
+        height: 42px;
+        border-radius: 6px;
+      }
+
+      .player-dock-embed iframe {
+        height: 42px;
       }
 
       .player-dock-close {
         top: -16px;
         left: auto;
         right: var(--pad-right);
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
         opacity: 1;
         transform: none;
       }
 
       body.has-player .stage {
-        padding-bottom: calc(144px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
       }
 
       body.has-player .site-footer {
-        padding-bottom: calc(156px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
       }
 
       .archive-row:hover .archive-title {
@@ -1558,11 +1563,15 @@
       return null;
     }
 
-    function compactEmbedSrc(src) {
+    function compactEmbedSrc(src, { slim = false } = {}) {
       if (!src) return "";
-      return src
+      let next = src
         .replace("tracklist=true", "tracklist=false")
         .replace("artwork=small", "artwork=none");
+      if (slim) {
+        next = next.replace("size=large", "size=small");
+      }
+      return next;
     }
 
     function syncUrl(entryId) {
@@ -1645,7 +1654,8 @@
 
     function loadPlayerFor(index) {
       const entry = entries[index];
-      const embedSrc = compactEmbedSrc(entry && entry.embed && entry.embed.iframeSrc);
+      const isMobile = window.matchMedia("(max-width: 600px)").matches;
+      const embedSrc = compactEmbedSrc(entry && entry.embed && entry.embed.iframeSrc, { slim: isMobile });
       if (!embedSrc) return;
 
       if (playingIndex !== index) {
