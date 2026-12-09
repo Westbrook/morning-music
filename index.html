@@ -1855,8 +1855,12 @@
       if (window.location.protocol === "file:") return;
       try {
         const url = new URL(window.location.href);
-        url.searchParams.set("record", entryId);
-        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        if (!entryId || (entries[0] && entryId === entries[0].id)) {
+          url.searchParams.delete("record");
+        } else {
+          url.searchParams.set("record", entryId);
+        }
+        window.history.replaceState(null, "", url.pathname + url.search);
       } catch (_) {}
     }
 
@@ -2184,6 +2188,19 @@
 
     prevBtn.addEventListener("click", () => setActiveEntry(activeIndex - 1, { mode: "switch" }));
     nextBtn.addEventListener("click", () => setActiveEntry(activeIndex + 1, { mode: "switch" }));
+
+    document.querySelectorAll('.brand, .site-nav a[href="#stage"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        syncUrl(null);
+        if (activeIndex !== 0) {
+          setActiveEntry(0, { mode: "switch", scrollToTop: true, updateUrl: false });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          if (stageScroll) stageScroll.scrollTop = 0;
+        }
+      });
+    });
 
     window.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
