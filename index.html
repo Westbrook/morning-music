@@ -283,7 +283,7 @@
       min-height: var(--header-h);
       padding: env(safe-area-inset-top, 0px) max(var(--gutter), env(safe-area-inset-right, 0px)) 0 max(var(--gutter), env(safe-area-inset-left, 0px));
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-columns: minmax(max-content, 1fr) minmax(0, 420px) minmax(max-content, 1fr);
       align-items: center;
       gap: clamp(1rem, 2.5vw, 2.25rem);
     }
@@ -308,6 +308,7 @@
     }
 
     .brand {
+      justify-self: start;
       display: inline-flex;
       align-items: center;
       gap: 0.7rem;
@@ -336,6 +337,7 @@
     }
 
     .site-nav {
+      justify-self: end;
       display: flex;
       align-items: center;
       gap: clamp(0.15rem, 1vw, 0.75rem);
@@ -739,9 +741,11 @@
     /* Desktop (> 760px): lives directly in the middle grid track of .site-header
        and enters/exits with the same masked rise transition as the page reveal */
     .player-dock {
+      --close-size: 34px;
+      --close-gap: 6px;
       justify-self: center;
       width: 100%;
-      max-width: 380px;
+      max-width: calc(340px + (var(--close-size) + var(--close-gap)) * 2);
       min-width: 0;
       padding-block: 4px;
       margin-block: -4px;
@@ -757,10 +761,12 @@
       transition: visibility 0s linear 0s;
     }
 
+    /* Symmetric left offset matches the right-side close button + gap so the iframe itself is dead-center */
     .player-dock-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--close-gap);
+      padding-inline-start: calc(var(--close-size) + var(--close-gap));
       min-width: 0;
       transform: translateY(-16px);
       opacity: 0;
@@ -800,8 +806,8 @@
     }
 
     .player-dock-close {
-      width: 34px;
-      height: 34px;
+      width: var(--close-size);
+      height: var(--close-size);
       border-radius: 50%;
       flex-shrink: 0;
       color: var(--ink-soft);
@@ -1202,6 +1208,7 @@
       }
 
       .player-dock-row {
+        padding-inline-start: 0;
         transform: none;
         opacity: 1;
         transition: none;
