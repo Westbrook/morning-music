@@ -11,6 +11,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://f4.bcbits.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("has-js");</script>
+  <noscript>
+    <style>
+      #toggle-player,
+      #toggle-notes,
+      .switcher-bar,
+      #archive,
+      .site-nav a[href="#archive"] {
+        display: none !important;
+      }
+    </style>
+  </noscript>
   <style>
     :root {
       color-scheme: dark;
@@ -374,16 +386,19 @@
 
     .reveal-inner {
       display: block;
-      transform: translateY(105%);
-      opacity: 0;
       transition: transform 760ms var(--ease-out), opacity 540ms var(--ease-out);
     }
 
-    .reveal--unclipped .reveal-inner {
+    .has-js .reveal-inner {
+      transform: translateY(105%);
+      opacity: 0;
+    }
+
+    .has-js .reveal--unclipped .reveal-inner {
       transform: translateY(16px);
     }
 
-    .stage.is-revealed .reveal-inner {
+    .has-js .stage.is-revealed .reveal-inner {
       transform: translateY(0);
       opacity: 1;
     }
