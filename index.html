@@ -2103,16 +2103,26 @@
       buildArchive();
       setActiveEntry(initialIndex, { mode: "initial", updateUrl: false });
 
+      const initialImg = activeBgSlot === "a" ? bgA : bgB;
+      const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+      const imageReady = initialImg.getAttribute("src")
+        ? (initialImg.decode ? initialImg.decode() : Promise.resolve()).catch(() => {})
+        : Promise.resolve();
+      const cap = new Promise((resolve) => setTimeout(resolve, 650));
+
+      await Promise.race([Promise.all([fontsReady, imageReady]), cap]);
+
+      requestAnimationFrame(() => {
+        stage.classList.add("is-revealed");
+      });
+
+      // Preload remaining cover art after initial reveal is kicked off
       entries.forEach((entry, i) => {
         if (i === initialIndex) return;
         const art = resolveActiveUrl(entry.artworkUrl);
         if (!art) return;
         const img = new Image();
         img.src = art;
-      });
-
-      requestAnimationFrame(() => {
-        stage.classList.add("is-revealed");
       });
     }
 
