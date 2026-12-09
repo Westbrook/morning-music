@@ -321,11 +321,11 @@
     .stage {
       scroll-margin-top: var(--header-h);
       min-height: 100svh;
-      padding: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(3rem, 8vh, 6rem)) var(--pad-right) max(clamp(2rem, 4vh, 3.5rem), env(safe-area-inset-bottom, 0px)) var(--pad-left);
+      padding: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1.5rem) var(--pad-right) max(clamp(2rem, 4vh, 3.5rem), env(safe-area-inset-bottom, 0px)) var(--pad-left);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      gap: clamp(2.5rem, 5vh, 4rem);
+      gap: clamp(2rem, 4vh, 3.5rem);
     }
 
     .stage-grid {
@@ -1018,7 +1018,7 @@
       }
 
       .stage {
-        padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 5rem);
+        padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 2rem);
         gap: 2rem;
       }
 
@@ -1440,6 +1440,8 @@
     let switchTimer = null;
 
     const stage = document.getElementById("stage");
+    const stageGrid = stage.querySelector(".stage-grid");
+    const drawerMeta = document.querySelector(".drawer-meta");
     const preloader = document.getElementById("preloader");
     const siteHeader = document.getElementById("site-header");
     const bgA = document.getElementById("bg-a");
@@ -1750,6 +1752,84 @@
       }
     });
 
+    function lockStageHeights() {
+      if (!entries.length || !stageGrid) return;
+
+      // Measure the tallest entry at the current viewport width so switching records
+      // never shifts .stage, .switcher-bar, or #archive vertically.
+      const gridWidth = stageGrid.getBoundingClientRect().width;
+      if (gridWidth > 0) {
+        const probe = stageGrid.cloneNode(true);
+        probe.removeAttribute("id");
+        probe.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+        probe.style.position = "fixed";
+        probe.style.left = "-9999px";
+        probe.style.top = "0";
+        probe.style.width = `${gridWidth}px`;
+        probe.style.minHeight = "0";
+        probe.style.visibility = "hidden";
+        probe.style.pointerEvents = "none";
+        document.body.appendChild(probe);
+
+        const pTitle = probe.querySelector(".hero-title .reveal-inner");
+        const pArtist = probe.querySelector(".hero-artist .reveal-inner");
+        const pNote = probe.querySelector(".hero-note .reveal-inner");
+
+        let maxGridH = 0;
+        entries.forEach((entry) => {
+          if (pTitle) pTitle.textContent = entry.track;
+          if (pArtist) pArtist.innerHTML = `${entry.artist} — <em>${entry.album}</em> (${entry.releaseYear})`;
+          if (pNote) pNote.textContent = entry.intro;
+          maxGridH = Math.max(maxGridH, probe.getBoundingClientRect().height);
+        });
+
+        probe.remove();
+        if (maxGridH > 0) {
+          stageGrid.style.minHeight = `${Math.ceil(maxGridH)}px`;
+        }
+      }
+
+      if (drawerMeta) {
+        const metaWidth = drawerMeta.getBoundingClientRect().width;
+        if (metaWidth > 0) {
+          const metaProbe = drawerMeta.cloneNode(true);
+          metaProbe.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+          metaProbe.style.position = "fixed";
+          metaProbe.style.left = "-9999px";
+          metaProbe.style.top = "0";
+          metaProbe.style.width = `${metaWidth}px`;
+          metaProbe.style.minHeight = "0";
+          metaProbe.style.visibility = "hidden";
+          metaProbe.style.pointerEvents = "none";
+          document.body.appendChild(metaProbe);
+
+          const pWhy = metaProbe.querySelector(".drawer-why");
+          const pCredits = metaProbe.querySelector(".drawer-credits");
+
+          let maxMetaH = 0;
+          entries.forEach((entry) => {
+            if (pWhy) pWhy.textContent = entry.whyListen || "";
+            if (pCredits) {
+              const names = (entry.members || []).map((m) => m.name).join(", ");
+              pCredits.textContent = [names, entry.label, entry.duration].filter(Boolean).join(" · ");
+            }
+            maxMetaH = Math.max(maxMetaH, metaProbe.getBoundingClientRect().height);
+          });
+
+          metaProbe.remove();
+          if (maxMetaH > 0) {
+            drawerMeta.style.minHeight = `${Math.ceil(maxMetaH)}px`;
+          }
+        }
+      }
+    }
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(lockStageHeights, 140);
+    }, { passive: true });
+
     window.addEventListener("scroll", () => {
       siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
     }, { passive: true });
@@ -1775,6 +1855,10 @@
       buildSwitcher();
       buildArchive();
       setActiveEntry(initialIndex, { mode: "initial", updateUrl: false });
+      lockStageHeights();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(lockStageHeights);
+      }
 
       entries.forEach((entry, i) => {
         if (i === initialIndex) return;
