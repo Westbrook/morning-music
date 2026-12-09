@@ -584,6 +584,7 @@
 
     /* Zero-shift in-place swap between Overview (.hero-note) and Notes & Personnel (.entry-notes) */
     .hero-swap {
+      position: relative;
       display: grid;
       grid-template: 1fr / 1fr;
       align-items: end;
@@ -1066,6 +1067,14 @@
         max-width: 56ch;
       }
 
+      /* Stacked layout: lock .hero-swap statically to .hero-note's height
+         so there is never empty whitespace between .hero-copy and .hero-note */
+      .entry-notes {
+        position: absolute;
+        inset: 0;
+        max-height: none;
+      }
+
       .archive-row {
         grid-template-columns: minmax(0, 1fr) auto;
         gap: 0.35rem 1rem;
@@ -1100,10 +1109,6 @@
       .stage {
         padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
         gap: 1.25rem;
-      }
-
-      .entry-notes {
-        max-height: min(340px, 44svh);
       }
 
       .backdrop-scrim {
