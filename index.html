@@ -1511,6 +1511,7 @@
     let activeBgSlot = "a";
     let isNotesOpen = false;
     let switchTimer = null;
+    let dockCollapseTimer = null;
 
     const stage = document.getElementById("stage");
     const stageScroll = document.getElementById("stage-scroll");
@@ -1633,6 +1634,15 @@
       }
     }
 
+    function scheduleDockCollapse(delayMs = 4500) {
+      clearTimeout(dockCollapseTimer);
+      dockCollapseTimer = setTimeout(() => {
+        if (!playerDock.matches(":hover") && !playerDock.matches(":focus-within")) {
+          playerDock.classList.remove("is-expanded");
+        }
+      }, delayMs);
+    }
+
     function loadPlayerFor(index) {
       const entry = entries[index];
       const embedSrc = compactEmbedSrc(entry && entry.embed && entry.embed.iframeSrc);
@@ -1645,12 +1655,14 @@
         playerEmbed.innerHTML = `<iframe src="${embedSrc}" seamless title="${entry.artist} — ${entry.track} on Bandcamp"></iframe>`;
       }
 
-      // Slide full player out on desktop right away; tucks neatly to the 120px cover+play peek on mouseleave
+      // Slide full player out on desktop right away, then auto-collapse to the 120px cover peek
       playerDock.classList.add("is-expanded");
+      scheduleDockCollapse(4500);
       updatePlayerControls();
     }
 
     function stopPlayer() {
+      clearTimeout(dockCollapseTimer);
       playingIndex = null;
       playerDock.classList.remove("is-expanded");
       playerEmbed.innerHTML = "";
@@ -1813,13 +1825,19 @@
       toggleNotesLabel.textContent = isNotesOpen ? "Hide Notes" : "Notes";
     });
 
+    playerDock.addEventListener("mouseenter", () => {
+      clearTimeout(dockCollapseTimer);
+    });
+
     playerDock.addEventListener("mouseleave", () => {
+      clearTimeout(dockCollapseTimer);
       playerDock.classList.remove("is-expanded");
     });
 
     playerDock.addEventListener("click", () => {
       if (playingIndex !== null && !playerDock.classList.contains("is-expanded")) {
         playerDock.classList.add("is-expanded");
+        scheduleDockCollapse(4500);
       }
     });
 
