@@ -726,13 +726,13 @@
       min-width: 0;
       transform: translateY(-16px);
       opacity: 0;
-      transition: transform 220ms var(--ease-out), opacity 180ms var(--ease-out);
+      transition: transform 180ms var(--ease-out), opacity 160ms var(--ease-out);
     }
 
     .player-dock.is-active .player-dock-row {
       transform: none;
       opacity: 1;
-      transition: transform 560ms var(--ease-out), opacity 420ms var(--ease-out);
+      transition: transform 380ms var(--ease-out), opacity 300ms var(--ease-out);
     }
 
     .player-dock-embed {
@@ -771,7 +771,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, transform 150ms var(--ease-out);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.88);
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .player-dock-close.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
     }
 
     .player-dock-close:hover {
@@ -1137,13 +1146,13 @@
         border-top: 1px solid var(--line);
         opacity: 0;
         transform: translateY(18px);
-        transition: transform 220ms var(--ease-out), opacity 180ms var(--ease-out), visibility 0s linear 240ms;
+        transition: transform 180ms var(--ease-out), opacity 160ms var(--ease-out), visibility 0s linear 200ms;
       }
 
       .player-dock.is-active {
         opacity: 1;
         transform: none;
-        transition: transform 460ms var(--ease-out), opacity 360ms var(--ease-out), visibility 0s linear 0s;
+        transition: transform 360ms var(--ease-out), opacity 280ms var(--ease-out), visibility 0s linear 0s;
       }
 
       .player-dock-row {
@@ -1602,6 +1611,7 @@
     let activeBgSlot = "a";
     let isNotesOpen = false;
     let isPlayerReady = false;
+    let isHeroBtnInView = true;
     let playerRequestId = 0;
     let switchTimer = null;
     let stopTimer = null;
@@ -1733,7 +1743,14 @@
       const isViewingPlaying = playingIndex === activeIndex;
 
       playerDock.classList.toggle("is-active", hasLoadedTrack && isPlayerReady);
-      document.body.classList.toggle("has-player", hasLoadedTrack && isPlayerReady);
+      // Keep body.has-player steady during album-to-album swaps so mobile layout never jumps
+      document.body.classList.toggle("has-player", hasLoadedTrack);
+
+      // Show dock × only when the hero Stop button isn't already right in front of the user
+      const showDockClose = hasLoadedTrack && (!isViewingPlaying || !isHeroBtnInView);
+      stopPlayerBtn.classList.toggle("is-visible", showDockClose);
+      stopPlayerBtn.tabIndex = showDockClose ? 0 : -1;
+      stopPlayerBtn.setAttribute("aria-hidden", String(!showDockClose));
 
       togglePlayerBtn.setAttribute("aria-expanded", String(isViewingPlaying));
       togglePlayerBtn.setAttribute("aria-label", isViewingPlaying ? "Stop" : "Listen");
@@ -1747,11 +1764,18 @@
 
       clearTimeout(stopTimer);
       if (playingIndex !== index) {
+        const wasOpen = playingIndex !== null && isPlayerReady;
         const reqId = ++playerRequestId;
         playingIndex = index;
+        isPlayerReady = false;
 
-        // Remove any previously pending (not yet ready) iframes, keeping the currently active one visible
+        // Remove any previously pending (not yet ready) iframes
         playerEmbed.querySelectorAll("iframe:not(.is-ready)").forEach((el) => el.remove());
+
+        // Retract old player cleanly while loading the new one in parallel
+        if (wasOpen) {
+          playerDock.classList.remove("is-active");
+        }
 
         const iframe = document.createElement("iframe");
         iframe.src = embedSrc;
@@ -1759,25 +1783,39 @@
         iframe.setAttribute("seamless", "");
         iframe.title = `${entry.artist} — ${entry.track} on Bandcamp`;
 
+        let iframeLoaded = false;
+        let exitDone = !wasOpen;
         let revealed = false;
-        const reveal = () => {
-          if (revealed || reqId !== playerRequestId || playingIndex === null) {
+
+        const maybeReveal = () => {
+          if (revealed || !iframeLoaded || !exitDone) return;
+          if (reqId !== playerRequestId || playingIndex === null) {
             if (reqId !== playerRequestId) iframe.remove();
             return;
           }
           revealed = true;
-          isPlayerReady = true;
-          iframe.classList.add("is-ready");
-          updatePlayerControls();
-
-          // Remove previous player right after the new one paints so there is zero visual gap
           playerEmbed.querySelectorAll("iframe").forEach((el) => {
             if (el !== iframe) el.remove();
           });
+          iframe.classList.add("is-ready");
+          isPlayerReady = true;
+          updatePlayerControls();
         };
 
-        iframe.addEventListener("load", reveal, { once: true });
-        setTimeout(reveal, 2500);
+        if (wasOpen) {
+          setTimeout(() => {
+            exitDone = true;
+            maybeReveal();
+          }, 190);
+        }
+
+        const onLoad = () => {
+          iframeLoaded = true;
+          maybeReveal();
+        };
+
+        iframe.addEventListener("load", onLoad, { once: true });
+        setTimeout(onLoad, 2500);
 
         playerEmbed.appendChild(iframe);
       }
@@ -1978,6 +2016,15 @@
     window.addEventListener("scroll", () => {
       siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
     }, { passive: true });
+
+    const heroBtnObserver = new IntersectionObserver(
+      (entriesList) => {
+        isHeroBtnInView = entriesList[0].isIntersecting;
+        updatePlayerControls();
+      },
+      { threshold: 0.1 }
+    );
+    heroBtnObserver.observe(togglePlayerBtn);
 
     async function init() {
       try {
