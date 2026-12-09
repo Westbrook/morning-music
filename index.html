@@ -1262,7 +1262,7 @@
                     </svg>
                   </a>
 
-                  <a class="btn-ghost" id="artist-link" href="https://peterzummo.com/" target="_blank" rel="noopener noreferrer">
+                  <a class="btn-ghost" id="artist-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
                     <span id="artist-link-label">Artist Site</span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
@@ -1344,7 +1344,12 @@
         artworkUrl: "https://f4.bcbits.com/img/a3228069429_16.jpg",
         listenUrls: {
           bandcamp: "https://peterzummo.bandcamp.com/album/deep-drive-2",
-          artistSite: "https://peterzummo.com/"
+          artistSite: {
+            url: "https://peterzummo.com/",
+            status: "rotten",
+            checkedAt: "2026-12-09",
+            reason: "DNS resolution failed (ENOTFOUND)"
+          }
         },
         embed: {
           iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=3898327031/size=large/bgcol=111111/linkcol=2ec4b6/tracklist=false/artwork=small/transparent=true/"
@@ -1554,12 +1559,33 @@
       return Number.isNaN(parsed.getTime()) ? iso : dateFormatter.format(parsed);
     }
 
+    const EXCLUDED_LINK_STATUSES = new Set(["rotten", "expired", "dead", "broken", "inactive"]);
+
+    function resolveActiveUrl(value) {
+      if (!value) return null;
+      if (typeof value === "string") return value;
+      if (typeof value === "object") {
+        if (value.active === false) return null;
+        if (typeof value.status === "string" && EXCLUDED_LINK_STATUSES.has(value.status.toLowerCase())) {
+          return null;
+        }
+        return typeof value.url === "string" ? value.url : null;
+      }
+      return null;
+    }
+
     function getSecondaryLink(entry) {
       const urls = entry.listenUrls || {};
-      if (urls.artistSite) return { href: urls.artistSite, label: "Artist Site" };
-      if (urls.physicalEdition) return { href: urls.physicalEdition, label: "Edition" };
-      if (urls.labelSite) return { href: urls.labelSite, label: "Label" };
-      if (urls.collaboratorSite) return { href: urls.collaboratorSite, label: "Collaborator" };
+      const candidates = [
+        { key: "artistSite", label: "Artist Site" },
+        { key: "physicalEdition", label: "Edition" },
+        { key: "labelSite", label: "Label" },
+        { key: "collaboratorSite", label: "Collaborator" }
+      ];
+      for (const { key, label } of candidates) {
+        const href = resolveActiveUrl(urls[key]);
+        if (href) return { href, label };
+      }
       return null;
     }
 
@@ -1655,12 +1681,14 @@
     function loadPlayerFor(index) {
       const entry = entries[index];
       const isMobile = window.matchMedia("(max-width: 600px)").matches;
-      const embedSrc = compactEmbedSrc(entry && entry.embed && entry.embed.iframeSrc, { slim: isMobile });
+      const rawEmbedSrc = resolveActiveUrl(entry && entry.embed && entry.embed.iframeSrc);
+      const embedSrc = compactEmbedSrc(rawEmbedSrc, { slim: isMobile });
       if (!embedSrc) return;
 
       if (playingIndex !== index) {
         playingIndex = index;
-        playerArt.src = entry.artworkUrl || "";
+        const artUrl = resolveActiveUrl(entry.artworkUrl);
+        playerArt.src = artUrl || "";
         playerArt.alt = `${entry.album} cover art`;
         playerEmbed.innerHTML = `<iframe src="${embedSrc}" seamless title="${entry.artist} — ${entry.track} on Bandcamp"></iframe>`;
       }
@@ -1703,8 +1731,9 @@
       heroArtist.innerHTML = `${entry.artist} — <em>${entry.album}</em> (${entry.releaseYear})`;
       heroNote.textContent = entry.intro;
 
-      if (entry.listenUrls && entry.listenUrls.bandcamp) {
-        bandcampLink.href = entry.listenUrls.bandcamp;
+      const bandcampHref = resolveActiveUrl(entry.listenUrls && entry.listenUrls.bandcamp);
+      if (bandcampHref) {
+        bandcampLink.href = bandcampHref;
         bandcampLink.hidden = false;
       } else {
         bandcampLink.hidden = true;
@@ -1738,7 +1767,8 @@
       const accent = ACCENTS[activeIndex % ACCENTS.length];
       document.documentElement.style.setProperty("--accent", accent);
 
-      crossfadeBackground(entry.artworkUrl);
+      const artworkHref = resolveActiveUrl(entry.artworkUrl);
+      if (artworkHref) crossfadeBackground(artworkHref);
       if (updateUrl) syncUrl(entry.id);
 
       clearTimeout(switchTimer);
@@ -1775,8 +1805,9 @@
         btn.className = "thumb-btn" + (i === activeIndex ? " is-active" : "");
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", String(i === activeIndex));
+        const thumbUrl = resolveActiveUrl(entry.artworkUrl) || "";
         btn.innerHTML = `
-          <img class="thumb-img" src="${entry.artworkUrl}" width="36" height="36" alt="" loading="lazy">
+          <img class="thumb-img" src="${thumbUrl}" width="36" height="36" alt="" loading="lazy">
           <span class="thumb-label">${entry.artist}</span>
         `;
         btn.addEventListener("click", () => setActiveEntry(i, { mode: "switch" }));
@@ -1902,8 +1933,10 @@
 
       entries.forEach((entry, i) => {
         if (i === initialIndex) return;
+        const art = resolveActiveUrl(entry.artworkUrl);
+        if (!art) return;
         const img = new Image();
-        img.src = entry.artworkUrl;
+        img.src = art;
       });
 
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

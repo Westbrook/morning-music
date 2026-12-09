@@ -98,7 +98,12 @@
     "artworkUrl": "https://f4.bcbits.com/img/a3228069429_16.jpg",
     "listenUrls": {
       "bandcamp": "https://peterzummo.bandcamp.com/album/deep-drive-2",
-      "artistSite": "https://peterzummo.com/"
+      "artistSite": {
+        "url": "https://peterzummo.com/",
+        "status": "rotten",
+        "checkedAt": "2026-12-09",
+        "reason": "DNS resolution failed (ENOTFOUND)"
+      }
     },
     "embed": {
       "provider": "bandcamp",
