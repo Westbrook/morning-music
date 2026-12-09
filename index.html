@@ -738,14 +738,27 @@
     .player-dock-embed {
       flex: 1 1 auto;
       min-width: 0;
+      display: grid;
+      grid-template: 1fr / 1fr;
     }
 
-    /* No border-radius on iframe to avoid mobile cross-origin touch hit-testing bugs */
+    /* No border-radius on iframe to avoid mobile cross-origin touch hit-testing bugs.
+       Dual-slot grid stacking lets an incoming iframe finish loading before swapping out the old one. */
     .player-dock-embed iframe {
+      grid-area: 1 / 1;
       display: block;
       width: 100%;
       height: 42px;
       border: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out);
+    }
+
+    .player-dock-embed iframe.is-ready {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
     }
 
     .player-dock-close {
@@ -1734,12 +1747,11 @@
 
       clearTimeout(stopTimer);
       if (playingIndex !== index) {
-        const wasReady = isPlayerReady && playingIndex !== null;
         const reqId = ++playerRequestId;
         playingIndex = index;
-        if (!wasReady) {
-          isPlayerReady = false;
-        }
+
+        // Remove any previously pending (not yet ready) iframes, keeping the currently active one visible
+        playerEmbed.querySelectorAll("iframe:not(.is-ready)").forEach((el) => el.remove());
 
         const iframe = document.createElement("iframe");
         iframe.src = embedSrc;
@@ -1747,16 +1759,26 @@
         iframe.setAttribute("seamless", "");
         iframe.title = `${entry.artist} — ${entry.track} on Bandcamp`;
 
+        let revealed = false;
         const reveal = () => {
-          if (reqId !== playerRequestId || playingIndex === null) return;
+          if (revealed || reqId !== playerRequestId || playingIndex === null) {
+            if (reqId !== playerRequestId) iframe.remove();
+            return;
+          }
+          revealed = true;
           isPlayerReady = true;
+          iframe.classList.add("is-ready");
           updatePlayerControls();
+
+          // Remove previous player right after the new one paints so there is zero visual gap
+          playerEmbed.querySelectorAll("iframe").forEach((el) => {
+            if (el !== iframe) el.remove();
+          });
         };
 
         iframe.addEventListener("load", reveal, { once: true });
         setTimeout(reveal, 2500);
 
-        playerEmbed.innerHTML = "";
         playerEmbed.appendChild(iframe);
       }
 
