@@ -1364,25 +1364,44 @@
       } catch (_) {}
     }
 
+    let bgRequestId = 0;
+
     function crossfadeBackground(url) {
       const incoming = activeBgSlot === "a" ? bgB : bgA;
       const outgoing = activeBgSlot === "a" ? bgA : bgB;
 
-      if (outgoing.getAttribute("src") === url) return;
+      if (outgoing.getAttribute("src") === url && outgoing.classList.contains("is-active")) {
+        return;
+      }
+
+      const requestId = ++bgRequestId;
+      let swapped = false;
 
       const swap = () => {
+        if (swapped || requestId !== bgRequestId) return;
+        swapped = true;
+        incoming.onload = null;
+        incoming.onerror = null;
         incoming.classList.add("is-active");
         outgoing.classList.remove("is-active");
-        activeBgSlot = activeBgSlot === "a" ? "b" : "a";
+        activeBgSlot = incoming === bgA ? "a" : "b";
       };
 
       incoming.onload = swap;
       incoming.onerror = () => {
+        if (requestId !== bgRequestId) return;
+        incoming.onload = null;
+        incoming.onerror = null;
         outgoing.classList.remove("is-active");
       };
-      incoming.src = url;
-      if (incoming.complete && incoming.naturalWidth > 0) {
+
+      if (incoming.getAttribute("src") === url && incoming.complete && incoming.naturalWidth > 0) {
         swap();
+      } else {
+        incoming.src = url;
+        if (incoming.complete && incoming.naturalWidth > 0) {
+          swap();
+        }
       }
     }
 
