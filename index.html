@@ -1878,8 +1878,8 @@
       // Keep body.has-player steady during album-to-album swaps so mobile layout never jumps
       document.body.classList.toggle("has-player", hasLoadedTrack);
 
-      // Show dock × only when the hero Stop button isn't already right in front of the user
-      const showDockClose = hasLoadedTrack && (!isViewingPlaying || !isHeroBtnInView);
+      // Show dock × strictly when scrolled past the hero into the Archive section
+      const showDockClose = hasLoadedTrack && !isHeroBtnInView;
       stopPlayerBtn.classList.toggle("is-visible", showDockClose);
       stopPlayerBtn.tabIndex = showDockClose ? 0 : -1;
       stopPlayerBtn.setAttribute("aria-hidden", String(!showDockClose));
