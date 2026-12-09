@@ -757,10 +757,23 @@
 
     .player-dock-embed iframe {
       display: block;
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 120px;
       border: 0;
       border-radius: 8px;
+      pointer-events: auto;
+    }
+
+    .player-dock.is-slim .player-dock-art {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+    }
+
+    .player-dock.is-slim .player-dock-embed iframe {
+      height: 42px;
     }
 
     /* ── Background Switcher ───────────────────────────────── */
@@ -1136,13 +1149,8 @@
       }
 
       .player-dock-art {
-        width: 42px;
-        height: 42px;
-        border-radius: 6px;
-      }
-
-      .player-dock-embed iframe {
-        height: 42px;
+        width: 84px;
+        height: 84px;
       }
 
       .player-dock-close {
@@ -1156,10 +1164,18 @@
       }
 
       body.has-player .stage {
-        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(144px + env(safe-area-inset-bottom, 0px));
       }
 
       body.has-player .site-footer {
+        padding-bottom: calc(156px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.has-player.has-slim-player .stage {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.has-player.has-slim-player .site-footer {
         padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
       }
 
@@ -1630,11 +1646,13 @@
 
     function compactEmbedSrc(src, { slim = false } = {}) {
       if (!src) return "";
-      let next = src
-        .replace("tracklist=true", "tracklist=false")
-        .replace("artwork=small", "artwork=none");
+      let next = src.replace("artwork=small", "artwork=none");
       if (slim) {
-        next = next.replace("size=large", "size=small");
+        next = next
+          .replace("size=large", "size=small")
+          .replace(/\/tracklist=(true|false)/, "");
+      } else {
+        next = next.replace("tracklist=true", "tracklist=false");
       }
       return next;
     }
@@ -1726,10 +1744,12 @@
 
       if (playingIndex !== index) {
         playingIndex = index;
+        playerDock.classList.toggle("is-slim", isMobile);
+        document.body.classList.toggle("has-slim-player", isMobile);
         const artUrl = resolveActiveUrl(entry.artworkUrl);
         playerArt.src = artUrl || "";
         playerArt.alt = `${entry.album} cover art`;
-        playerEmbed.innerHTML = `<iframe src="${embedSrc}" seamless title="${entry.artist} — ${entry.track} on Bandcamp"></iframe>`;
+        playerEmbed.innerHTML = `<iframe src="${embedSrc}" allow="autoplay" seamless title="${entry.artist} — ${entry.track} on Bandcamp"></iframe>`;
       }
 
       // Slide full player out on desktop right away, then auto-collapse to the 120px cover peek
@@ -1741,7 +1761,8 @@
     function stopPlayer() {
       clearTimeout(dockCollapseTimer);
       playingIndex = null;
-      playerDock.classList.remove("is-expanded");
+      playerDock.classList.remove("is-expanded", "is-slim");
+      document.body.classList.remove("has-slim-player");
       playerEmbed.innerHTML = "";
       updatePlayerControls();
     }
