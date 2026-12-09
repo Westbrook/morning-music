@@ -699,23 +699,24 @@
 
     /* ── Persistent Docked Player (Bandcamp size=small = 42px) ── */
     /* Desktop (> 760px): lives directly in the middle grid track of .site-header
-       so it can never overlap .brand or .site-nav and feels native to the header */
+       and enters/exits with the same masked rise transition as the page reveal */
     .player-dock {
       justify-self: center;
       width: 100%;
       max-width: 380px;
       min-width: 0;
-      opacity: 0;
+      padding-block: 4px;
+      margin-block: -4px;
+      overflow: hidden;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 220ms var(--ease-out), visibility 0s linear 220ms;
+      transition: visibility 0s linear 240ms;
     }
 
     .player-dock.is-active {
-      opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transition: opacity 220ms var(--ease-out), visibility 0s linear 0s;
+      transition: visibility 0s linear 0s;
     }
 
     .player-dock-row {
@@ -723,6 +724,15 @@
       align-items: center;
       gap: 6px;
       min-width: 0;
+      transform: translateY(16px);
+      opacity: 0;
+      transition: transform 220ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .player-dock.is-active .player-dock-row {
+      transform: none;
+      opacity: 1;
+      transition: transform 560ms var(--ease-out), opacity 420ms var(--ease-out);
     }
 
     .player-dock-embed {
@@ -1096,8 +1106,8 @@
         justify-content: space-between;
       }
 
-      /* Compact viewports: flat sticky bottom footer with no border-radius or transform
-         so mobile browsers route taps directly to the Bandcamp iframe play button */
+      /* Compact viewports: flat sticky bottom footer; rises into place on enter
+         and settles at transform: none with no border-radius/overflow clipping for mobile touch */
       .player-dock {
         position: fixed;
         top: auto;
@@ -1108,8 +1118,25 @@
         width: 100%;
         max-width: none;
         padding: 10px var(--pad-right) max(10px, env(safe-area-inset-bottom, 0px)) var(--pad-left);
+        margin-block: 0;
+        overflow: visible;
         background: var(--surface-elevated);
         border-top: 1px solid var(--line);
+        opacity: 0;
+        transform: translateY(18px);
+        transition: transform 220ms var(--ease-out), opacity 180ms var(--ease-out), visibility 0s linear 240ms;
+      }
+
+      .player-dock.is-active {
+        opacity: 1;
+        transform: none;
+        transition: transform 460ms var(--ease-out), opacity 360ms var(--ease-out), visibility 0s linear 0s;
+      }
+
+      .player-dock-row {
+        transform: none;
+        opacity: 1;
+        transition: none;
       }
 
       .player-dock-close {
@@ -1180,6 +1207,7 @@
       .archive-item,
       .entry-notes,
       .player-dock,
+      .player-dock-row,
       .btn-icon {
         animation: none !important;
         transition: none !important;
@@ -1561,6 +1589,7 @@
     let activeBgSlot = "a";
     let isNotesOpen = false;
     let switchTimer = null;
+    let stopTimer = null;
 
     const stage = document.getElementById("stage");
     const stageScroll = document.getElementById("stage-scroll");
@@ -1701,6 +1730,7 @@
       const embedSrc = compactEmbedSrc(rawEmbedSrc);
       if (!embedSrc) return;
 
+      clearTimeout(stopTimer);
       if (playingIndex !== index) {
         playingIndex = index;
         playerEmbed.innerHTML = `<iframe src="${embedSrc}" allow="autoplay" seamless title="${entry.artist} — ${entry.track} on Bandcamp"></iframe>`;
@@ -1711,8 +1741,13 @@
 
     function stopPlayer() {
       playingIndex = null;
-      playerEmbed.innerHTML = "";
       updatePlayerControls();
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(() => {
+        if (playingIndex === null) {
+          playerEmbed.innerHTML = "";
+        }
+      }, 240);
     }
 
     function renderEntryNotes(entry) {
