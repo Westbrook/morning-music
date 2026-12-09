@@ -320,12 +320,44 @@
 
     .stage {
       scroll-margin-top: var(--header-h);
-      min-height: 100svh;
-      padding: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1.5rem) var(--pad-right) max(clamp(2rem, 4vh, 3.5rem), env(safe-area-inset-bottom, 0px)) var(--pad-left);
+      height: 100svh;
+      height: 100dvh;
+      overflow-anchor: none;
+      padding: calc(var(--header-h) + env(safe-area-inset-top, 0px)) var(--pad-right) max(clamp(1.5rem, 3.5vh, 3rem), env(safe-area-inset-bottom, 0px)) var(--pad-left);
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      gap: clamp(2rem, 4vh, 3.5rem);
+      gap: clamp(1.25rem, 2.5vh, 2.25rem);
+    }
+
+    /* Scrollable content region above the pinned switcher bar.
+       Full-bleed inline padding prevents overflow-y: auto from clipping shadows/focus rings;
+       clip-path: inset(0) clips cross-origin Bandcamp iframes cleanly inside the scroll region. */
+    .stage-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-anchor: none;
+      overscroll-behavior: contain;
+      clip-path: inset(0);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      margin-inline: calc(var(--pad-left) * -1) calc(var(--pad-right) * -1);
+      padding: 1rem var(--pad-right) 0.5rem var(--pad-left);
+    }
+
+    .stage-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* margin-top: auto anchors content to the bottom when spare space exists
+       without clipping the top when content overflows */
+    .stage-content {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.25rem, 2.5vh, 2rem);
     }
 
     .stage-grid {
@@ -696,7 +728,8 @@
     /* ── Background Switcher ───────────────────────────────── */
     .switcher-bar {
       position: relative;
-      padding-top: 1.5rem;
+      flex-shrink: 0;
+      padding-top: 1.25rem;
       border-top: 1px solid var(--line);
     }
 
@@ -1018,8 +1051,8 @@
       }
 
       .stage {
-        padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 2rem);
-        gap: 2rem;
+        padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+        gap: 1.25rem;
       }
 
       .backdrop-scrim {
@@ -1133,77 +1166,81 @@
   <main>
     <!-- Full-viewport hero stage -->
     <section class="stage" id="stage" aria-live="polite">
-      <div class="stage-grid">
-        <div class="hero-copy">
-          <h1 class="hero-title reveal reveal--d1">
-            <span class="reveal-inner" id="hero-title">Prepare For Docking</span>
-          </h1>
-          <p class="hero-artist reveal reveal--d2">
-            <span class="reveal-inner" id="hero-artist">Peter Zummo — <em>Deep Drive 2 +</em> (2023)</span>
-          </p>
-        </div>
+      <div class="stage-scroll" id="stage-scroll">
+        <div class="stage-content">
+          <div class="stage-grid">
+            <div class="hero-copy">
+              <h1 class="hero-title reveal reveal--d1">
+                <span class="reveal-inner" id="hero-title">Prepare For Docking</span>
+              </h1>
+              <p class="hero-artist reveal reveal--d2">
+                <span class="reveal-inner" id="hero-artist">Peter Zummo — <em>Deep Drive 2 +</em> (2023)</span>
+              </p>
+            </div>
 
-        <div class="hero-side">
-          <p class="hero-note reveal reveal--d3">
-            <span class="reveal-inner" id="hero-note">
-              A pillar of New York’s downtown avant-garde—and the unmistakable trombone voice alongside Arthur Russell—Peter Zummo describes his open-form idiom as “minimalism plus a whole lot more.”
-            </span>
-          </p>
-
-          <div class="hero-actions reveal reveal--unclipped reveal--d4">
-            <div class="reveal-inner hero-actions-row">
-              <button class="btn-primary" id="toggle-player" type="button" aria-expanded="false" aria-controls="player-drawer">
-                <span class="btn-icon-stack" aria-hidden="true">
-                  <svg class="btn-icon btn-icon--play" viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M4.25 3.1a.6.6 0 0 1 .9-.52l7.8 4.9a.6.6 0 0 1 0 1.04l-7.8 4.9a.6.6 0 0 1-.9-.52V3.1Z" />
-                  </svg>
-                  <svg class="btn-icon btn-icon--close" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                    <path d="M4 4l8 8M12 4l-8 8" />
-                  </svg>
+            <div class="hero-side">
+              <p class="hero-note reveal reveal--d3">
+                <span class="reveal-inner" id="hero-note">
+                  A pillar of New York’s downtown avant-garde—and the unmistakable trombone voice alongside Arthur Russell—Peter Zummo describes his open-form idiom as “minimalism plus a whole lot more.”
                 </span>
-                <span id="toggle-player-label">Listen</span>
-              </button>
+              </p>
 
-              <button class="btn-ghost" id="reveal-player" type="button" hidden>
-                <span>Show Player</span>
-              </button>
+              <div class="hero-actions reveal reveal--unclipped reveal--d4">
+                <div class="reveal-inner hero-actions-row">
+                  <button class="btn-primary" id="toggle-player" type="button" aria-expanded="false" aria-controls="player-drawer">
+                    <span class="btn-icon-stack" aria-hidden="true">
+                      <svg class="btn-icon btn-icon--play" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M4.25 3.1a.6.6 0 0 1 .9-.52l7.8 4.9a.6.6 0 0 1 0 1.04l-7.8 4.9a.6.6 0 0 1-.9-.52V3.1Z" />
+                      </svg>
+                      <svg class="btn-icon btn-icon--close" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                        <path d="M4 4l8 8M12 4l-8 8" />
+                      </svg>
+                    </span>
+                    <span id="toggle-player-label">Listen</span>
+                  </button>
 
-              <a class="btn-ghost" id="bandcamp-link" href="https://peterzummo.bandcamp.com/album/deep-drive-2" target="_blank" rel="noopener noreferrer">
-                <span>Bandcamp</span>
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
-                </svg>
-              </a>
+                  <button class="btn-ghost" id="reveal-player" type="button" hidden>
+                    <span>Show Player</span>
+                  </button>
 
-              <a class="btn-ghost" id="artist-link" href="https://peterzummo.com/" target="_blank" rel="noopener noreferrer">
-                <span id="artist-link-label">Artist Site</span>
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
-                </svg>
-              </a>
+                  <a class="btn-ghost" id="bandcamp-link" href="https://peterzummo.bandcamp.com/album/deep-drive-2" target="_blank" rel="noopener noreferrer">
+                    <span>Bandcamp</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                    </svg>
+                  </a>
+
+                  <a class="btn-ghost" id="artist-link" href="https://peterzummo.com/" target="_blank" rel="noopener noreferrer">
+                    <span id="artist-link-label">Artist Site</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Expandable Player & Credits Drawer -->
-      <div class="drawer" id="player-drawer">
-        <div class="drawer-inner">
-          <div class="drawer-pad">
-            <div class="drawer-content">
-              <div class="drawer-player">
-                <div class="drawer-status" id="drawer-status" hidden>
-                  <button class="drawer-now-playing" id="drawer-now-playing" type="button">
-                    <span class="drawer-dot" aria-hidden="true"></span>
-                    <span class="drawer-now-playing-text" id="drawer-now-playing-text"></span>
-                  </button>
-                  <button class="drawer-stop" id="stop-player" type="button">Stop</button>
+          <!-- Expandable Player & Credits Drawer -->
+          <div class="drawer" id="player-drawer">
+            <div class="drawer-inner">
+              <div class="drawer-pad">
+                <div class="drawer-content">
+                  <div class="drawer-player">
+                    <div class="drawer-status" id="drawer-status" hidden>
+                      <button class="drawer-now-playing" id="drawer-now-playing" type="button">
+                        <span class="drawer-dot" aria-hidden="true"></span>
+                        <span class="drawer-now-playing-text" id="drawer-now-playing-text"></span>
+                      </button>
+                      <button class="drawer-stop" id="stop-player" type="button">Stop</button>
+                    </div>
+                    <div class="drawer-embed" id="drawer-embed"></div>
+                  </div>
+                  <div class="drawer-meta">
+                    <p class="drawer-why" id="drawer-why"></p>
+                    <p class="drawer-credits" id="drawer-credits"></p>
+                  </div>
                 </div>
-                <div class="drawer-embed" id="drawer-embed"></div>
-              </div>
-              <div class="drawer-meta">
-                <p class="drawer-why" id="drawer-why"></p>
-                <p class="drawer-credits" id="drawer-credits"></p>
               </div>
             </div>
           </div>
@@ -1440,8 +1477,7 @@
     let switchTimer = null;
 
     const stage = document.getElementById("stage");
-    const stageGrid = stage.querySelector(".stage-grid");
-    const drawerMeta = document.querySelector(".drawer-meta");
+    const stageScroll = document.getElementById("stage-scroll");
     const preloader = document.getElementById("preloader");
     const siteHeader = document.getElementById("site-header");
     const bgA = document.getElementById("bg-a");
@@ -1581,6 +1617,11 @@
 
       isDrawerOpen = true;
       updatePlayerControls();
+      if (stageScroll) {
+        requestAnimationFrame(() => {
+          stageScroll.scrollTo({ top: stageScroll.scrollHeight, behavior: "smooth" });
+        });
+      }
     }
 
     function stopPlayer() {
@@ -1661,6 +1702,9 @@
 
       if (scrollToTop) {
         window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      if (stageScroll) {
+        stageScroll.scrollTop = 0;
       }
     }
 
@@ -1752,84 +1796,6 @@
       }
     });
 
-    function lockStageHeights() {
-      if (!entries.length || !stageGrid) return;
-
-      // Measure the tallest entry at the current viewport width so switching records
-      // never shifts .stage, .switcher-bar, or #archive vertically.
-      const gridWidth = stageGrid.getBoundingClientRect().width;
-      if (gridWidth > 0) {
-        const probe = stageGrid.cloneNode(true);
-        probe.removeAttribute("id");
-        probe.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-        probe.style.position = "fixed";
-        probe.style.left = "-9999px";
-        probe.style.top = "0";
-        probe.style.width = `${gridWidth}px`;
-        probe.style.minHeight = "0";
-        probe.style.visibility = "hidden";
-        probe.style.pointerEvents = "none";
-        document.body.appendChild(probe);
-
-        const pTitle = probe.querySelector(".hero-title .reveal-inner");
-        const pArtist = probe.querySelector(".hero-artist .reveal-inner");
-        const pNote = probe.querySelector(".hero-note .reveal-inner");
-
-        let maxGridH = 0;
-        entries.forEach((entry) => {
-          if (pTitle) pTitle.textContent = entry.track;
-          if (pArtist) pArtist.innerHTML = `${entry.artist} — <em>${entry.album}</em> (${entry.releaseYear})`;
-          if (pNote) pNote.textContent = entry.intro;
-          maxGridH = Math.max(maxGridH, probe.getBoundingClientRect().height);
-        });
-
-        probe.remove();
-        if (maxGridH > 0) {
-          stageGrid.style.minHeight = `${Math.ceil(maxGridH)}px`;
-        }
-      }
-
-      if (drawerMeta) {
-        const metaWidth = drawerMeta.getBoundingClientRect().width;
-        if (metaWidth > 0) {
-          const metaProbe = drawerMeta.cloneNode(true);
-          metaProbe.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-          metaProbe.style.position = "fixed";
-          metaProbe.style.left = "-9999px";
-          metaProbe.style.top = "0";
-          metaProbe.style.width = `${metaWidth}px`;
-          metaProbe.style.minHeight = "0";
-          metaProbe.style.visibility = "hidden";
-          metaProbe.style.pointerEvents = "none";
-          document.body.appendChild(metaProbe);
-
-          const pWhy = metaProbe.querySelector(".drawer-why");
-          const pCredits = metaProbe.querySelector(".drawer-credits");
-
-          let maxMetaH = 0;
-          entries.forEach((entry) => {
-            if (pWhy) pWhy.textContent = entry.whyListen || "";
-            if (pCredits) {
-              const names = (entry.members || []).map((m) => m.name).join(", ");
-              pCredits.textContent = [names, entry.label, entry.duration].filter(Boolean).join(" · ");
-            }
-            maxMetaH = Math.max(maxMetaH, metaProbe.getBoundingClientRect().height);
-          });
-
-          metaProbe.remove();
-          if (maxMetaH > 0) {
-            drawerMeta.style.minHeight = `${Math.ceil(maxMetaH)}px`;
-          }
-        }
-      }
-    }
-
-    let resizeTimer = null;
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(lockStageHeights, 140);
-    }, { passive: true });
-
     window.addEventListener("scroll", () => {
       siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
     }, { passive: true });
@@ -1855,10 +1821,6 @@
       buildSwitcher();
       buildArchive();
       setActiveEntry(initialIndex, { mode: "initial", updateUrl: false });
-      lockStageHeights();
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(lockStageHeights);
-      }
 
       entries.forEach((entry, i) => {
         if (i === initialIndex) return;
