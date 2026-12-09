@@ -724,7 +724,7 @@
       align-items: center;
       gap: 6px;
       min-width: 0;
-      transform: translateY(16px);
+      transform: translateY(-16px);
       opacity: 0;
       transition: transform 220ms var(--ease-out), opacity 180ms var(--ease-out);
     }
@@ -1588,6 +1588,8 @@
     let playingIndex = null;
     let activeBgSlot = "a";
     let isNotesOpen = false;
+    let isPlayerReady = false;
+    let playerRequestId = 0;
     let switchTimer = null;
     let stopTimer = null;
 
@@ -1717,8 +1719,8 @@
       const hasLoadedTrack = playingIndex !== null;
       const isViewingPlaying = playingIndex === activeIndex;
 
-      playerDock.classList.toggle("is-active", hasLoadedTrack);
-      document.body.classList.toggle("has-player", hasLoadedTrack);
+      playerDock.classList.toggle("is-active", hasLoadedTrack && isPlayerReady);
+      document.body.classList.toggle("has-player", hasLoadedTrack && isPlayerReady);
 
       togglePlayerBtn.setAttribute("aria-expanded", String(isViewingPlaying));
       togglePlayerBtn.setAttribute("aria-label", isViewingPlaying ? "Stop" : "Listen");
@@ -1732,15 +1734,39 @@
 
       clearTimeout(stopTimer);
       if (playingIndex !== index) {
+        const wasReady = isPlayerReady && playingIndex !== null;
+        const reqId = ++playerRequestId;
         playingIndex = index;
-        playerEmbed.innerHTML = `<iframe src="${embedSrc}" allow="autoplay" seamless title="${entry.artist} — ${entry.track} on Bandcamp"></iframe>`;
+        if (!wasReady) {
+          isPlayerReady = false;
+        }
+
+        const iframe = document.createElement("iframe");
+        iframe.src = embedSrc;
+        iframe.setAttribute("allow", "autoplay");
+        iframe.setAttribute("seamless", "");
+        iframe.title = `${entry.artist} — ${entry.track} on Bandcamp`;
+
+        const reveal = () => {
+          if (reqId !== playerRequestId || playingIndex === null) return;
+          isPlayerReady = true;
+          updatePlayerControls();
+        };
+
+        iframe.addEventListener("load", reveal, { once: true });
+        setTimeout(reveal, 2500);
+
+        playerEmbed.innerHTML = "";
+        playerEmbed.appendChild(iframe);
       }
 
       updatePlayerControls();
     }
 
     function stopPlayer() {
+      playerRequestId++;
       playingIndex = null;
+      isPlayerReady = false;
       updatePlayerControls();
       clearTimeout(stopTimer);
       stopTimer = setTimeout(() => {
