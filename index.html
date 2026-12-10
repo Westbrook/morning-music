@@ -41,7 +41,7 @@
       --ink-faint: rgba(245, 240, 232, 0.54);
       --line: rgba(245, 240, 232, 0.14);
       --line-strong: rgba(245, 240, 232, 0.36);
-      --accent: #6fffe9;
+      --accent: #dce4f0;
 
       /* Typefaces */
       --font-display: "Instrument Serif", Georgia, serif;
@@ -1401,7 +1401,7 @@
 
   <!-- Full-bleed switchable background -->
   <div class="backdrop" aria-hidden="true">
-    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a3228069429_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
+    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a1269764452_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
     <img class="backdrop-layer" id="bg-b" src="" width="1200" height="1200" alt="">
     <div class="backdrop-scrim"></div>
   </div>
@@ -1445,10 +1445,10 @@
           <div class="stage-grid">
             <div class="hero-copy">
               <h1 class="hero-title reveal reveal--d1">
-                <span class="reveal-inner" id="hero-title">Another Way Than Expected</span>
+                <span class="reveal-inner" id="hero-title">Permanent Part 3</span>
               </h1>
               <p class="hero-artist reveal reveal--d2">
-                <span class="reveal-inner" id="hero-artist">Peter Zummo — <em>Deep Drive 2 +</em> (2023)</span>
+                <span class="reveal-inner" id="hero-artist">Permanent Parts — <em>Permanent Parts</em> (2024)</span>
               </p>
             </div>
 
@@ -1456,7 +1456,7 @@
               <div class="hero-swap" id="hero-swap">
                 <p class="hero-note reveal reveal--d3">
                   <span class="reveal-inner" id="hero-note">
-                    A pillar of New York’s downtown avant-garde—and the unmistakable trombone voice alongside Arthur Russell—Peter Zummo describes his open-form idiom as “minimalism plus a whole lot more.”
+                    Five artists who met for the first time only hours before performing—sitting in a tight circle of floor monitors inside Berlin’s Galerie Max Hetzler under the motto “Wir sind eine Batterie / We are a battery.”
                   </span>
                 </p>
 
@@ -1492,7 +1492,7 @@
                     </svg>
                   </button>
 
-                  <a class="btn-ghost" id="bandcamp-link" href="https://peterzummo.bandcamp.com/album/deep-drive-2" target="_blank" rel="noopener noreferrer">
+                  <a class="btn-ghost" id="bandcamp-link" href="https://katharinagrosseundstefanschneider.bandcamp.com/album/permanent-parts" target="_blank" rel="noopener noreferrer">
                     <span>Bandcamp</span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
@@ -1534,7 +1534,7 @@
     <section class="archive" id="archive" aria-labelledby="archive-heading">
       <div class="archive-head">
         <h2 class="archive-heading" id="archive-heading">Archive</h2>
-        <span class="archive-count" id="archive-count">7 records</span>
+        <span class="archive-count" id="archive-count">8 records</span>
       </div>
       <ul class="archive-list" id="archive-list"></ul>
     </section>
@@ -1558,6 +1558,36 @@
 
   <script>
     const FALLBACK_ENTRIES = [
+      {
+        id: "2026-12-10-permanent-parts-permanent-part-3",
+        dateSuggested: "2026-12-10",
+        track: "Permanent Part 3",
+        duration: "17:31",
+        artist: "Permanent Parts",
+        album: "Permanent Parts",
+        label: "TAL",
+        releaseYear: 2024,
+        recordingLocation: "Galerie Max Hetzler, Berlin, Germany (Spectrum without Traces exhibition)",
+        members: [
+          { name: "Tintin Patrone", instruments: ["trombone", "electronics", "improvisation"] },
+          { name: "Katharina Grosse", instruments: ["synthesizer", "improvisation"] },
+          { name: "Stefan Schneider", instruments: ["synthesizer", "electronics", "improvisation"] },
+          { name: "Carina Khorkhordina", instruments: ["trumpet", "improvisation"] },
+          { name: "Billy Roisz", instruments: ["noise generator", "piezo", "mini cymbal", "electronics", "improvisation"] }
+        ],
+        intro: "Five artists who met for the first time only hours before performing—sitting in a tight circle of floor monitors inside Berlin’s Galerie Max Hetzler under the motto “Wir sind eine Batterie / We are a battery.” Recorded live during visual artist Katharina Grosse’s Spectrum without Traces exhibition, Permanent Part 3 pits Tintin Patrone’s trombone and electronics against Grosse and To Rococo Rot co-founder Stefan Schneider’s synthesizers, Carina Khorkhordina’s trumpet, and Billy Roisz’s piezo-and-noise rig in a 17-minute, hierarchy-free electroacoustic surge.",
+        whyListen: "Because nobody here is playing a pre-assigned role, Patrone’s trombone doesn’t solo over the electronics—it sparks against them like an exposed wire in a cavernous white-cube gallery, trading breath, brass overtones, and raw circuit voltage in real time.",
+        artworkUrl: "https://f4.bcbits.com/img/a1269764452_16.jpg",
+        artworkFocalPoint: "46% 42%",
+        accent: "#dce4f0",
+        listenUrls: {
+          bandcamp: "https://katharinagrosseundstefanschneider.bandcamp.com/album/permanent-parts"
+        },
+        embed: {
+          trackId: "1080007948",
+          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=3875231717/size=large/bgcol=111111/linkcol=b8c7dc/tracklist=false/artwork=small/track=1080007948/transparent=true/"
+        }
+      },
       {
         id: "2026-12-09-peter-zummo-another-way-than-expected",
         dateSuggested: "2026-12-09",
@@ -1756,6 +1786,7 @@
     ];
 
     const ACCENTS = [
+      "#dce4f0",
       "#6fffe9",
       "#e394ff",
       "#d4f759",

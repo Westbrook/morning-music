@@ -1,5 +1,110 @@
 [
   {
+    "id": "2026-12-10-permanent-parts-permanent-part-3",
+    "dateSuggested": "2026-12-10",
+    "track": "Permanent Part 3",
+    "duration": "17:31",
+    "artist": "Permanent Parts",
+    "album": "Permanent Parts",
+    "catalogNumber": "TAL 36",
+    "label": "TAL",
+    "releaseYear": 2024,
+    "releaseDate": "2024-09-20",
+    "recordingDate": "2023-04-29",
+    "recordingLocation": "Galerie Max Hetzler, Berlin, Germany (Spectrum without Traces exhibition)",
+    "hometown": "Berlin / Düsseldorf / Hamburg, Germany & Vienna, Austria",
+    "members": [
+      {
+        "name": "Tintin Patrone",
+        "instruments": [
+          "trombone",
+          "electronics",
+          "improvisation"
+        ],
+        "hometown": "Hamburg / Berlin, Germany"
+      },
+      {
+        "name": "Katharina Grosse",
+        "instruments": [
+          "synthesizer",
+          "improvisation"
+        ],
+        "hometown": "Berlin, Germany"
+      },
+      {
+        "name": "Stefan Schneider",
+        "instruments": [
+          "synthesizer",
+          "electronics",
+          "improvisation"
+        ],
+        "hometown": "Düsseldorf, Germany"
+      },
+      {
+        "name": "Carina Khorkhordina",
+        "instruments": [
+          "trumpet",
+          "improvisation"
+        ],
+        "hometown": "Berlin, Germany"
+      },
+      {
+        "name": "Billy Roisz",
+        "instruments": [
+          "noise generator",
+          "piezo",
+          "mini cymbal",
+          "electronics",
+          "improvisation"
+        ],
+        "hometown": "Vienna, Austria"
+      }
+    ],
+    "credits": {
+      "linerNotes": "Jon Dale (Melbourne)"
+    },
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Free Improvisation",
+      "Experimental",
+      "Ambient",
+      "Avant-Garde Brass",
+      "Sound Art"
+    ],
+    "instruments": [
+      "Trombone",
+      "Electronics",
+      "Synthesizer",
+      "Trumpet",
+      "Noise Generator",
+      "Piezo",
+      "Mini Cymbal"
+    ],
+    "sonicTags": [
+      "gallery-scale",
+      "non-idiomatic",
+      "liminal",
+      "spontaneous",
+      "textured",
+      "long-form",
+      "charged"
+    ],
+    "intro": "Five artists who met for the first time only hours before performing—sitting in a tight circle of floor monitors inside Berlin’s Galerie Max Hetzler under the motto “Wir sind eine Batterie / We are a battery.” Recorded live during visual artist Katharina Grosse’s Spectrum without Traces exhibition, Permanent Part 3 pits Tintin Patrone’s trombone and electronics against Grosse and To Rococo Rot co-founder Stefan Schneider’s synthesizers, Carina Khorkhordina’s trumpet, and Billy Roisz’s piezo-and-noise rig in a 17-minute, hierarchy-free electroacoustic surge.",
+    "whyListen": "Because nobody here is playing a pre-assigned role, Patrone’s trombone doesn’t solo over the electronics—it sparks against them like an exposed wire in a cavernous white-cube gallery, trading breath, brass overtones, and raw circuit voltage in real time.",
+    "artworkUrl": "https://f4.bcbits.com/img/a1269764452_16.jpg",
+    "artworkFocalPoint": "46% 42%",
+    "accent": "#dce4f0",
+    "listenUrls": {
+      "bandcamp": "https://katharinagrosseundstefanschneider.bandcamp.com/album/permanent-parts"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "3875231717",
+      "trackId": "1080007948",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=3875231717/size=large/bgcol=111111/linkcol=b8c7dc/tracklist=true/artwork=small/track=1080007948/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-09-peter-zummo-another-way-than-expected",
     "dateSuggested": "2026-12-09",
     "track": "Another Way Than Expected",
