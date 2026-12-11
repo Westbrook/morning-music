@@ -1,5 +1,96 @@
 [
   {
+    "id": "2026-12-11-filippo-vignato-provvisorio",
+    "dateSuggested": "2026-12-11",
+    "track": "Provvisorio",
+    "duration": "7:52",
+    "artist": "Filippo Vignato",
+    "album": "Plastic Breath",
+    "catalogNumber": "AU9061",
+    "label": "Auand Records",
+    "releaseYear": 2016,
+    "releaseDate": "2016-09-09",
+    "recordingLocation": "Paris, France & Budapest, Hungary",
+    "hometown": "Thiene / Vicenza, Italy",
+    "members": [
+      {
+        "name": "Filippo Vignato",
+        "instruments": [
+          "trombone",
+          "live electronics",
+          "effects",
+          "improvisation",
+          "composition"
+        ],
+        "hometown": "Thiene / Vicenza, Italy"
+      },
+      {
+        "name": "Yannick Lestra",
+        "instruments": [
+          "Fender Rhodes",
+          "bass synth",
+          "effects",
+          "improvisation"
+        ],
+        "hometown": "Paris, France"
+      },
+      {
+        "name": "Attila Gyárfás",
+        "instruments": [
+          "drums",
+          "improvisation"
+        ],
+        "hometown": "Budapest, Hungary"
+      }
+    ],
+    "credits": {
+      "producedBy": "Filippo Vignato",
+      "executiveProducer": "Marco Valente",
+      "engineer": "Valèrian Langlais",
+      "coverPhoto": "Giacomo Frison"
+    },
+    "genres": [
+      "Electroacoustic Jazz",
+      "Free Improvisation",
+      "Avant-Garde Jazz",
+      "Experimental",
+      "Electric Trio",
+      "Contemporary Jazz"
+    ],
+    "instruments": [
+      "Trombone",
+      "Live Electronics",
+      "Effects",
+      "Fender Rhodes",
+      "Bass Synth",
+      "Drums"
+    ],
+    "sonicTags": [
+      "sculpted",
+      "elastic",
+      "filtered",
+      "volatile",
+      "kinetic",
+      "psychedelic",
+      "tactile"
+    ],
+    "intro": "Formed in Paris in 2014 by Italian trombonist Filippo Vignato, French keyboardist Yannick Lestra, and Hungarian drummer Attila Gyárfás, this electric trio treats breath as a malleable, synthetic substance. Across nearly eight volatile minutes on “Provvisorio,” Vignato runs his trombone through live filters and effects until acoustic brass mutates into distorted, laminated circuitry—locked in a restless three-way dialogue with Lestra’s Fender Rhodes and bass synth and Gyárfás’s razor-sharp drums.",
+    "whyListen": "Vignato’s liner notes frame the record as “a breath that becomes plastic, sculpted and three-dimensional”—and on “Provvisorio” you can hear every bend of that metamorphosis, as warm brass air gets stretched, clipped, and refracted in real time without ever losing its human pulse.",
+    "artworkUrl": "https://f4.bcbits.com/img/a3113248932_16.jpg",
+    "artworkFocalPoint": "62% 36%",
+    "accent": "#ff6845",
+    "listenUrls": {
+      "bandcamp": "https://filippovignato.bandcamp.com/album/plastic-breath-hd",
+      "artistSite": "https://www.filippovignato.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "4003520357",
+      "trackId": "2142471618",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=4003520357/size=large/bgcol=111111/linkcol=ff6845/tracklist=true/artwork=small/track=2142471618/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-10-permanent-parts-permanent-part-3",
     "dateSuggested": "2026-12-10",
     "track": "Permanent Part 3",

@@ -41,7 +41,7 @@
       --ink-faint: rgba(245, 240, 232, 0.54);
       --line: rgba(245, 240, 232, 0.14);
       --line-strong: rgba(245, 240, 232, 0.36);
-      --accent: #dce4f0;
+      --accent: #ff6845;
 
       /* Typefaces */
       --font-display: "Instrument Serif", Georgia, serif;
@@ -1401,7 +1401,7 @@
 
   <!-- Full-bleed switchable background -->
   <div class="backdrop" aria-hidden="true">
-    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a1269764452_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
+    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a3113248932_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
     <img class="backdrop-layer" id="bg-b" src="" width="1200" height="1200" alt="">
     <div class="backdrop-scrim"></div>
   </div>
@@ -1445,10 +1445,10 @@
           <div class="stage-grid">
             <div class="hero-copy">
               <h1 class="hero-title reveal reveal--d1">
-                <span class="reveal-inner" id="hero-title">Permanent Part 3</span>
+                <span class="reveal-inner" id="hero-title">Provvisorio</span>
               </h1>
               <p class="hero-artist reveal reveal--d2">
-                <span class="reveal-inner" id="hero-artist">Permanent Parts — <em>Permanent Parts</em> (2024)</span>
+                <span class="reveal-inner" id="hero-artist">Filippo Vignato — <em>Plastic Breath</em> (2016)</span>
               </p>
             </div>
 
@@ -1456,7 +1456,7 @@
               <div class="hero-swap" id="hero-swap">
                 <p class="hero-note reveal reveal--d3">
                   <span class="reveal-inner" id="hero-note">
-                    Five artists who met for the first time only hours before performing—sitting in a tight circle of floor monitors inside Berlin’s Galerie Max Hetzler under the motto “Wir sind eine Batterie / We are a battery.”
+                    Formed in Paris in 2014 by Italian trombonist Filippo Vignato, French keyboardist Yannick Lestra, and Hungarian drummer Attila Gyárfás, this electric trio treats breath as a malleable, synthetic substance.
                   </span>
                 </p>
 
@@ -1492,7 +1492,7 @@
                     </svg>
                   </button>
 
-                  <a class="btn-ghost" id="bandcamp-link" href="https://katharinagrosseundstefanschneider.bandcamp.com/album/permanent-parts" target="_blank" rel="noopener noreferrer">
+                  <a class="btn-ghost" id="bandcamp-link" href="https://filippovignato.bandcamp.com/album/plastic-breath-hd" target="_blank" rel="noopener noreferrer">
                     <span>Bandcamp</span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
@@ -1534,7 +1534,7 @@
     <section class="archive" id="archive" aria-labelledby="archive-heading">
       <div class="archive-head">
         <h2 class="archive-heading" id="archive-heading">Archive</h2>
-        <span class="archive-count" id="archive-count">8 records</span>
+        <span class="archive-count" id="archive-count">9 records</span>
       </div>
       <ul class="archive-list" id="archive-list"></ul>
     </section>
@@ -1558,6 +1558,35 @@
 
   <script>
     const FALLBACK_ENTRIES = [
+      {
+        id: "2026-12-11-filippo-vignato-provvisorio",
+        dateSuggested: "2026-12-11",
+        track: "Provvisorio",
+        duration: "7:52",
+        artist: "Filippo Vignato",
+        album: "Plastic Breath",
+        label: "Auand Records",
+        releaseYear: 2016,
+        recordingLocation: "Paris, France & Budapest, Hungary",
+        members: [
+          { name: "Filippo Vignato", instruments: ["trombone", "live electronics", "effects", "improvisation", "composition"] },
+          { name: "Yannick Lestra", instruments: ["Fender Rhodes", "bass synth", "effects", "improvisation"] },
+          { name: "Attila Gyárfás", instruments: ["drums", "improvisation"] }
+        ],
+        intro: "Formed in Paris in 2014 by Italian trombonist Filippo Vignato, French keyboardist Yannick Lestra, and Hungarian drummer Attila Gyárfás, this electric trio treats breath as a malleable, synthetic substance. Across nearly eight volatile minutes on “Provvisorio,” Vignato runs his trombone through live filters and effects until acoustic brass mutates into distorted, laminated circuitry—locked in a restless three-way dialogue with Lestra’s Fender Rhodes and bass synth and Gyárfás’s razor-sharp drums.",
+        whyListen: "Vignato’s liner notes frame the record as “a breath that becomes plastic, sculpted and three-dimensional”—and on “Provvisorio” you can hear every bend of that metamorphosis, as warm brass air gets stretched, clipped, and refracted in real time without ever losing its human pulse.",
+        artworkUrl: "https://f4.bcbits.com/img/a3113248932_16.jpg",
+        artworkFocalPoint: "62% 36%",
+        accent: "#ff6845",
+        listenUrls: {
+          bandcamp: "https://filippovignato.bandcamp.com/album/plastic-breath-hd",
+          artistSite: "https://www.filippovignato.com/"
+        },
+        embed: {
+          trackId: "2142471618",
+          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=4003520357/size=large/bgcol=111111/linkcol=ff6845/tracklist=false/artwork=small/track=2142471618/transparent=true/"
+        }
+      },
       {
         id: "2026-12-10-permanent-parts-permanent-part-3",
         dateSuggested: "2026-12-10",
@@ -1786,6 +1815,7 @@
     ];
 
     const ACCENTS = [
+      "#ff6845",
       "#dce4f0",
       "#6fffe9",
       "#e394ff",
