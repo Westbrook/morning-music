@@ -1,5 +1,75 @@
 [
   {
+    "id": "2026-12-12-weston-olencki-capacity",
+    "dateSuggested": "2026-12-12",
+    "track": "capacity",
+    "duration": "20:18",
+    "artist": "Weston Olencki",
+    "album": "SOLO WORKS",
+    "label": "Creative Sources Recordings",
+    "releaseYear": 2020,
+    "releaseDate": "2020-03-20",
+    "recordingDate": "2019-08-11",
+    "recordingLocation": "Figure 8 Studios, Prospect Heights, Brooklyn, NY",
+    "hometown": "Spartanburg, South Carolina / Berlin, Germany",
+    "members": [
+      {
+        "name": "Weston Olencki",
+        "instruments": [
+          "trombone",
+          "extended preparations",
+          "psychoacoustic synthesis",
+          "improvisation",
+          "composition"
+        ],
+        "hometown": "Spartanburg, South Carolina / Berlin, Germany"
+      }
+    ],
+    "credits": {
+      "engineer": "Michael Coleman",
+      "assistant": "Dominic Coles",
+      "mixingAndMastering": "Weston Olencki",
+      "artworkAndDesign": "Mark Olencki"
+    },
+    "genres": [
+      "Experimental Brass",
+      "Electroacoustic",
+      "Psychoacoustic",
+      "Noise",
+      "Contemporary Classical",
+      "Avant-Garde"
+    ],
+    "instruments": [
+      "Trombone",
+      "Extended Preparations",
+      "Acoustic Synthesis"
+    ],
+    "sonicTags": [
+      "extruded",
+      "acerbic",
+      "psychoacoustic",
+      "microtonal",
+      "physical",
+      "synthetic-acoustic",
+      "visceral"
+    ],
+    "intro": "A dare in pure acoustic synthesis: South Carolina–born, Berlin-based trombonist and sound artist Weston Olencki applies extended instrument preparations and electronic synthesis principles directly to solo trombone, sculpting planes of extruded tone with zero electronic processing, effects, or overdubbing. Across twenty taut, acerbic minutes on “capacity,” brass breath mutates into buzzing oscillators, difference tones, and raw psychoacoustic pressure.",
+    "whyListen": "Even though it’s recorded completely raw—no pedals, no plug-ins, no overdubs—Olencki’s extended preparations and microtonal control make the trombone behave like a volatile modular synthesizer. As the liner notes warn: listen loud.",
+    "artworkUrl": "https://f4.bcbits.com/img/a3028390003_16.jpg",
+    "artworkFocalPoint": "50% 50%",
+    "accent": "#d4ff4a",
+    "listenUrls": {
+      "bandcamp": "https://westonolencki.bandcamp.com/album/solo-works",
+      "artistSite": "https://www.westonolencki.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "1815578765",
+      "trackId": "238205027",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=1815578765/size=large/bgcol=111111/linkcol=d4ff4a/tracklist=true/artwork=small/track=238205027/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-11-filippo-vignato-provvisorio",
     "dateSuggested": "2026-12-11",
     "track": "Provvisorio",

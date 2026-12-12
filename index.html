@@ -41,7 +41,7 @@
       --ink-faint: rgba(245, 240, 232, 0.54);
       --line: rgba(245, 240, 232, 0.14);
       --line-strong: rgba(245, 240, 232, 0.36);
-      --accent: #ff6845;
+      --accent: #d4ff4a;
 
       /* Typefaces */
       --font-display: "Instrument Serif", Georgia, serif;
@@ -1401,7 +1401,7 @@
 
   <!-- Full-bleed switchable background -->
   <div class="backdrop" aria-hidden="true">
-    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a3113248932_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
+    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a3028390003_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
     <img class="backdrop-layer" id="bg-b" src="" width="1200" height="1200" alt="">
     <div class="backdrop-scrim"></div>
   </div>
@@ -1445,10 +1445,10 @@
           <div class="stage-grid">
             <div class="hero-copy">
               <h1 class="hero-title reveal reveal--d1">
-                <span class="reveal-inner" id="hero-title">Provvisorio</span>
+                <span class="reveal-inner" id="hero-title">capacity</span>
               </h1>
               <p class="hero-artist reveal reveal--d2">
-                <span class="reveal-inner" id="hero-artist">Filippo Vignato — <em>Plastic Breath</em> (2016)</span>
+                <span class="reveal-inner" id="hero-artist">Weston Olencki — <em>SOLO WORKS</em> (2020)</span>
               </p>
             </div>
 
@@ -1456,7 +1456,7 @@
               <div class="hero-swap" id="hero-swap">
                 <p class="hero-note reveal reveal--d3">
                   <span class="reveal-inner" id="hero-note">
-                    Formed in Paris in 2014 by Italian trombonist Filippo Vignato, French keyboardist Yannick Lestra, and Hungarian drummer Attila Gyárfás, this electric trio treats breath as a malleable, synthetic substance.
+                    A dare in pure acoustic synthesis: South Carolina–born, Berlin-based trombonist and sound artist Weston Olencki applies extended instrument preparations and electronic synthesis principles directly to solo trombone, sculpting planes of extruded tone with zero electronic processing, effects, or overdubbing.
                   </span>
                 </p>
 
@@ -1492,7 +1492,7 @@
                     </svg>
                   </button>
 
-                  <a class="btn-ghost" id="bandcamp-link" href="https://filippovignato.bandcamp.com/album/plastic-breath-hd" target="_blank" rel="noopener noreferrer">
+                  <a class="btn-ghost" id="bandcamp-link" href="https://westonolencki.bandcamp.com/album/solo-works" target="_blank" rel="noopener noreferrer">
                     <span>Bandcamp</span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
@@ -1534,7 +1534,7 @@
     <section class="archive" id="archive" aria-labelledby="archive-heading">
       <div class="archive-head">
         <h2 class="archive-heading" id="archive-heading">Archive</h2>
-        <span class="archive-count" id="archive-count">9 records</span>
+        <span class="archive-count" id="archive-count">10 records</span>
       </div>
       <ul class="archive-list" id="archive-list"></ul>
     </section>
@@ -1558,6 +1558,33 @@
 
   <script>
     const FALLBACK_ENTRIES = [
+      {
+        id: "2026-12-12-weston-olencki-capacity",
+        dateSuggested: "2026-12-12",
+        track: "capacity",
+        duration: "20:18",
+        artist: "Weston Olencki",
+        album: "SOLO WORKS",
+        label: "Creative Sources Recordings",
+        releaseYear: 2020,
+        recordingLocation: "Figure 8 Studios, Prospect Heights, Brooklyn, NY",
+        members: [
+          { name: "Weston Olencki", instruments: ["trombone", "extended preparations", "psychoacoustic synthesis", "improvisation", "composition"] }
+        ],
+        intro: "A dare in pure acoustic synthesis: South Carolina–born, Berlin-based trombonist and sound artist Weston Olencki applies extended instrument preparations and electronic synthesis principles directly to solo trombone, sculpting planes of extruded tone with zero electronic processing, effects, or overdubbing. Across twenty taut, acerbic minutes on “capacity,” brass breath mutates into buzzing oscillators, difference tones, and raw psychoacoustic pressure.",
+        whyListen: "Even though it’s recorded completely raw—no pedals, no plug-ins, no overdubs—Olencki’s extended preparations and microtonal control make the trombone behave like a volatile modular synthesizer. As the liner notes warn: listen loud.",
+        artworkUrl: "https://f4.bcbits.com/img/a3028390003_16.jpg",
+        artworkFocalPoint: "50% 50%",
+        accent: "#d4ff4a",
+        listenUrls: {
+          bandcamp: "https://westonolencki.bandcamp.com/album/solo-works",
+          artistSite: "https://www.westonolencki.com/"
+        },
+        embed: {
+          trackId: "238205027",
+          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=1815578765/size=large/bgcol=111111/linkcol=d4ff4a/tracklist=false/artwork=small/track=238205027/transparent=true/"
+        }
+      },
       {
         id: "2026-12-11-filippo-vignato-provvisorio",
         dateSuggested: "2026-12-11",
@@ -1815,6 +1842,7 @@
     ];
 
     const ACCENTS = [
+      "#d4ff4a",
       "#ff6845",
       "#dce4f0",
       "#6fffe9",
