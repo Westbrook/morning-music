@@ -1,5 +1,76 @@
 [
   {
+    "id": "2026-12-13-chad-mccoy-improv-one",
+    "dateSuggested": "2026-12-13",
+    "track": "Improv oNe",
+    "duration": "9:02",
+    "artist": "Chad McCoy",
+    "album": "Live: Improvisations Using Bass Trombone, Oscillator, AM Radio, Theremin and Amplification",
+    "catalogNumber": "TEND-197",
+    "label": "Tendency Recordings",
+    "releaseYear": 2020,
+    "releaseDate": "2020-09-12",
+    "recordingDate": "2020 (Late Spring)",
+    "recordingLocation": "Q-Rock Stu., California",
+    "hometown": "California, USA",
+    "members": [
+      {
+        "name": "Chad McCoy",
+        "instruments": [
+          "bass trombone",
+          "oscillator",
+          "AM radio",
+          "theremin",
+          "amplification",
+          "improvisation"
+        ],
+        "hometown": "California, USA"
+      }
+    ],
+    "credits": {
+      "recordedBy": "Chad McCoy (recorded and transferred direct)"
+    },
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Free Improvisation",
+      "Noise",
+      "Experimental Brass",
+      "Avant-Garde",
+      "Live Electronics"
+    ],
+    "instruments": [
+      "Bass Trombone",
+      "Oscillator",
+      "AM Radio",
+      "Theremin",
+      "Amplification"
+    ],
+    "sonicTags": [
+      "raw",
+      "direct-to-tape",
+      "volatile",
+      "radio-static",
+      "incandescent",
+      "unfiltered",
+      "visceral"
+    ],
+    "intro": "Tracked live and transferred direct in late spring 2020, California experimentalist and Tendency Recordings founder Chad McCoy pits a low-end bass trombone against a volatile rig of raw oscillator tones, untamed AM radio static, theremin, and hot amplification. Across nine unfiltered minutes on “Improv oNe,” brass growls and air-column pressure collide with frequency sweeps and broadcast ghosts in real time.",
+    "whyListen": "There’s no studio polish or safety net here—just one player wrestling a bass trombone, an AM radio, a theremin, and an oscillator in a single live signal chain, turning interference and brass resonance into an electric, high-wire dialogue.",
+    "artworkUrl": "https://f4.bcbits.com/img/a1287572022_16.jpg",
+    "artworkFocalPoint": "64% 26%",
+    "accent": "#ffb800",
+    "listenUrls": {
+      "bandcamp": "https://tendencyrecordings.bandcamp.com/album/live-improvisations-using-bass-trombone-oscillator-am-radio-theremin-and-amplification",
+      "labelSite": "https://tendencyrecordings.bandcamp.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "1496778598",
+      "trackId": "812221897",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=1496778598/size=large/bgcol=111111/linkcol=ffb800/tracklist=true/artwork=small/track=812221897/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-12-weston-olencki-capacity",
     "dateSuggested": "2026-12-12",
     "track": "capacity",
