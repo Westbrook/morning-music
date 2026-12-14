@@ -1,5 +1,81 @@
 [
   {
+    "id": "2026-12-14-daniel-kordik-edward-lucas-mechanie",
+    "dateSuggested": "2026-12-14",
+    "track": "mechanie",
+    "duration": "5:27",
+    "artist": "Daniel Kordík & Edward Lucas",
+    "album": "MMXII",
+    "catalogNumber": "urbsounds collective [/] 2013, n.28",
+    "label": "Urbsounds Collective",
+    "releaseYear": 2012,
+    "releaseDate": "2012-11-28",
+    "recordingDate": "2012",
+    "recordingLocation": "London, UK",
+    "hometown": "London, UK (Bratislava, Slovakia / UK)",
+    "members": [
+      {
+        "name": "Edward Lucas",
+        "instruments": [
+          "trombone",
+          "extended brass techniques",
+          "improvisation"
+        ],
+        "hometown": "London, UK"
+      },
+      {
+        "name": "Daniel Kordík",
+        "instruments": [
+          "analogue synthesizer",
+          "Vostok modular synthesizer",
+          "Roland MC-202",
+          "electronics",
+          "improvisation"
+        ],
+        "hometown": "London, UK (originally Bratislava, Slovakia)"
+      }
+    ],
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Free Improvisation",
+      "Analogue Synth",
+      "Avant-Garde Brass",
+      "Experimental",
+      "Noise"
+    ],
+    "instruments": [
+      "Trombone",
+      "Analogue Synthesizer",
+      "Vostok Modular",
+      "Roland MC-202",
+      "Extended Brass Techniques"
+    ],
+    "sonicTags": [
+      "industrial",
+      "metallic",
+      "tactile",
+      "raw",
+      "cassette-era",
+      "volatile",
+      "abstract"
+    ],
+    "intro": "Recorded in London in 2012 and issued as a run of 50 blue C50 cassettes in yellow library cases by Bratislava’s Urbsounds Collective, MMXII captures Slovak-born analogue synthesist Daniel Kordík and British trombonist Edward Lucas in stark, unprescribed free improvisation. On opener “mechanie,” Lucas’s dry, metallic brass rasp and split-air pressure lock directly into Kordík’s raw Vostok modular and Roland MC-202 circuitry until horn and voltage move like one rusted machine.",
+    "whyListen": "Neither player tries to soften the edges: Kordík’s jagged analogue pulses and Lucas’s close-miked trombone friction trade place so tightly that you constantly second-guess whether a rattle is brass, breath, or raw oscillator.",
+    "artworkUrl": "https://f4.bcbits.com/img/a1842165001_16.jpg",
+    "artworkFocalPoint": "50% 42%",
+    "accent": "#3b9eff",
+    "listenUrls": {
+      "bandcamp": "https://kordik-lucas.bandcamp.com/album/mmxii",
+      "artistSite": "https://earshots.org/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "1717749404",
+      "trackId": "640404110",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=1717749404/size=large/bgcol=111111/linkcol=3b9eff/tracklist=true/artwork=small/track=640404110/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-13-chad-mccoy-improv-one",
     "dateSuggested": "2026-12-13",
     "track": "Improv oNe",

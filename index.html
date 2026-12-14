@@ -41,7 +41,7 @@
       --ink-faint: rgba(245, 240, 232, 0.54);
       --line: rgba(245, 240, 232, 0.14);
       --line-strong: rgba(245, 240, 232, 0.36);
-      --accent: #ffb800;
+      --accent: #3b9eff;
 
       /* Typefaces */
       --font-display: "Instrument Serif", Georgia, serif;
@@ -1401,7 +1401,7 @@
 
   <!-- Full-bleed switchable background -->
   <div class="backdrop" aria-hidden="true">
-    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a1287572022_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
+    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a1842165001_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
     <img class="backdrop-layer" id="bg-b" src="" width="1200" height="1200" alt="">
     <div class="backdrop-scrim"></div>
   </div>
@@ -1445,10 +1445,10 @@
           <div class="stage-grid">
             <div class="hero-copy">
               <h1 class="hero-title reveal reveal--d1">
-                <span class="reveal-inner" id="hero-title">Improv oNe</span>
+                <span class="reveal-inner" id="hero-title">mechanie</span>
               </h1>
               <p class="hero-artist reveal reveal--d2">
-                <span class="reveal-inner" id="hero-artist">Chad McCoy — <em>Live: Improvisations Using Bass Trombone, Oscillator, AM Radio, Theremin and Amplification</em> (2020)</span>
+                <span class="reveal-inner" id="hero-artist">Daniel Kordík &amp; Edward Lucas — <em>MMXII</em> (2012)</span>
               </p>
             </div>
 
@@ -1456,7 +1456,7 @@
               <div class="hero-swap" id="hero-swap">
                 <p class="hero-note reveal reveal--d3">
                   <span class="reveal-inner" id="hero-note">
-                    Tracked live and transferred direct in late spring 2020, California experimentalist and Tendency Recordings founder Chad McCoy pits a low-end bass trombone against a volatile rig of raw oscillator tones, untamed AM radio static, theremin, and hot amplification.
+                    Recorded in London in 2012 and issued as a run of 50 blue C50 cassettes in yellow library cases by Bratislava’s Urbsounds Collective, MMXII captures Slovak-born analogue synthesist Daniel Kordík and British trombonist Edward Lucas in stark, unprescribed free improvisation.
                   </span>
                 </p>
 
@@ -1492,7 +1492,7 @@
                     </svg>
                   </button>
 
-                  <a class="btn-ghost" id="bandcamp-link" href="https://tendencyrecordings.bandcamp.com/album/live-improvisations-using-bass-trombone-oscillator-am-radio-theremin-and-amplification" target="_blank" rel="noopener noreferrer">
+                  <a class="btn-ghost" id="bandcamp-link" href="https://kordik-lucas.bandcamp.com/album/mmxii" target="_blank" rel="noopener noreferrer">
                     <span>Bandcamp</span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
@@ -1534,7 +1534,7 @@
     <section class="archive" id="archive" aria-labelledby="archive-heading">
       <div class="archive-head">
         <h2 class="archive-heading" id="archive-heading">Archive</h2>
-        <span class="archive-count" id="archive-count">11 records</span>
+        <span class="archive-count" id="archive-count">12 records</span>
       </div>
       <ul class="archive-list" id="archive-list"></ul>
     </section>
@@ -1558,6 +1558,34 @@
 
   <script>
     const FALLBACK_ENTRIES = [
+      {
+        id: "2026-12-14-daniel-kordik-edward-lucas-mechanie",
+        dateSuggested: "2026-12-14",
+        track: "mechanie",
+        duration: "5:27",
+        artist: "Daniel Kordík & Edward Lucas",
+        album: "MMXII",
+        label: "Urbsounds Collective",
+        releaseYear: 2012,
+        recordingLocation: "London, UK",
+        members: [
+          { name: "Edward Lucas", instruments: ["trombone", "extended brass techniques", "improvisation"] },
+          { name: "Daniel Kordík", instruments: ["analogue synthesizer", "Vostok modular synthesizer", "Roland MC-202", "electronics", "improvisation"] }
+        ],
+        intro: "Recorded in London in 2012 and issued as a run of 50 blue C50 cassettes in yellow library cases by Bratislava’s Urbsounds Collective, MMXII captures Slovak-born analogue synthesist Daniel Kordík and British trombonist Edward Lucas in stark, unprescribed free improvisation. On opener “mechanie,” Lucas’s dry, metallic brass rasp and split-air pressure lock directly into Kordík’s raw Vostok modular and Roland MC-202 circuitry until horn and voltage move like one rusted machine.",
+        whyListen: "Neither player tries to soften the edges: Kordík’s jagged analogue pulses and Lucas’s close-miked trombone friction trade place so tightly that you constantly second-guess whether a rattle is brass, breath, or raw oscillator.",
+        artworkUrl: "https://f4.bcbits.com/img/a1842165001_16.jpg",
+        artworkFocalPoint: "50% 42%",
+        accent: "#3b9eff",
+        listenUrls: {
+          bandcamp: "https://kordik-lucas.bandcamp.com/album/mmxii",
+          artistSite: "https://earshots.org/"
+        },
+        embed: {
+          trackId: "640404110",
+          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=1717749404/size=large/bgcol=111111/linkcol=3b9eff/tracklist=false/artwork=small/track=640404110/transparent=true/"
+        }
+      },
       {
         id: "2026-12-13-chad-mccoy-improv-one",
         dateSuggested: "2026-12-13",
@@ -1869,6 +1897,7 @@
     ];
 
     const ACCENTS = [
+      "#3b9eff",
       "#ffb800",
       "#d4ff4a",
       "#ff6845",
