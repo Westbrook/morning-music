@@ -41,7 +41,7 @@
       --ink-faint: rgba(245, 240, 232, 0.54);
       --line: rgba(245, 240, 232, 0.14);
       --line-strong: rgba(245, 240, 232, 0.36);
-      --accent: #3b9eff;
+      --accent: #e8e4dc;
 
       /* Typefaces */
       --font-display: "Instrument Serif", Georgia, serif;
@@ -1401,7 +1401,7 @@
 
   <!-- Full-bleed switchable background -->
   <div class="backdrop" aria-hidden="true">
-    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a1842165001_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
+    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a3752987205_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
     <img class="backdrop-layer" id="bg-b" src="" width="1200" height="1200" alt="">
     <div class="backdrop-scrim"></div>
   </div>
@@ -1445,10 +1445,10 @@
           <div class="stage-grid">
             <div class="hero-copy">
               <h1 class="hero-title reveal reveal--d1">
-                <span class="reveal-inner" id="hero-title">mechanie</span>
+                <span class="reveal-inner" id="hero-title">Trrrommmbone 1 - Approaching the Trombone as a Musical Instrument</span>
               </h1>
               <p class="hero-artist reveal reveal--d2">
-                <span class="reveal-inner" id="hero-artist">Daniel Kordík &amp; Edward Lucas — <em>MMXII</em> (2012)</span>
+                <span class="reveal-inner" id="hero-artist">Ricksplund — <em>I Want to Be</em> (2022)</span>
               </p>
             </div>
 
@@ -1456,7 +1456,7 @@
               <div class="hero-swap" id="hero-swap">
                 <p class="hero-note reveal reveal--d3">
                   <span class="reveal-inner" id="hero-note">
-                    Recorded in London in 2012 and issued as a run of 50 blue C50 cassettes in yellow library cases by Bratislava’s Urbsounds Collective, MMXII captures Slovak-born analogue synthesist Daniel Kordík and British trombonist Edward Lucas in stark, unprescribed free improvisation.
+                    Drawn from a decade of live and studio improvisations across Provo, Salt Lake City, Amsterdam, and Guelph, Ricksplund—Steven Ricks and Christian Asplund—builds every piece on an asymmetric dare: one player performs acoustically while the other hijacks and processes their signal in real time.
                   </span>
                 </p>
 
@@ -1492,7 +1492,7 @@
                     </svg>
                   </button>
 
-                  <a class="btn-ghost" id="bandcamp-link" href="https://kordik-lucas.bandcamp.com/album/mmxii" target="_blank" rel="noopener noreferrer">
+                  <a class="btn-ghost" id="bandcamp-link" href="https://ricksplund.bandcamp.com/album/i-want-to-be" target="_blank" rel="noopener noreferrer">
                     <span>Bandcamp</span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
@@ -1534,7 +1534,7 @@
     <section class="archive" id="archive" aria-labelledby="archive-heading">
       <div class="archive-head">
         <h2 class="archive-heading" id="archive-heading">Archive</h2>
-        <span class="archive-count" id="archive-count">12 records</span>
+        <span class="archive-count" id="archive-count">13 records</span>
       </div>
       <ul class="archive-list" id="archive-list"></ul>
     </section>
@@ -1558,6 +1558,34 @@
 
   <script>
     const FALLBACK_ENTRIES = [
+      {
+        id: "2026-12-15-ricksplund-trrrommmbone-1",
+        dateSuggested: "2026-12-15",
+        track: "Trrrommmbone 1 - Approaching the Trombone as a Musical Instrument",
+        duration: "5:57",
+        artist: "Ricksplund",
+        album: "I Want to Be",
+        label: "Comprovise",
+        releaseYear: 2022,
+        recordingLocation: "Provo & Salt Lake City, UT / Amsterdam / Guelph",
+        members: [
+          { name: "Steven Ricks", instruments: ["trombone", "electronics", "voice", "improvisation"] },
+          { name: "Christian Asplund", instruments: ["electronics", "viola", "voice", "improvisation"] }
+        ],
+        intro: "Drawn from a decade of live and studio improvisations across Provo, Salt Lake City, Amsterdam, and Guelph, Ricksplund—trombonist-composer Steven Ricks and violist-composer Christian Asplund—builds every piece on an asymmetric dare: one player performs acoustically while the other hijacks and processes their signal in real time. On “Trrrommmbone 1 - Approaching the Trombone as a Musical Instrument,” Ricks’s brass phrasing is fed directly into Asplund’s live electronic rig, fracturing slides, breath, and overtones into uncanny, twitching echoes.",
+        whyListen: "Handing your own instrument’s electronic processing over to a bandmate changes how you improvise: Ricks can’t predict how Asplund will bend, loop, or invert the next phrase, turning a six-minute trombone solo into a mischievous, real-time tug-of-war.",
+        artworkUrl: "https://f4.bcbits.com/img/a3752987205_16.jpg",
+        artworkFocalPoint: "50% 42%",
+        accent: "#e8e4dc",
+        listenUrls: {
+          bandcamp: "https://ricksplund.bandcamp.com/album/i-want-to-be",
+          artistSite: "https://www.stevericks.com/"
+        },
+        embed: {
+          trackId: "4019396878",
+          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=2414249512/size=large/bgcol=111111/linkcol=e8e4dc/tracklist=false/artwork=small/track=4019396878/transparent=true/"
+        }
+      },
       {
         id: "2026-12-14-daniel-kordik-edward-lucas-mechanie",
         dateSuggested: "2026-12-14",
@@ -1897,6 +1925,7 @@
     ];
 
     const ACCENTS = [
+      "#e8e4dc",
       "#3b9eff",
       "#ffb800",
       "#d4ff4a",

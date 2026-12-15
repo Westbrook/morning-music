@@ -1,5 +1,85 @@
 [
   {
+    "id": "2026-12-15-ricksplund-trrrommmbone-1",
+    "dateSuggested": "2026-12-15",
+    "track": "Trrrommmbone 1 - Approaching the Trombone as a Musical Instrument",
+    "duration": "5:57",
+    "artist": "Ricksplund",
+    "album": "I Want to Be",
+    "catalogNumber": "Comprovise 202207",
+    "label": "Comprovise",
+    "releaseYear": 2022,
+    "releaseDate": "2022-10-04",
+    "recordingDate": "2012–2022 (live and studio improvisations)",
+    "recordingLocation": "Provo & Salt Lake City, UT / Amsterdam / Guelph",
+    "hometown": "Provo, UT / Seattle, WA",
+    "members": [
+      {
+        "name": "Steven Ricks",
+        "instruments": [
+          "trombone",
+          "electronics",
+          "voice",
+          "improvisation"
+        ],
+        "hometown": "Provo, UT"
+      },
+      {
+        "name": "Christian Asplund",
+        "instruments": [
+          "electronics",
+          "viola",
+          "voice",
+          "improvisation"
+        ],
+        "hometown": "Provo, UT / Seattle, WA"
+      }
+    ],
+    "credits": {
+      "recordedAndMixedBy": "Steve Ricks",
+      "masteredBy": "Troy Sales"
+    },
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Free Improvisation",
+      "Live Electronics",
+      "Experimental Brass",
+      "Avant-Garde",
+      "Comprovise"
+    ],
+    "instruments": [
+      "Trombone",
+      "Live Electronics",
+      "Real-Time Signal Processing",
+      "Voice",
+      "Viola"
+    ],
+    "sonicTags": [
+      "cross-pollinated",
+      "hijacked",
+      "live-processed",
+      "playful",
+      "uncanny",
+      "monochrome",
+      "elastic"
+    ],
+    "intro": "Drawn from a decade of live and studio improvisations across Provo, Salt Lake City, Amsterdam, and Guelph, Ricksplund—trombonist-composer Steven Ricks and violist-composer Christian Asplund—builds every piece on an asymmetric dare: one player performs acoustically while the other hijacks and processes their signal in real time. On “Trrrommmbone 1 - Approaching the Trombone as a Musical Instrument,” Ricks’s brass phrasing is fed directly into Asplund’s live electronic rig, fracturing slides, breath, and overtones into uncanny, twitching echoes.",
+    "whyListen": "Handing your own instrument’s electronic processing over to a bandmate changes how you improvise: Ricks can’t predict how Asplund will bend, loop, or invert the next phrase, turning a six-minute trombone solo into a mischievous, real-time tug-of-war.",
+    "artworkUrl": "https://f4.bcbits.com/img/a3752987205_16.jpg",
+    "artworkFocalPoint": "50% 42%",
+    "accent": "#e8e4dc",
+    "listenUrls": {
+      "bandcamp": "https://ricksplund.bandcamp.com/album/i-want-to-be",
+      "artistSite": "https://www.stevericks.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "2414249512",
+      "trackId": "4019396878",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=2414249512/size=large/bgcol=111111/linkcol=e8e4dc/tracklist=true/artwork=small/track=4019396878/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-14-daniel-kordik-edward-lucas-mechanie",
     "dateSuggested": "2026-12-14",
     "track": "mechanie",
