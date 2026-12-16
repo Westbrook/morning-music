@@ -41,7 +41,7 @@
       --ink-faint: rgba(245, 240, 232, 0.54);
       --line: rgba(245, 240, 232, 0.14);
       --line-strong: rgba(245, 240, 232, 0.36);
-      --accent: #e8e4dc;
+      --accent: #f497b6;
 
       /* Typefaces */
       --font-display: "Instrument Serif", Georgia, serif;
@@ -1401,7 +1401,7 @@
 
   <!-- Full-bleed switchable background -->
   <div class="backdrop" aria-hidden="true">
-    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a3752987205_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
+    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a3095876153_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
     <img class="backdrop-layer" id="bg-b" src="" width="1200" height="1200" alt="">
     <div class="backdrop-scrim"></div>
   </div>
@@ -1445,10 +1445,10 @@
           <div class="stage-grid">
             <div class="hero-copy">
               <h1 class="hero-title reveal reveal--d1">
-                <span class="reveal-inner" id="hero-title">Trrrommmbone 1 - Approaching the Trombone as a Musical Instrument</span>
+                <span class="reveal-inner" id="hero-title">Streams</span>
               </h1>
               <p class="hero-artist reveal reveal--d2">
-                <span class="reveal-inner" id="hero-artist">Ricksplund — <em>I Want to Be</em> (2022)</span>
+                <span class="reveal-inner" id="hero-artist">Time Phase Trio — <em>Time Phase Trio (featuring the BCDs)</em> (2023)</span>
               </p>
             </div>
 
@@ -1456,7 +1456,7 @@
               <div class="hero-swap" id="hero-swap">
                 <p class="hero-note reveal reveal--d3">
                   <span class="reveal-inner" id="hero-note">
-                    Drawn from a decade of live and studio improvisations across Provo, Salt Lake City, Amsterdam, and Guelph, Ricksplund—Steven Ricks and Christian Asplund—builds every piece on an asymmetric dare: one player performs acoustically while the other hijacks and processes their signal in real time.
+                    Commissioned for Brooklyn label Infrequent Seams’s K7 cassette series, Time Phase Trio pairs trombonist Jen Baker, guitarist Ty Citerman, and percussionist-electronicist Shayna Dunkelman in nimble, harmony-free improvisation.
                   </span>
                 </p>
 
@@ -1492,7 +1492,7 @@
                     </svg>
                   </button>
 
-                  <a class="btn-ghost" id="bandcamp-link" href="https://ricksplund.bandcamp.com/album/i-want-to-be" target="_blank" rel="noopener noreferrer">
+                  <a class="btn-ghost" id="bandcamp-link" href="https://infrequentseams.bandcamp.com/album/time-phase-trio-featuring-the-bcds" target="_blank" rel="noopener noreferrer">
                     <span>Bandcamp</span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
@@ -1534,7 +1534,7 @@
     <section class="archive" id="archive" aria-labelledby="archive-heading">
       <div class="archive-head">
         <h2 class="archive-heading" id="archive-heading">Archive</h2>
-        <span class="archive-count" id="archive-count">13 records</span>
+        <span class="archive-count" id="archive-count">14 records</span>
       </div>
       <ul class="archive-list" id="archive-list"></ul>
     </section>
@@ -1558,6 +1558,35 @@
 
   <script>
     const FALLBACK_ENTRIES = [
+      {
+        id: "2026-12-16-time-phase-trio-streams",
+        dateSuggested: "2026-12-16",
+        track: "Streams",
+        duration: "7:10",
+        artist: "Time Phase Trio",
+        album: "Time Phase Trio (featuring the BCDs)",
+        label: "Infrequent Seams",
+        releaseYear: 2023,
+        recordingLocation: "Brooklyn, NY",
+        members: [
+          { name: "Jen Baker", instruments: ["trombone", "multiphonics", "extended brass techniques", "improvisation", "composition"] },
+          { name: "Ty Citerman", instruments: ["guitar", "composition", "improvisation"] },
+          { name: "Shayna Dunkelman", instruments: ["percussion", "electronics", "improvisation"] }
+        ],
+        intro: "Commissioned for Brooklyn label Infrequent Seams’s K7 cassette series, Time Phase Trio pairs trombonist Jen Baker, guitarist Ty Citerman, and percussionist-electronicist Shayna Dunkelman in nimble, harmony-free improvisation. Inspired by an unnamed Vermont stream, the seven-minute “Streams” turns a bare melodic sketch into a mercurial current of trombone multiphonics, skittering guitar, percussive hums, and electronic blips and whirrs.",
+        whyListen: "With no fixed harmonic floor, every gesture changes the current: Baker’s growling, split-tone trombone weaves directly through Dunkelman’s electronic textures and Citerman’s angular guitar until the trio feels less like a jazz combo and more like water cutting new channels through stone.",
+        artworkUrl: "https://f4.bcbits.com/img/a3095876153_16.jpg",
+        artworkFocalPoint: "50% 42%",
+        accent: "#f497b6",
+        listenUrls: {
+          bandcamp: "https://infrequentseams.bandcamp.com/album/time-phase-trio-featuring-the-bcds",
+          artistSite: "https://www.jenbakersounds.com/"
+        },
+        embed: {
+          trackId: "3735324925",
+          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=755822776/size=large/bgcol=111111/linkcol=f497b6/tracklist=false/artwork=small/track=3735324925/transparent=true/"
+        }
+      },
       {
         id: "2026-12-15-ricksplund-trrrommmbone-1",
         dateSuggested: "2026-12-15",
@@ -1925,6 +1954,7 @@
     ];
 
     const ACCENTS = [
+      "#f497b6",
       "#e8e4dc",
       "#3b9eff",
       "#ffb800",

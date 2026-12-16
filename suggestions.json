@@ -1,5 +1,95 @@
 [
   {
+    "id": "2026-12-16-time-phase-trio-streams",
+    "dateSuggested": "2026-12-16",
+    "track": "Streams",
+    "duration": "7:10",
+    "artist": "Time Phase Trio",
+    "album": "Time Phase Trio (featuring the BCDs)",
+    "catalogNumber": "IS-2003 (K7 Commissions no. 3)",
+    "label": "Infrequent Seams",
+    "releaseYear": 2023,
+    "releaseDate": "2023-03-07",
+    "recordingDate": "2022",
+    "recordingLocation": "Brooklyn, NY",
+    "hometown": "Brooklyn, NY",
+    "members": [
+      {
+        "name": "Jen Baker",
+        "instruments": [
+          "trombone",
+          "multiphonics",
+          "extended brass techniques",
+          "improvisation",
+          "composition"
+        ],
+        "hometown": "Brooklyn, NY"
+      },
+      {
+        "name": "Ty Citerman",
+        "instruments": [
+          "guitar",
+          "composition",
+          "improvisation"
+        ],
+        "hometown": "Brooklyn, NY"
+      },
+      {
+        "name": "Shayna Dunkelman",
+        "instruments": [
+          "percussion",
+          "electronics",
+          "improvisation"
+        ],
+        "hometown": "Brooklyn, NY"
+      }
+    ],
+    "credits": {
+      "mixedBy": "Ty Citerman",
+      "masteredBy": "Jonah Rosenberg",
+      "graphicDesign": "Dustin Krcatovich / Golden Feelings"
+    },
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Chamber Improvisation",
+      "Avant-Garde Jazz",
+      "Experimental",
+      "Free Improvisation",
+      "New Music"
+    ],
+    "instruments": [
+      "Trombone",
+      "Multiphonics",
+      "Electric Guitar",
+      "Percussion",
+      "Electronics"
+    ],
+    "sonicTags": [
+      "mercurial",
+      "whimsical",
+      "aqueous",
+      "refracted",
+      "conversational",
+      "kinetic",
+      "tactile"
+    ],
+    "intro": "Commissioned for Brooklyn label Infrequent Seams’s K7 cassette series, Time Phase Trio pairs trombonist Jen Baker, guitarist Ty Citerman, and percussionist-electronicist Shayna Dunkelman in nimble, harmony-free improvisation. Inspired by an unnamed Vermont stream, the seven-minute “Streams” turns a bare melodic sketch into a mercurial current of trombone multiphonics, skittering guitar, percussive hums, and electronic blips and whirrs.",
+    "whyListen": "With no fixed harmonic floor, every gesture changes the current: Baker’s growling, split-tone trombone weaves directly through Dunkelman’s electronic textures and Citerman’s angular guitar until the trio feels less like a jazz combo and more like water cutting new channels through stone.",
+    "artworkUrl": "https://f4.bcbits.com/img/a3095876153_16.jpg",
+    "artworkFocalPoint": "50% 42%",
+    "accent": "#f497b6",
+    "listenUrls": {
+      "bandcamp": "https://infrequentseams.bandcamp.com/album/time-phase-trio-featuring-the-bcds",
+      "artistSite": "https://www.jenbakersounds.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "755822776",
+      "trackId": "3735324925",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=755822776/size=large/bgcol=111111/linkcol=f497b6/tracklist=true/artwork=small/track=3735324925/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-15-ricksplund-trrrommmbone-1",
     "dateSuggested": "2026-12-15",
     "track": "Trrrommmbone 1 - Approaching the Trombone as a Musical Instrument",
