@@ -1,5 +1,101 @@
 [
   {
+    "id": "2026-12-18-syrinx-effect-redwood-cry",
+    "dateSuggested": "2026-12-18",
+    "track": "Redwood Cry",
+    "duration": "6:47",
+    "artist": "Syrinx Effect",
+    "album": "A Sky You Could Strike A Match On",
+    "catalogNumber": "Self-released (4Culture Arts Project Grant)",
+    "label": "Syrinx Effect",
+    "releaseYear": 2018,
+    "releaseDate": "2018-02-09",
+    "recordingDate": "2017",
+    "recordingLocation": "Seattle, WA",
+    "hometown": "Seattle, WA",
+    "members": [
+      {
+        "name": "Naomi Moon Siegel",
+        "instruments": [
+          "trombone",
+          "melodica",
+          "electronics",
+          "improvisation",
+          "composition"
+        ],
+        "hometown": "Seattle, WA / Missoula, MT"
+      },
+      {
+        "name": "Kate Olson",
+        "instruments": [
+          "soprano saxophone",
+          "clarinet",
+          "electronics",
+          "improvisation",
+          "composition"
+        ],
+        "hometown": "Seattle, WA"
+      }
+    ],
+    "guests": [
+      {
+        "name": "Eric Eagle",
+        "instruments": [
+          "drums"
+        ]
+      }
+    ],
+    "credits": {
+      "producedBy": "Eric Eagle & Syrinx Effect",
+      "recordedBy": "Eric Eagle & Naomi Siegel",
+      "mixedBy": "Eric Eagle",
+      "masteredBy": "Martin Feveyear",
+      "artworkBy": "Sunjae Lee",
+      "designBy": "Jonathan Lawson"
+    },
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Experimental Jazz",
+      "Avant-Folk",
+      "Chamber Electronics",
+      "Free Improvisation"
+    ],
+    "instruments": [
+      "Trombone",
+      "Soprano Saxophone",
+      "Clarinet",
+      "Melodica",
+      "Live Looping",
+      "Effects Pedals",
+      "Electronics",
+      "Drums"
+    ],
+    "sonicTags": [
+      "arboreal",
+      "luminous",
+      "braided",
+      "reedy",
+      "looped",
+      "cinematic",
+      "cathartic"
+    ],
+    "intro": "Named for the vocal organ of songbirds, Seattle duo Syrinx Effect pairs trombonist Naomi Moon Siegel and soprano saxophonist Kate Olson with pedalboards, live looping, and electronics. On “Redwood Cry,” their twin horns swell out of shimmering electronic loops into a towering, improvisational canopy that feels both ancient and electric.",
+    "whyListen": "Siegel’s trombone moves effortlessly between warm, vocalized brass swells and gritty, pedal-processed drones, locking into Olson’s soaring soprano sax until two wind instruments sound like an entire forest breathing in overdrive.",
+    "artworkUrl": "https://f4.bcbits.com/img/a4236834515_16.jpg",
+    "artworkFocalPoint": "52% 68%",
+    "accent": "#f0544f",
+    "listenUrls": {
+      "bandcamp": "https://thesyrinxeffect.bandcamp.com/album/a-sky-you-could-strike-a-match-on",
+      "artistSite": "https://www.naomimoonsiegel.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "302442280",
+      "trackId": "840543283",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=302442280/size=large/bgcol=111111/linkcol=f0544f/tracklist=true/artwork=small/track=840543283/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-16-time-phase-trio-streams",
     "dateSuggested": "2026-12-16",
     "track": "Streams",

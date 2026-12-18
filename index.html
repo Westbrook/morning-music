@@ -41,7 +41,7 @@
       --ink-faint: rgba(245, 240, 232, 0.54);
       --line: rgba(245, 240, 232, 0.14);
       --line-strong: rgba(245, 240, 232, 0.36);
-      --accent: #f497b6;
+      --accent: #f0544f;
 
       /* Typefaces */
       --font-display: "Instrument Serif", Georgia, serif;
@@ -1401,7 +1401,7 @@
 
   <!-- Full-bleed switchable background -->
   <div class="backdrop" aria-hidden="true">
-    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a3095876153_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
+    <img class="backdrop-layer is-active" id="bg-a" src="https://f4.bcbits.com/img/a4236834515_16.jpg" width="1200" height="1200" fetchpriority="high" alt="">
     <img class="backdrop-layer" id="bg-b" src="" width="1200" height="1200" alt="">
     <div class="backdrop-scrim"></div>
   </div>
@@ -1445,10 +1445,10 @@
           <div class="stage-grid">
             <div class="hero-copy">
               <h1 class="hero-title reveal reveal--d1">
-                <span class="reveal-inner" id="hero-title">Streams</span>
+                <span class="reveal-inner" id="hero-title">Redwood Cry</span>
               </h1>
               <p class="hero-artist reveal reveal--d2">
-                <span class="reveal-inner" id="hero-artist">Time Phase Trio — <em>Time Phase Trio (featuring the BCDs)</em> (2023)</span>
+                <span class="reveal-inner" id="hero-artist">Syrinx Effect — <em>A Sky You Could Strike A Match On</em> (2018)</span>
               </p>
             </div>
 
@@ -1456,7 +1456,7 @@
               <div class="hero-swap" id="hero-swap">
                 <p class="hero-note reveal reveal--d3">
                   <span class="reveal-inner" id="hero-note">
-                    Commissioned for Brooklyn label Infrequent Seams’s K7 cassette series, Time Phase Trio pairs trombonist Jen Baker, guitarist Ty Citerman, and percussionist-electronicist Shayna Dunkelman in nimble, harmony-free improvisation.
+                    Named for the vocal organ of songbirds, Seattle duo Syrinx Effect pairs trombonist Naomi Moon Siegel and soprano saxophonist Kate Olson with pedalboards, live looping, and electronics.
                   </span>
                 </p>
 
@@ -1492,7 +1492,7 @@
                     </svg>
                   </button>
 
-                  <a class="btn-ghost" id="bandcamp-link" href="https://infrequentseams.bandcamp.com/album/time-phase-trio-featuring-the-bcds" target="_blank" rel="noopener noreferrer">
+                  <a class="btn-ghost" id="bandcamp-link" href="https://thesyrinxeffect.bandcamp.com/album/a-sky-you-could-strike-a-match-on" target="_blank" rel="noopener noreferrer">
                     <span>Bandcamp</span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
@@ -1534,7 +1534,7 @@
     <section class="archive" id="archive" aria-labelledby="archive-heading">
       <div class="archive-head">
         <h2 class="archive-heading" id="archive-heading">Archive</h2>
-        <span class="archive-count" id="archive-count">14 records</span>
+        <span class="archive-count" id="archive-count">15 records</span>
       </div>
       <ul class="archive-list" id="archive-list"></ul>
     </section>
@@ -1558,6 +1558,34 @@
 
   <script>
     const FALLBACK_ENTRIES = [
+      {
+        id: "2026-12-18-syrinx-effect-redwood-cry",
+        dateSuggested: "2026-12-18",
+        track: "Redwood Cry",
+        duration: "6:47",
+        artist: "Syrinx Effect",
+        album: "A Sky You Could Strike A Match On",
+        label: "Syrinx Effect",
+        releaseYear: 2018,
+        recordingLocation: "Seattle, WA",
+        members: [
+          { name: "Naomi Moon Siegel", instruments: ["trombone", "melodica", "electronics", "improvisation", "composition"] },
+          { name: "Kate Olson", instruments: ["soprano saxophone", "clarinet", "electronics", "improvisation", "composition"] }
+        ],
+        intro: "Named for the vocal organ of songbirds, Seattle duo Syrinx Effect pairs trombonist Naomi Moon Siegel and soprano saxophonist Kate Olson with pedalboards, live looping, and electronics. On “Redwood Cry,” their twin horns swell out of shimmering electronic loops into a towering, improvisational canopy that feels both ancient and electric.",
+        whyListen: "Siegel’s trombone moves effortlessly between warm, vocalized brass swells and gritty, pedal-processed drones, locking into Olson’s soaring soprano sax until two wind instruments sound like an entire forest breathing in overdrive.",
+        artworkUrl: "https://f4.bcbits.com/img/a4236834515_16.jpg",
+        artworkFocalPoint: "52% 68%",
+        accent: "#f0544f",
+        listenUrls: {
+          bandcamp: "https://thesyrinxeffect.bandcamp.com/album/a-sky-you-could-strike-a-match-on",
+          artistSite: "https://www.naomimoonsiegel.com/"
+        },
+        embed: {
+          trackId: "840543283",
+          iframeSrc: "https://bandcamp.com/EmbeddedPlayer/album=302442280/size=large/bgcol=111111/linkcol=f0544f/tracklist=false/artwork=small/track=840543283/transparent=true/"
+        }
+      },
       {
         id: "2026-12-16-time-phase-trio-streams",
         dateSuggested: "2026-12-16",
@@ -1954,6 +1982,7 @@
     ];
 
     const ACCENTS = [
+      "#f0544f",
       "#f497b6",
       "#e8e4dc",
       "#3b9eff",
