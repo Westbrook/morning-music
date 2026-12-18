@@ -1,5 +1,92 @@
 [
   {
+    "id": "2026-12-18-dino-ja-deane-liquid-time",
+    "dateSuggested": "2026-12-18",
+    "track": "Liquid Time",
+    "duration": "7:28",
+    "artist": "Dino J.A. Deane",
+    "album": "For Leena",
+    "catalogNumber": "LFI 012",
+    "label": "Lullabies For Insomniacs",
+    "releaseYear": 2018,
+    "releaseDate": "2018-03-05",
+    "recordingDate": "1991–1998",
+    "recordingLocation": "San Francisco, CA / Santa Fe, NM",
+    "hometown": "San Francisco, CA / Santa Fe, NM",
+    "members": [
+      {
+        "name": "Dino J.A. Deane",
+        "instruments": [
+          "acoustic trombone",
+          "electric trombone",
+          "live-sampling",
+          "synthesizers",
+          "samplers",
+          "acoustic & electronic keyboards",
+          "bass flute",
+          "shakuhachi",
+          "percussion",
+          "drum machines",
+          "voice",
+          "improvisation",
+          "composition"
+        ],
+        "hometown": "San Francisco, CA / Santa Fe, NM"
+      }
+    ],
+    "credits": {
+      "producedBy": "Dino J.A. Deane",
+      "recordedBy": "Dino J.A. Deane (JingleTown, RibShine & BluBox Studios)",
+      "mixedBy": "Dino J.A. Deane",
+      "masteredBy": "Quincy Adams (Q! Productions) & Wouter Brandenburg (vinyl)",
+      "choreographyFor": "Colleen Mulvihill"
+    },
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Fourth World",
+      "Experimental Electronic",
+      "Ambient",
+      "Live-Sampling",
+      "Modern Dance Score"
+    ],
+    "instruments": [
+      "Acoustic Trombone",
+      "Electric Trombone",
+      "Live-Sampling",
+      "Synthesizers",
+      "Samplers",
+      "Keyboards",
+      "Percussion",
+      "Drum Machines",
+      "Bass Flute",
+      "Shakuhachi"
+    ],
+    "sonicTags": [
+      "chiaroscuro",
+      "subterranean",
+      "hypnotic",
+      "fourth-world",
+      "ritualistic",
+      "kinetic",
+      "uncanny"
+    ],
+    "intro": "A live-sampling pioneer who cut his teeth with art-punk outfit Indoor Life, Jon Hassell’s Fourth World ensembles, and Butch Morris’s Conduction orchestras, Dino J.A. Deane composed these previously unreleased pieces between 1991 and 1998 for choreographer Colleen Mulvihill. Opening For Leena, “Liquid Time” suspends Deane’s wired, electric trombone inside a shadowy, slow-churning web of live-sampled loops, tribal percussion, and eerie synth drift.",
+    "whyListen": "The New York Times once wrote that Deane “adjusted his electronics with the glee of a villain in a science fiction epic and raised his trombone as if it were a weapon”—on “Liquid Time,” you hear that exact alchemy as breath, brass, and early digital sampling dissolve into a nocturnal, weightless trance.",
+    "artworkUrl": "https://f4.bcbits.com/img/a0101635121_16.jpg",
+    "artworkFocalPoint": "52% 45%",
+    "accent": "#d9b98b",
+    "listenUrls": {
+      "bandcamp": "https://lullabiesforinsomniacslabel.bandcamp.com/album/for-leena",
+      "artistSite": "https://www.jadeane.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "2198682561",
+      "trackId": "1996504664",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=2198682561/size=large/bgcol=111111/linkcol=d9b98b/tracklist=true/artwork=small/track=1996504664/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-18-syrinx-effect-redwood-cry",
     "dateSuggested": "2026-12-18",
     "track": "Redwood Cry",
