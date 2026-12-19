@@ -663,6 +663,7 @@
     "label": "Auand Records",
     "releaseYear": 2016,
     "releaseDate": "2016-09-09",
+    "recordingDate": "2015-03-08 / 2015-08-21–22",
     "recordingLocation": "Paris, France & Budapest, Hungary",
     "hometown": "Thiene / Vicenza, Italy",
     "members": [
@@ -974,6 +975,7 @@
     "label": "Schema Records",
     "releaseYear": 2022,
     "releaseDate": "2022-10-14",
+    "recordingDate": "Unlisted (released 2022-10-14)",
     "hometown": "Bari / Milan, Italy",
     "members": [
       {
@@ -1083,6 +1085,7 @@
     "label": "Relative Pitch Records",
     "releaseYear": 2024,
     "releaseDate": "2024-05-24",
+    "recordingDate": "Unlisted (released 2024-05-24)",
     "hometown": "Copenhagen, Denmark",
     "members": [
       {
@@ -1363,6 +1366,8 @@
     "album": "Breaking Ships",
     "label": "Tripticks Tapes",
     "releaseYear": 2024,
+    "recordingDate": "2023-06",
+    "recordingLocation": "Los Angeles, CA",
     "hometown": "Los Angeles, CA / Berlin, Germany",
     "members": [
       {

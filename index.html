@@ -987,7 +987,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: clamp(2.5rem, 5vh, 4rem);
+      margin-bottom: clamp(1.75rem, 3.5vh, 2.5rem);
     }
 
     .archive-heading {
@@ -1003,6 +1003,199 @@
       font-size: var(--size-body);
       color: var(--ink-faint);
       font-variant-numeric: tabular-nums;
+    }
+
+    .archive-filters {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      padding-bottom: clamp(1.5rem, 3vh, 2.25rem);
+    }
+
+    .archive-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      max-width: 34rem;
+    }
+
+    .archive-search-icon {
+      position: absolute;
+      left: 0;
+      width: 1rem;
+      height: 1rem;
+      color: var(--ink-faint);
+      pointer-events: none;
+    }
+
+    .archive-search {
+      width: 100%;
+      padding: 0.6rem 2.25rem 0.6rem 1.65rem;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.4;
+      border-radius: 0;
+      transition: border-color 180ms var(--ease-out);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .archive-search::placeholder {
+      color: var(--ink-faint);
+    }
+
+    .archive-search:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .archive-search:focus-visible {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .archive-search::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    .archive-search-clear {
+      position: absolute;
+      right: 0;
+      width: 1.75rem;
+      height: 1.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      color: var(--ink-faint);
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .archive-search-clear:hover {
+      color: var(--ink);
+      background: rgba(245, 240, 232, 0.08);
+    }
+
+    .archive-filter-rows {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      align-items: center;
+      gap: 0.9rem 2rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      flex-grow: 1;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .filter-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-right: 0.25rem;
+    }
+
+    .filter-pill {
+      flex-grow: 1;
+      padding: 0.34rem 0.78rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      line-height: 1.2;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      transition:
+        border-color 160ms var(--ease-out),
+        background-color 160ms var(--ease-out),
+        color 160ms var(--ease-out),
+        transform 120ms var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .filter-pill:active {
+      transform: scale(0.96);
+    }
+
+    .filter-pill.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+      font-weight: 500;
+    }
+
+    .filter-pill:disabled {
+      opacity: 0.28;
+      border-color: var(--line);
+      color: var(--ink-faint);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .filter-pill:disabled:hover {
+      border-color: var(--line);
+      color: var(--ink-faint);
+    }
+
+    .filter-reset {
+      margin-left: auto;
+      padding: 0.34rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-faint);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--line);
+      transition: color 160ms ease, text-decoration-color 160ms ease;
+    }
+
+    .filter-reset:hover {
+      color: var(--ink);
+      text-decoration-color: var(--ink-soft);
+    }
+
+    .archive-empty {
+      padding: clamp(2.5rem, 6vh, 4rem) 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--ink-soft);
+    }
+
+    .archive-empty-btn {
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      font-size: 0.875rem;
+      color: var(--ink);
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .archive-empty-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
     }
 
     .archive-list {
@@ -1210,6 +1403,14 @@
         position: absolute;
         inset: 0;
         max-height: none;
+      }
+
+      .archive-filter-rows {
+        gap: 0.75rem 1.25rem;
+      }
+
+      .filter-reset {
+        margin-left: 0;
       }
 
       .archive-row {
@@ -1546,7 +1747,50 @@
     <section class="archive" id="archive" aria-labelledby="archive-heading">
       <div class="archive-head">
         <h2 class="archive-heading" id="archive-heading">Archive</h2>
-        <span class="archive-count" id="archive-count">17 records</span>
+        <span class="archive-count" id="archive-count" aria-live="polite">17 records</span>
+      </div>
+      <div class="archive-filters" id="archive-filters" aria-label="Filter archive">
+        <div class="archive-search-wrap">
+          <svg class="archive-search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.75" />
+            <path d="m10.75 10.75 3.25 3.25" />
+          </svg>
+          <input
+            type="search"
+            id="archive-search"
+            class="archive-search"
+            placeholder="Search tracks, artists, members, labels, tags…"
+            aria-label="Search archive"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <div class="archive-filter-rows">
+          <div class="filter-group" role="group" aria-label="Ensemble size">
+            <span class="filter-group-label">Ensemble</span>
+            <button type="button" class="filter-pill is-active" data-filter="ensemble" data-value="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter="ensemble" data-value="solo" aria-pressed="false">Solo</button>
+            <button type="button" class="filter-pill" data-filter="ensemble" data-value="duo" aria-pressed="false">Duo</button>
+            <button type="button" class="filter-pill" data-filter="ensemble" data-value="trio" aria-pressed="false">Trio</button>
+            <button type="button" class="filter-pill" data-filter="ensemble" data-value="group" aria-pressed="false">4+</button>
+          </div>
+          <div class="filter-group" role="group" aria-label="Track length">
+            <span class="filter-group-label">Length</span>
+            <button type="button" class="filter-pill is-active" data-filter="length" data-value="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter="length" data-value="short" aria-pressed="false">&lt; 6m</button>
+            <button type="button" class="filter-pill" data-filter="length" data-value="medium" aria-pressed="false">6–12m</button>
+            <button type="button" class="filter-pill" data-filter="length" data-value="long" aria-pressed="false">12m+</button>
+          </div>
+          <div class="filter-group" role="group" aria-label="Release date">
+            <span class="filter-group-label">Date</span>
+            <button type="button" class="filter-pill is-active" data-filter="date" data-value="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter="date" data-value="pre2018" aria-pressed="false">–2017</button>
+            <button type="button" class="filter-pill" data-filter="date" data-value="2018-2020" aria-pressed="false">2018–20</button>
+            <button type="button" class="filter-pill" data-filter="date" data-value="2021plus" aria-pressed="false">2021+</button>
+          </div>
+          <button type="button" id="archive-reset" class="filter-reset" hidden>Reset filters</button>
+        </div>
       </div>
       <ul class="archive-list" id="archive-list"></ul>
     </section>
@@ -2110,6 +2354,17 @@
     const switcherThumbs = document.getElementById("switcher-thumbs");
     const archiveList = document.getElementById("archive-list");
     const archiveCount = document.getElementById("archive-count");
+    const archiveFiltersEl = document.getElementById("archive-filters");
+    const archiveSearchInput = document.getElementById("archive-search");
+    const archiveSearchClear = document.getElementById("archive-search-clear");
+    const archiveResetBtn = document.getElementById("archive-reset");
+    const archiveFilterState = {
+      query: "",
+      ensemble: "all",
+      length: "all",
+      date: "all",
+    };
+    let archiveObserver = null;
     const prevBtn = document.getElementById("prev-btn");
     const nextBtn = document.getElementById("next-btn");
 
@@ -2380,8 +2635,8 @@
         btn.setAttribute("aria-selected", String(active));
       });
 
-      document.querySelectorAll(".archive-row").forEach((row, i) => {
-        row.classList.toggle("is-active", i === activeIndex);
+      document.querySelectorAll(".archive-row").forEach((row) => {
+        row.classList.toggle("is-active", Number(row.dataset.entryIndex) === activeIndex);
       });
     }
 
@@ -2439,15 +2694,156 @@
       });
     }
 
-    function buildArchive() {
-      archiveList.innerHTML = "";
-      archiveCount.textContent = `${entries.length} ${entries.length === 1 ? "record" : "records"}`;
+    function parseDurationSeconds(duration) {
+      if (!duration || typeof duration !== "string") return 0;
+      const parts = duration.split(":").map(Number);
+      if (parts.some(Number.isNaN)) return 0;
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      return 0;
+    }
 
+    function matchesArchiveFilters(entry, state = archiveFilterState) {
+      const memberCount = Array.isArray(entry.members) ? entry.members.length : 0;
+      if (state.ensemble === "solo" && memberCount !== 1) return false;
+      if (state.ensemble === "duo" && memberCount !== 2) return false;
+      if (state.ensemble === "trio" && memberCount !== 3) return false;
+      if (state.ensemble === "group" && memberCount < 4) return false;
+
+      const secs = parseDurationSeconds(entry.duration);
+      if (state.length === "short" && !(secs > 0 && secs < 360)) return false;
+      if (state.length === "medium" && !(secs >= 360 && secs < 720)) return false;
+      if (state.length === "long" && !(secs >= 720)) return false;
+
+      const year = Number(entry.releaseYear) || 0;
+      if (state.date === "pre2018" && !(year > 0 && year <= 2017)) return false;
+      if (state.date === "2018-2020" && !(year >= 2018 && year <= 2020)) return false;
+      if (state.date === "2021plus" && !(year >= 2021)) return false;
+
+      const q = state.query.trim().toLowerCase();
+      if (q) {
+        const haystack = [
+          entry.track,
+          entry.artist,
+          entry.album,
+          entry.label,
+          entry.hometown,
+          entry.recordingLocation,
+          entry.recordingDate,
+          entry.releaseYear,
+          entry.dateSuggested,
+          entry.intro,
+          ...(Array.isArray(entry.members) ? entry.members.map((m) => m && m.name) : []),
+          ...(Array.isArray(entry.genres) ? entry.genres : []),
+          ...(Array.isArray(entry.instruments) ? entry.instruments : []),
+          ...(Array.isArray(entry.sonicTags) ? entry.sonicTags : []),
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+
+      return true;
+    }
+
+    function updateFilterPillAvailability() {
+      if (!archiveFiltersEl) return;
+      archiveFiltersEl.querySelectorAll(".filter-pill").forEach((pill) => {
+        const key = pill.dataset.filter;
+        const val = pill.dataset.value;
+        const isAll = val === "all";
+        const isActive = archiveFilterState[key] === val;
+        if (isAll || isActive) {
+          pill.disabled = false;
+          pill.removeAttribute("aria-disabled");
+          return;
+        }
+        const candidateState = { ...archiveFilterState, [key]: val };
+        const hasMatch = entries.some((entry) => matchesArchiveFilters(entry, candidateState));
+        pill.disabled = !hasMatch;
+        if (hasMatch) {
+          pill.removeAttribute("aria-disabled");
+        } else {
+          pill.setAttribute("aria-disabled", "true");
+        }
+      });
+    }
+
+    function isArchiveFiltered() {
+      return (
+        archiveFilterState.query.trim() !== "" ||
+        archiveFilterState.ensemble !== "all" ||
+        archiveFilterState.length !== "all" ||
+        archiveFilterState.date !== "all"
+      );
+    }
+
+    function resetArchiveFilters() {
+      archiveFilterState.query = "";
+      archiveFilterState.ensemble = "all";
+      archiveFilterState.length = "all";
+      archiveFilterState.date = "all";
+      if (archiveSearchInput) archiveSearchInput.value = "";
+      if (archiveSearchClear) archiveSearchClear.hidden = true;
+      if (archiveFiltersEl) {
+        archiveFiltersEl.querySelectorAll(".filter-pill").forEach((pill) => {
+          const active = pill.dataset.value === "all";
+          pill.classList.toggle("is-active", active);
+          pill.setAttribute("aria-pressed", String(active));
+        });
+      }
+      renderArchiveRows({ immediate: true });
+    }
+
+    function renderArchiveRows({ immediate = false } = {}) {
+      archiveList.innerHTML = "";
+      const filtered = isArchiveFiltered();
+      if (archiveResetBtn) archiveResetBtn.hidden = !filtered;
+      updateFilterPillAvailability();
+
+      const matches = [];
       entries.forEach((entry, i) => {
+        if (matchesArchiveFilters(entry)) matches.push({ entry, index: i });
+      });
+
+      const totalLabel = entries.length === 1 ? "record" : "records";
+      archiveCount.textContent = filtered
+        ? `${matches.length} of ${entries.length} ${totalLabel}`
+        : `${entries.length} ${totalLabel}`;
+
+      if (matches.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "archive-empty";
+        empty.innerHTML = `
+          <span>No records match the current filters.</span>
+          <button type="button" class="archive-empty-btn">Clear filters</button>
+        `;
+        empty.querySelector("button").addEventListener("click", resetArchiveFilters);
+        archiveList.appendChild(empty);
+        return;
+      }
+
+      if (archiveObserver) archiveObserver.disconnect();
+      archiveObserver = immediate
+        ? null
+        : new IntersectionObserver(
+            (items) => {
+              items.forEach((item) => {
+                if (item.isIntersecting) {
+                  item.target.classList.add("is-visible");
+                  archiveObserver.unobserve(item.target);
+                }
+              });
+            },
+            { threshold: 0.12 }
+          );
+
+      matches.forEach(({ entry, index }) => {
         const li = document.createElement("li");
-        li.className = "archive-item";
+        li.className = immediate ? "archive-item is-visible" : "archive-item";
         li.innerHTML = `
-          <button type="button" class="archive-row${i === activeIndex ? " is-active" : ""}">
+          <button type="button" class="archive-row${index === activeIndex ? " is-active" : ""}" data-entry-index="${index}">
             <span class="archive-date">${formatDate(entry.dateSuggested)}</span>
             <span class="archive-title">${entry.track}</span>
             <span class="archive-artist">${entry.artist}</span>
@@ -2455,24 +2851,61 @@
           </button>
         `;
         li.querySelector("button").addEventListener("click", () => {
-          setActiveEntry(i, { mode: "switch", scrollToTop: true });
+          setActiveEntry(index, { mode: "switch", scrollToTop: true });
         });
         archiveList.appendChild(li);
+        if (archiveObserver) archiveObserver.observe(li);
+      });
+    }
+
+    function initArchiveFilters() {
+      if (!archiveFiltersEl || archiveFiltersEl.dataset.bound === "true") return;
+      archiveFiltersEl.dataset.bound = "true";
+
+      archiveFiltersEl.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const key = pill.dataset.filter;
+          const val = pill.dataset.value;
+          archiveFilterState[key] = val;
+          archiveFiltersEl
+            .querySelectorAll(`.filter-pill[data-filter="${key}"]`)
+            .forEach((btn) => {
+              const active = btn === pill;
+              btn.classList.toggle("is-active", active);
+              btn.setAttribute("aria-pressed", String(active));
+            });
+          renderArchiveRows({ immediate: true });
+        });
       });
 
-      const observer = new IntersectionObserver(
-        (items) => {
-          items.forEach((item) => {
-            if (item.isIntersecting) {
-              item.target.classList.add("is-visible");
-              observer.unobserve(item.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
+      if (archiveSearchInput) {
+        archiveSearchInput.addEventListener("input", () => {
+          archiveFilterState.query = archiveSearchInput.value;
+          if (archiveSearchClear) archiveSearchClear.hidden = archiveSearchInput.value.length === 0;
+          renderArchiveRows({ immediate: true });
+        });
+      }
 
-      document.querySelectorAll(".archive-item").forEach((el) => observer.observe(el));
+      if (archiveSearchClear) {
+        archiveSearchClear.addEventListener("click", () => {
+          archiveFilterState.query = "";
+          if (archiveSearchInput) {
+            archiveSearchInput.value = "";
+            archiveSearchInput.focus();
+          }
+          archiveSearchClear.hidden = true;
+          renderArchiveRows({ immediate: true });
+        });
+      }
+
+      if (archiveResetBtn) {
+        archiveResetBtn.addEventListener("click", resetArchiveFilters);
+      }
+    }
+
+    function buildArchive() {
+      initArchiveFilters();
+      renderArchiveRows({ immediate: false });
     }
 
     togglePlayerBtn.addEventListener("click", () => {
