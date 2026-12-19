@@ -1,4 +1,4 @@
-const CACHE_NAME = "morning-music-v1";
+const CACHE_NAME = "morning-music-v2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,17 @@ const SHELL_ASSETS = [
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./fonts/dm-mono-400-latin-ext.woff2",
+  "./fonts/dm-mono-400-latin.woff2",
+  "./fonts/dm-sans-italic-latin-ext.woff2",
+  "./fonts/dm-sans-italic-latin.woff2",
+  "./fonts/dm-sans-latin-ext.woff2",
+  "./fonts/dm-sans-latin.woff2",
+  "./fonts/instrument-serif-italic-latin-ext.woff2",
+  "./fonts/instrument-serif-italic-latin.woff2",
+  "./fonts/instrument-serif-latin-ext.woff2",
+  "./fonts/instrument-serif-latin.woff2"
 ];
 
 self.addEventListener("install", (event) => {
@@ -61,12 +71,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Album artwork & Google Fonts: stale-while-revalidate for fast offline-ready playback browsing
-  if (
-    url.hostname === "f4.bcbits.com" ||
-    url.hostname === "fonts.googleapis.com" ||
-    url.hostname === "fonts.gstatic.com"
-  ) {
+  // Album artwork: stale-while-revalidate for fast offline-ready playback browsing
+  if (url.hostname === "f4.bcbits.com") {
     event.respondWith(
       caches.match(request).then((cached) => {
         const networkFetch = fetch(request)
