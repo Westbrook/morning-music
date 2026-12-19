@@ -1,5 +1,88 @@
 [
   {
+    "id": "2026-12-19-abada-when-the-rivers-meet-the-seas",
+    "dateSuggested": "2026-12-19",
+    "track": "When the rivers meet the seas",
+    "duration": "5:32",
+    "artist": "äbädä",
+    "album": "Entre Deux Rivages",
+    "catalogNumber": "NYX 001",
+    "label": "Nyxphere Editions",
+    "releaseYear": 2021,
+    "releaseDate": "2021-01-01",
+    "recordingDate": "2020",
+    "recordingLocation": "Paris, France / Istanbul, Turkey",
+    "hometown": "Paris, France",
+    "members": [
+      {
+        "name": "Simon Sieger",
+        "instruments": [
+          "trombone",
+          "valve trombone",
+          "tuba",
+          "improvisation",
+          "composition"
+        ],
+        "hometown": "Marseille / Paris, France"
+      },
+      {
+        "name": "Eda Er",
+        "instruments": [
+          "electronics",
+          "synthesizer",
+          "voice",
+          "improvisation",
+          "composition"
+        ],
+        "hometown": "Istanbul, Turkey / Paris, France"
+      }
+    ],
+    "credits": {
+      "mixedBy": "Laçin Şahin",
+      "masteredBy": "Laçin Şahin",
+      "assistantEngineer": "Ece Gülensoy"
+    },
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Free Improvisation",
+      "Musique Concrète",
+      "Experimental Electronic",
+      "Chamber Improvisation"
+    ],
+    "instruments": [
+      "Trombone",
+      "Valve Trombone",
+      "Tuba",
+      "Electronics",
+      "Synthesizer",
+      "Voice"
+    ],
+    "sonicTags": [
+      "marbled",
+      "tidal",
+      "intimate",
+      "correspondence",
+      "microtonal",
+      "breathy",
+      "liminal"
+    ],
+    "intro": "Born from an improvised correspondence across closed borders between France and Turkey, äbädä pairs multi-instrumentalist Simon Sieger (trombone, valve trombone, tuba) with composer and sound artist Eda Er (electronics, synth, voice). Opening Entre Deux Rivages, “When the rivers meet the seas” braids low-brass breath and microtonal swells into shimmering electronic currents and ghostly vocal resonance.",
+    "whyListen": "Rather than treating brass and electronics as separate worlds, Sieger and Er let them bleed together like marbled ink on water—valve trombone harmonics dissolving into synth haze and disembodied voice until you can’t tell where the lung ends and the circuit begins.",
+    "artworkUrl": "https://f4.bcbits.com/img/a1163019817_16.jpg",
+    "artworkFocalPoint": "50% 62%",
+    "accent": "#6da3b0",
+    "listenUrls": {
+      "bandcamp": "https://abada.bandcamp.com/album/entre-deux-rivages",
+      "artistSite": "https://abadaduo.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "736112883",
+      "trackId": "529398182",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=736112883/size=large/bgcol=111111/linkcol=6da3b0/tracklist=true/artwork=small/track=529398182/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-18-dino-ja-deane-liquid-time",
     "dateSuggested": "2026-12-18",
     "track": "Liquid Time",
