@@ -1012,11 +1012,20 @@
       padding-bottom: clamp(1.5rem, 3vh, 2.25rem);
     }
 
+    .archive-search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+    }
+
     .archive-search-wrap {
       position: relative;
       display: flex;
       align-items: center;
+      flex: 1 1 auto;
       max-width: 34rem;
+      min-width: 0;
     }
 
     .archive-search-icon {
@@ -1074,12 +1083,16 @@
       color: var(--ink-faint);
       font-size: 1.1rem;
       line-height: 1;
-      transition: color 160ms ease, background-color 160ms ease;
+      transition: color 160ms ease, background-color 160ms ease, transform 120ms var(--ease-out);
     }
 
     .archive-search-clear:hover {
       color: var(--ink);
       background: rgba(245, 240, 232, 0.08);
+    }
+
+    .archive-search-clear:active {
+      transform: scale(0.92);
     }
 
     .archive-filter-rows {
@@ -1155,8 +1168,10 @@
     }
 
     .filter-reset {
-      margin-left: auto;
+      flex-shrink: 0;
+      white-space: nowrap;
       padding: 0.34rem 0.65rem;
+      border-radius: 999px;
       font-family: var(--font-mono);
       font-size: 0.75rem;
       letter-spacing: 0.04em;
@@ -1164,12 +1179,25 @@
       text-decoration: underline;
       text-underline-offset: 3px;
       text-decoration-color: var(--line);
-      transition: color 160ms ease, text-decoration-color 160ms ease;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 160ms var(--ease-out), visibility 160ms var(--ease-out), color 160ms ease, text-decoration-color 160ms ease, transform 120ms var(--ease-out);
+    }
+
+    .filter-reset.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .filter-reset:hover {
       color: var(--ink);
       text-decoration-color: var(--ink-soft);
+    }
+
+    .filter-reset:active {
+      transform: scale(0.96);
     }
 
     .archive-empty {
@@ -1407,10 +1435,6 @@
 
       .archive-filter-rows {
         gap: 0.75rem 1.25rem;
-      }
-
-      .filter-reset {
-        margin-left: 0;
       }
 
       .archive-row {
@@ -1750,21 +1774,24 @@
         <span class="archive-count" id="archive-count" aria-live="polite">17 records</span>
       </div>
       <div class="archive-filters" id="archive-filters" aria-label="Filter archive">
-        <div class="archive-search-wrap">
-          <svg class="archive-search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.75" />
-            <path d="m10.75 10.75 3.25 3.25" />
-          </svg>
-          <input
-            type="search"
-            id="archive-search"
-            class="archive-search"
-            placeholder="Search tracks, artists, members, labels, tags…"
-            aria-label="Search archive"
-            autocomplete="off"
-            spellcheck="false"
-          >
-          <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="Clear search" hidden>&times;</button>
+        <div class="archive-search-row">
+          <div class="archive-search-wrap">
+            <svg class="archive-search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.75" />
+              <path d="m10.75 10.75 3.25 3.25" />
+            </svg>
+            <input
+              type="search"
+              id="archive-search"
+              class="archive-search"
+              placeholder="Search tracks, artists, members, labels, tags…"
+              aria-label="Search archive"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button type="button" id="archive-search-clear" class="archive-search-clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+          <button type="button" id="archive-reset" class="filter-reset" aria-hidden="true" tabindex="-1">Reset filters</button>
         </div>
         <div class="archive-filter-rows">
           <div class="filter-group" role="group" aria-label="Ensemble size">
@@ -1789,7 +1816,6 @@
             <button type="button" class="filter-pill" data-filter="date" data-value="2018-2020" aria-pressed="false">2018–20</button>
             <button type="button" class="filter-pill" data-filter="date" data-value="2021plus" aria-pressed="false">2021+</button>
           </div>
-          <button type="button" id="archive-reset" class="filter-reset" hidden>Reset filters</button>
         </div>
       </div>
       <ul class="archive-list" id="archive-list"></ul>
@@ -2799,7 +2825,11 @@
     function renderArchiveRows({ immediate = false } = {}) {
       archiveList.innerHTML = "";
       const filtered = isArchiveFiltered();
-      if (archiveResetBtn) archiveResetBtn.hidden = !filtered;
+      if (archiveResetBtn) {
+        archiveResetBtn.classList.toggle("is-visible", filtered);
+        archiveResetBtn.setAttribute("aria-hidden", String(!filtered));
+        archiveResetBtn.tabIndex = filtered ? 0 : -1;
+      }
       updateFilterPillAvailability();
 
       const matches = [];
