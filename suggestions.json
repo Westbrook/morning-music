@@ -1,5 +1,90 @@
 [
   {
+    "id": "2026-12-20-jeb-bishop-allen-moore-tim-daisy-near-symmetry",
+    "dateSuggested": "2026-12-20",
+    "track": "Near Symmetry",
+    "duration": "12:21",
+    "artist": "Jeb Bishop, Allen Moore & Tim Daisy",
+    "album": "Luminous",
+    "catalogNumber": "relay digital 040",
+    "label": "Relay Recordings",
+    "releaseYear": 2025,
+    "releaseDate": "2025-11-01",
+    "recordingDate": "2025-09-21",
+    "recordingLocation": "Hungry Brain, Chicago, IL",
+    "hometown": "Chicago, IL / Boston, MA",
+    "members": [
+      {
+        "name": "Jeb Bishop",
+        "instruments": [
+          "trombone",
+          "electronics",
+          "improvisation"
+        ],
+        "hometown": "Chicago, IL / Boston, MA"
+      },
+      {
+        "name": "Allen Moore",
+        "instruments": [
+          "turntables",
+          "improvisation"
+        ],
+        "hometown": "Chicago, IL"
+      },
+      {
+        "name": "Tim Daisy",
+        "instruments": [
+          "drums",
+          "improvisation"
+        ],
+        "hometown": "Chicago, IL"
+      }
+    ],
+    "credits": {
+      "recordedMixedMasteredBy": "Bill Harris",
+      "photoBy": "Tim Daisy",
+      "layoutBy": "Jamie Breiwick / BsideGraphics"
+    },
+    "genres": [
+      "Free Improvisation",
+      "Electroacoustic Improvisation",
+      "Avant-Garde Jazz",
+      "Turntablism",
+      "Live Electronics",
+      "Experimental"
+    ],
+    "instruments": [
+      "Trombone",
+      "Electronics",
+      "Turntables",
+      "Drums"
+    ],
+    "sonicTags": [
+      "kinetic",
+      "dusk-lit",
+      "crackling",
+      "spontaneous",
+      "chicago-improv",
+      "tactile",
+      "mercurial"
+    ],
+    "intro": "Recorded live at Chicago’s storied Hungry Brain on September 21, 2025, Luminous brings together Chicago free-improv stalwarts Jeb Bishop (trombone and electronics) and Tim Daisy (drums) with experimental turntablist Allen Moore. Across twelve restless minutes on “Near Symmetry,” Bishop’s brassy phrasing and live electronic treatments collide with vinyl grit, needles, and razor-sharp percussion.",
+    "whyListen": "Few improvised trios balance raw acoustic swing and electroacoustic friction this effortlessly: Bishop’s trombone slides from warm, vocalized smears straight into electronic haze while Moore’s turntables and Daisy’s kit keep the floor shifting underneath.",
+    "artworkUrl": "https://f4.bcbits.com/img/a3894947888_16.jpg",
+    "artworkFocalPoint": "55% 42%",
+    "accent": "#e6d2a8",
+    "listenUrls": {
+      "bandcamp": "https://timdaisyrelayrecords.bandcamp.com/album/luminous-relay-digital-040",
+      "artistSite": "https://www.jebbishop.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "3032387463",
+      "trackId": "2099254490",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=3032387463/size=large/bgcol=111111/linkcol=e6d2a8/tracklist=true/artwork=small/track=2099254490/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-19-abada-when-the-rivers-meet-the-seas",
     "dateSuggested": "2026-12-19",
     "track": "When the rivers meet the seas",
