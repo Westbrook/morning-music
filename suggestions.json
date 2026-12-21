@@ -1,5 +1,100 @@
 [
   {
+    "id": "2026-12-21-superimpose-oleszak-dos-reis-sls-011-track-02",
+    "dateSuggested": "2026-12-21",
+    "track": "SLS 011 Track 02",
+    "duration": "6:53",
+    "artist": "Superimpose with Witold Oleszak & Marcelo dos Reis",
+    "album": "Spontaneous Live Series 011",
+    "catalogNumber": "SLS 011",
+    "label": "Spontaneous Live Series",
+    "releaseYear": 2022,
+    "releaseDate": "2022-11-09",
+    "recordingDate": "2021-10-03",
+    "recordingLocation": "Dragon Social Club (5th Spontaneous Music Festival), Poznań, Poland",
+    "hometown": "Berlin, Germany / Poznań, Poland / Coimbra, Portugal",
+    "members": [
+      {
+        "name": "Matthias Müller",
+        "instruments": [
+          "trombone",
+          "extended brass techniques",
+          "improvisation"
+        ],
+        "hometown": "Berlin, Germany"
+      },
+      {
+        "name": "Christian Marien",
+        "instruments": [
+          "drums",
+          "percussion",
+          "improvisation"
+        ],
+        "hometown": "Berlin, Germany"
+      },
+      {
+        "name": "Witold Oleszak",
+        "instruments": [
+          "piano",
+          "improvisation"
+        ],
+        "hometown": "Poznań, Poland"
+      },
+      {
+        "name": "Marcelo dos Reis",
+        "instruments": [
+          "electric guitar",
+          "electronics",
+          "improvisation"
+        ],
+        "hometown": "Coimbra, Portugal"
+      }
+    ],
+    "credits": {
+      "recordedBy": "Bartek Olszewski",
+      "mixedAndMasteredBy": "Witold Oleszak"
+    },
+    "genres": [
+      "Free Improvisation",
+      "Electroacoustic Improvisation",
+      "Experimental Jazz",
+      "Avant-Garde",
+      "Live Improvisation"
+    ],
+    "instruments": [
+      "Trombone",
+      "Drums",
+      "Percussion",
+      "Piano",
+      "Electric Guitar",
+      "Electronics"
+    ],
+    "sonicTags": [
+      "retro-electronic",
+      "tactile",
+      "spontaneous",
+      "volcanic",
+      "festival-encore",
+      "gamelan-like",
+      "berlin-improv"
+    ],
+    "intro": "Recorded live on October 3, 2021 at the 5th Spontaneous Music Festival in Poznań, Poland, this 15th-anniversary Superimpose set expands Berlin duo Matthias Müller (trombone) and Christian Marien (drums, percussion) with Polish pianist Witold Oleszak and Portuguese guitarist Marcelo dos Reis. Their seven-minute encore, “SLS 011 Track 02,” fuses extended brass, prepared percussion, and electric guitar into something Vital Weekly likened to electronic music made in the 1950s.",
+    "whyListen": "Acoustic and electric textures blur together without losing the physical pulse of a live room—Müller’s trombone vents, Marien’s tactile percussion, Oleszak’s crystalline piano lines, and dos Reis’s electric guitar snap together like a flint spark.",
+    "artworkUrl": "https://f4.bcbits.com/img/a2429493513_16.jpg",
+    "artworkFocalPoint": "50% 45%",
+    "accent": "#d95d39",
+    "listenUrls": {
+      "bandcamp": "https://matthiasmueller.bandcamp.com/album/spontaneous-live-series-011",
+      "artistSite": "https://www.matthiasmueller.net/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "3893753558",
+      "trackId": "13593163",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=3893753558/size=large/bgcol=111111/linkcol=d95d39/tracklist=true/artwork=small/track=13593163/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-20-jeb-bishop-allen-moore-tim-daisy-near-symmetry",
     "dateSuggested": "2026-12-20",
     "track": "Near Symmetry",
