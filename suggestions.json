@@ -1,5 +1,91 @@
 [
   {
+    "id": "2026-12-22-naoshima-koike-francis-part-1",
+    "dateSuggested": "2026-12-22",
+    "track": "Part 1",
+    "duration": "24:25",
+    "artist": "Takefumi Naoshima, Toshihiro Koike, Richard Francis",
+    "album": "At Gendai Heights",
+    "catalogNumber": "AUGUST TWO EDITIONS - 07",
+    "label": "August Two Editions",
+    "releaseYear": 2024,
+    "releaseDate": "2024-03-29",
+    "recordingDate": "2005-05-25",
+    "recordingLocation": "Gendai Heights, Setagaya, Tokyo, Japan",
+    "hometown": "Tokyo, Japan / Auckland, New Zealand",
+    "members": [
+      {
+        "name": "Toshihiro Koike",
+        "instruments": [
+          "trombone",
+          "extended brass techniques",
+          "improvisation"
+        ],
+        "hometown": "Tokyo, Japan"
+      },
+      {
+        "name": "Takefumi Naoshima",
+        "instruments": [
+          "analogue mixing desk",
+          "no-input mixer",
+          "electronics",
+          "improvisation"
+        ],
+        "hometown": "Tokyo, Japan"
+      },
+      {
+        "name": "Richard Francis",
+        "instruments": [
+          "computer",
+          "electronics",
+          "improvisation"
+        ],
+        "hometown": "Auckland, New Zealand"
+      }
+    ],
+    "credits": {
+      "recordedBy": "Takefumi Naoshima"
+    },
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Onkyo",
+      "Minimalism",
+      "Free Improvisation",
+      "Experimental",
+      "Live Electronics"
+    ],
+    "instruments": [
+      "Trombone",
+      "Analogue Mixing Desk",
+      "Computer",
+      "Electronics"
+    ],
+    "sonicTags": [
+      "onkyo",
+      "sparse",
+      "tactile",
+      "gallery-room",
+      "stillness",
+      "microscopic",
+      "tokyo-improv"
+    ],
+    "intro": "Unearthed nearly two decades after it was captured live on May 25, 2005 at Tokyo’s storied Gendai Heights gallery, this hushed trio pairs Japanese trombonist Toshihiro Koike with analogue-mixing-desk specialist Takefumi Naoshima and New Zealand electronic artist Richard Francis. Across the twenty-four-minute expanse of “Part 1,” bare breath, low brass tremor, and microscopic mixer feedback hang suspended in the silence of the room.",
+    "whyListen": "If most improvisation chases density, this one treats stillness as the loudest instrument in the room—every faint slide of Koike’s trombone and hairline hum from Naoshima and Francis feels amplified to the scale of architecture.",
+    "artworkUrl": "https://f4.bcbits.com/img/a2868903657_16.jpg",
+    "artworkFocalPoint": "50% 50%",
+    "accent": "#f5c16c",
+    "listenUrls": {
+      "bandcamp": "https://augusttwoeditions.bandcamp.com/album/at-gendai-heights",
+      "artistSite": "https://fuigokoike.hibarimusic.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "3685558804",
+      "trackId": "3720872434",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=3685558804/size=large/bgcol=111111/linkcol=f5c16c/tracklist=true/artwork=small/track=3720872434/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-21-superimpose-oleszak-dos-reis-sls-011-track-02",
     "dateSuggested": "2026-12-21",
     "track": "SLS 011 Track 02",
