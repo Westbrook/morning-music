@@ -1,5 +1,80 @@
 [
   {
+    "id": "2026-12-23-henrik-munkeby-norstebo-act-2",
+    "dateSuggested": "2026-12-23",
+    "track": "ACT 2",
+    "duration": "6:06",
+    "artist": "Henrik Munkeby Nørstebø",
+    "album": "Faint Light Blackens",
+    "label": "Psychic Liberation",
+    "releaseYear": 2026,
+    "releaseDate": "2026-05-08",
+    "recordingDate": "2023-10-10/2023-10-11",
+    "recordingLocation": "Tomba Emmanuelle (Emanuel Vigeland Mausoleum), Oslo, Norway",
+    "hometown": "Trondheim / Oslo, Norway",
+    "members": [
+      {
+        "name": "Henrik Munkeby Nørstebø",
+        "instruments": [
+          "acoustic trombone",
+          "amplified trombone",
+          "Korg Monotron",
+          "feedback",
+          "sound files",
+          "improvisation"
+        ],
+        "hometown": "Trondheim / Oslo, Norway"
+      }
+    ],
+    "credits": {
+      "recordedBy": "Espen Reinertsen",
+      "mixedBy": "Henrik Munkeby Nørstebø",
+      "masteredBy": "Helge Sten (Deathprod) at Audio Virus Lab",
+      "coverPhotosBy": "Henrik Munkeby Nørstebø",
+      "layoutBy": "Dominique Saiegh",
+      "productPhotosBy": "Gustavo Saiegh"
+    },
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Experimental Brass",
+      "Drone",
+      "Free Improvisation",
+      "Live Electronics",
+      "Sound Art"
+    ],
+    "instruments": [
+      "Acoustic Trombone",
+      "Amplified Trombone",
+      "Korg Monotron",
+      "Feedback",
+      "Sound Files"
+    ],
+    "sonicTags": [
+      "mausoleum",
+      "reverberant",
+      "monolithic",
+      "spectral",
+      "wall-of-sound",
+      "oslo-improv",
+      "cavernous"
+    ],
+    "intro": "Recorded over two days inside Oslo’s cavernous Emanuel Vigeland Mausoleum (“Tomba Emmanuelle”) and mastered by Helge Sten (Deathprod), Faint Light Blackens pushes solo trombone toward a full-range wall of sound. On the six-minute centerpiece “ACT 2,” Norwegian improvisor Henrik Munkeby Nørstebø feeds acoustic and amplified brass into Korg Monotron grit, raw feedback, and pre-recorded sound files until the stone chamber itself becomes the co-improviser.",
+    "whyListen": "You already met Nørstebø in the raw anatomical friction of Beam Splitter; here, alone inside a tomb whose reverberation makes ordinary speech impossible, every slide inflection and Monotron tremor expands into slow-moving dark architecture.",
+    "artworkUrl": "https://f4.bcbits.com/img/a3345755451_16.jpg",
+    "artworkFocalPoint": "50% 50%",
+    "accent": "#c9b8a3",
+    "listenUrls": {
+      "bandcamp": "https://psychicliberation.bandcamp.com/album/faint-light-blackens",
+      "artistSite": "https://henriknorstebo.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "2260977124",
+      "trackId": "3439462853",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=2260977124/size=large/bgcol=111111/linkcol=c9b8a3/tracklist=true/artwork=small/track=3439462853/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-22-naoshima-koike-francis-part-1",
     "dateSuggested": "2026-12-22",
     "track": "Part 1",
