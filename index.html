@@ -2656,7 +2656,7 @@
       if (window.location.protocol === "file:") return;
       try {
         const url = new URL(window.location.href);
-        if (!entryId || (entries[0] && entryId === entries[0].id)) {
+        if (!entryId) {
           url.searchParams.delete("record");
         } else {
           url.searchParams.set("record", entryId);
