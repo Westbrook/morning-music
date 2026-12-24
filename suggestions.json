@@ -1,5 +1,85 @@
 [
   {
+    "id": "2026-12-24-rennie-carr-birchall-murmuring-music",
+    "dateSuggested": "2026-12-24",
+    "track": "murmuring music",
+    "duration": "29:00",
+    "artist": "Tullis Rennie, Kate Carr, David Birchall",
+    "album": "murmuring music",
+    "label": "Flaming Pines",
+    "releaseYear": 2026,
+    "releaseDate": "2026-12-18",
+    "recordingDate": "2025",
+    "recordingLocation": "Two Ship Festival, Hastings, United Kingdom",
+    "hometown": "Hastings / London / Manchester, United Kingdom",
+    "members": [
+      {
+        "name": "Tullis Rennie",
+        "instruments": [
+          "trombone",
+          "electronics",
+          "improvisation"
+        ],
+        "hometown": "Hastings / London, United Kingdom"
+      },
+      {
+        "name": "Kate Carr",
+        "instruments": [
+          "amplified objects",
+          "field recordings",
+          "electronics",
+          "rubber band box",
+          "improvisation"
+        ],
+        "hometown": "London, United Kingdom"
+      },
+      {
+        "name": "David Birchall",
+        "instruments": [
+          "guitar",
+          "effects",
+          "objects",
+          "improvisation"
+        ],
+        "hometown": "Manchester, United Kingdom"
+      }
+    ],
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Free Improvisation",
+      "Experimental Brass",
+      "Field Recording",
+      "Live Electronics",
+      "Sound Art"
+    ],
+    "instruments": [
+      "Trombone",
+      "Electronics",
+      "Amplified Objects",
+      "Field Recordings",
+      "Electric Guitar",
+      "DIY Rubber Band Box"
+    ],
+    "sonicTags": [
+      "two-ship-festival",
+      "hastings",
+      "live-set",
+      "micro-sound",
+      "aquatic",
+      "textural",
+      "uk-improv",
+      "flaming-pines"
+    ],
+    "intro": "Freshly released on December 18, 2026 via Flaming Pines, murmuring music captures a single 29-minute live free-improvised set recorded at the 2025 Two Ship Festival in Hastings. Originally brought together by saxophonist Cath Roberts for her Ink-Paper-Sound graphic score series, Tullis Rennie (trombone and electronics), Kate Carr (amplified objects, field recordings, Velcro, rattles, and a DIY rubber band box), and David Birchall (guitar and effects) dissolve individual instruments into an aquatic, whispering continuum — named after a remark David Toop made following the performance.",
+    "whyListen": "Less a battle of solos than a breathing tide pool: Rennie’s bubbling, electronically refracted trombone moves inside Carr’s tactile micro-sounds and Birchall’s bent guitar harmonics until you stop hearing players and start hearing a living ecosystem.",
+    "accent": "#7da6a1",
+    "listenUrls": {
+      "bandcamp": "https://flamingpines.bandcamp.com/album/murmuring-music",
+      "labelSite": "https://flamingpines.com/",
+      "artistSite": "https://tullisrennie.com/"
+    }
+  },
+  {
     "id": "2026-12-23-henrik-munkeby-norstebo-act-2",
     "dateSuggested": "2026-12-23",
     "track": "ACT 2",
