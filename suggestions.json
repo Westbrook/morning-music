@@ -1,5 +1,74 @@
 [
   {
+    "id": "2026-12-25-george-lewis-voyager",
+    "dateSuggested": "2026-12-25",
+    "track": "Voyager",
+    "duration": "20:32",
+    "artist": "George Lewis",
+    "album": "Endless Shout",
+    "catalogNumber": "TZ 7054",
+    "label": "Tzadik",
+    "releaseYear": 2000,
+    "releaseDate": "2000-01-25",
+    "recordingDate": "1995-09-16",
+    "recordingLocation": "AACM Concert Series, New York City, NY",
+    "hometown": "Chicago, IL / New York City, NY",
+    "members": [
+      {
+        "name": "George Lewis",
+        "instruments": [
+          "trombone",
+          "interactive computer system (Voyager)",
+          "improvisation"
+        ],
+        "hometown": "Chicago, IL / New York City, NY"
+      }
+    ],
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Avant-Garde Jazz",
+      "Computer Music",
+      "Experimental Brass",
+      "AACM"
+    ],
+    "instruments": [
+      "Trombone",
+      "Interactive Computer System",
+      "Live Electronics"
+    ],
+    "sonicTags": [
+      "voyager",
+      "interactive-electronics",
+      "free-improvisation",
+      "aacm",
+      "tzadik",
+      "live-recording",
+      "human-machine-dialogue"
+    ],
+    "intro": "A foundational work of human-machine improvisation: recorded live in New York during the 1995 AACM Concert Series and released on Endless Shout (Tzadik, 2000), George Lewis’s “Voyager” pits his acoustic trombone against his own non-hierarchical interactive computer orchestra. Rather than triggering fixed cues, the software listens, responds, and initiates independent musical threads in real time.",
+    "whyListen": "Every phrase feels like a high-stakes conversation between equals—razor-sharp trombone agility darting around algorithmic counterpoint, sudden harmonic detours, and wild dynamic swings across twenty uninterrupted minutes.",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/81/36/48/81364833-9048-65b9-5388-d915ee34e6c5/67421.jpg/600x600bb.jpg",
+    "artworkFocalPoint": "45% 48%",
+    "accent": "#b8bcc0",
+    "credits": [
+      "Trombone, computer & composition: George Lewis",
+      "Live recording engineer: Jon Rosenberg",
+      "Executive producer: John Zorn",
+      "Associate executive producer: Kazunori Sugiyama",
+      "Mastering: Allan Tucker",
+      "Design: Heung-Heung Chin"
+    ],
+    "listenUrls": {
+      "appleMusic": "https://music.apple.com/us/album/voyager/1189008410?i=1189008422&uo=4"
+    },
+    "embed": {
+      "provider": "apple-music",
+      "trackId": "1189008422",
+      "iframeSrc": "https://embed.music.apple.com/us/album/voyager/1189008410?i=1189008422&theme=dark",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/7c/81/a1/7c81a1c5-c2ca-4fac-1833-58b4c2b26f0e/mzaf_9625855241528092367.plus.aac.p.m4a"
+    }
+  },
+  {
     "id": "2026-12-25-trombone-attraction-leise-rieselt-der-schnee",
     "dateSuggested": "2026-12-25",
     "track": "Leise rieselt der Schnee",
