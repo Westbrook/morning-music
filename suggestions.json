@@ -64,9 +64,18 @@
     ],
     "intro": "Austrian trombone quartet Trombone Attraction treats classic Advent and Christmas literature with sharp wit, nimble counterpoint, and unexpected harmonic turns on Finally! The Christmas Album (Preiser Records, 2022). Their reading of “Leise rieselt der Schnee” replaces gentle snow-globe cliché with gleaming, sculpted four-part brass resonance.",
     "whyListen": "Pure acoustic trombone alchemy: four players locking into razor-tight intonation, buoyant rhythm, and playful phrasing that makes a well-worn German carol feel freshly minted.",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/de/82/e2/de82e2df-fad7-3e42-0a2f-cf0f3cdd4d79/717281915779_cover.jpg/600x600bb.jpg",
+    "artworkFocalPoint": "50% 50%",
     "accent": "#5f8f7c",
     "listenUrls": {
+      "appleMusic": "https://music.apple.com/us/album/leise-rieselt-der-schnee/1649350058?i=1649350062&uo=4",
       "artistSite": "https://www.tromboneattraction.com/"
+    },
+    "embed": {
+      "provider": "apple-music",
+      "trackId": "1649350062",
+      "iframeSrc": "https://embed.music.apple.com/us/album/leise-rieselt-der-schnee/1649350058?i=1649350062&theme=dark",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/18/0c/8f/180c8fdd-4e93-703c-4c44-fc4cca20fee1/mzaf_1810942481704109635.plus.aac.p.m4a"
     }
   },
   {
@@ -134,9 +143,18 @@
     ],
     "intro": "Recorded in 1961 with Ralph Carmichael’s radical brass charts, Stan Kenton’s A Merry Christmas! replaces tinsel cheer with towering, brooding mid-century harmony. On “We Three Kings of Orient Are,” a full section of trombones and custom-built mellophoniums stretches a familiar carol into dramatic, cinematic jazz architecture.",
     "whyListen": "Few holiday records dare to sound this imposing: the low brass chords stack like cathedral stone, proving that acoustic trombone choirs can hit with the same scale and harmonic audacity as modern modular brass.",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4f/c2/3f/4fc23fa7-8bd9-68e3-068d-7fa64c48b9fd/13UABIM08706.rgb.jpg/600x600bb.jpg",
+    "artworkFocalPoint": "50% 50%",
     "accent": "#c98842",
     "listenUrls": {
+      "appleMusic": "https://music.apple.com/us/album/we-three-kings-of-orient-are-remastered-2003/1542322316?i=1542322737&uo=4",
       "labelSite": "https://en.wikipedia.org/wiki/A_Merry_Christmas!"
+    },
+    "embed": {
+      "provider": "apple-music",
+      "trackId": "1542322737",
+      "iframeSrc": "https://embed.music.apple.com/us/album/we-three-kings-of-orient-are-remastered-2003/1542322316?i=1542322737&theme=dark",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/8f/4d/84/8f4d84bb-fa68-ff49-e5aa-73f017399a7c/mzaf_303536486574544631.plus.aac.p.m4a"
     }
   },
   {
@@ -204,10 +222,19 @@
     ],
     "intro": "The opening volume of Swedish trombonist Nils Landgren’s celebrated ACT Music series pairs warm, lyrical red-horn phrasing with Nordic folk traditions and intimate vocal harmonies. At nearly nine minutes, “In Dulce Jubilo / Det Kimer Nå Til Julefest” is the album’s centerpiece—unfolding unhurriedly like candlelight in a quiet northern room.",
     "whyListen": "Acoustic rather than electronic, it earns its spot by showing the polar opposite side of improvised holiday trombone: pure breath, patient phrasing, and generous open space.",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/87/1b/4d871b37-5a93-e4ed-4ef9-5d1a8ab0b8d5/cover.jpg/600x600bb.jpg",
+    "artworkFocalPoint": "50% 50%",
     "accent": "#b84a39",
     "listenUrls": {
+      "appleMusic": "https://music.apple.com/us/album/medley-in-dulce-jubilo-det-kimer-n%C3%A5-til-julefest/338739980?i=338740350&uo=4",
       "labelSite": "https://www.actmusic.com/",
       "artistSite": "https://en.wikipedia.org/wiki/Christmas_with_My_Friends"
+    },
+    "embed": {
+      "provider": "apple-music",
+      "trackId": "338740350",
+      "iframeSrc": "https://embed.music.apple.com/us/album/medley-in-dulce-jubilo-det-kimer-n%C3%A5-til-julefest/338739980?i=338740350&theme=dark",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/cf/b0/2a/cfb02a38-6fc6-f5d8-8ec6-67b512eaa4c9/mzaf_12989595627444789213.plus.aac.p.m4a"
     }
   },
   {
