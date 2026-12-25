@@ -158,10 +158,10 @@
     }
   },
   {
-    "id": "2026-12-25-nils-landgren-in-dulce-jubilo",
+    "id": "2026-12-25-nils-landgren-what-child-is-this",
     "dateSuggested": "2026-12-25",
-    "track": "In Dulce Jubilo / Det Kimer Nå Til Julefest",
-    "duration": "8:42",
+    "track": "What Child Is This?",
+    "duration": "3:43",
     "artist": "Nils Landgren",
     "album": "Christmas With My Friends",
     "catalogNumber": "ACT 9454-2",
@@ -220,21 +220,21 @@
       "intimate",
       "swedish-folk"
     ],
-    "intro": "The opening volume of Swedish trombonist Nils Landgren’s celebrated ACT Music series pairs warm, lyrical red-horn phrasing with Nordic folk traditions and intimate vocal harmonies. At nearly nine minutes, “In Dulce Jubilo / Det Kimer Nå Til Julefest” is the album’s centerpiece—unfolding unhurriedly like candlelight in a quiet northern room.",
+    "intro": "The opening volume of Swedish trombonist Nils Landgren’s celebrated ACT Music series pairs warm, lyrical red-horn phrasing with Nordic folk traditions and intimate vocal harmonies. On “What Child Is This?”, Landgren’s trombone sings over the classic Greensleeves melody with understated grace, giving the carol a quiet, nocturnal glow.",
     "whyListen": "Acoustic rather than electronic, it earns its spot by showing the polar opposite side of improvised holiday trombone: pure breath, patient phrasing, and generous open space.",
-    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/87/1b/4d871b37-5a93-e4ed-4ef9-5d1a8ab0b8d5/cover.jpg/600x600bb.jpg",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/55/7a/bf/mzi.mvfngjpt.jpg/600x600bb.jpg",
     "artworkFocalPoint": "50% 50%",
     "accent": "#b84a39",
     "listenUrls": {
-      "appleMusic": "https://music.apple.com/us/album/medley-in-dulce-jubilo-det-kimer-n%C3%A5-til-julefest/338739980?i=338740350&uo=4",
+      "appleMusic": "https://music.apple.com/us/album/what-child-is-this/206615346?i=206615881&uo=4",
       "labelSite": "https://www.actmusic.com/",
       "artistSite": "https://en.wikipedia.org/wiki/Christmas_with_My_Friends"
     },
     "embed": {
       "provider": "apple-music",
-      "trackId": "338740350",
-      "iframeSrc": "https://embed.music.apple.com/us/album/medley-in-dulce-jubilo-det-kimer-n%C3%A5-til-julefest/338739980?i=338740350&theme=dark",
-      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/cf/b0/2a/cfb02a38-6fc6-f5d8-8ec6-67b512eaa4c9/mzaf_12989595627444789213.plus.aac.p.m4a"
+      "trackId": "206615881",
+      "iframeSrc": "https://embed.music.apple.com/us/album/what-child-is-this/206615346?i=206615881&theme=dark",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a4/21/9a/a4219a6c-196d-530f-f319-55f3c38957fe/mzaf_5756097005066199278.plus.aac.p.m4a"
     }
   },
   {
