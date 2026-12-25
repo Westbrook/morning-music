@@ -892,11 +892,17 @@
     }
 
     .preview-player-art-link {
+      position: relative;
       display: block;
       width: 42px;
       height: 42px;
       flex-shrink: 0;
       line-height: 0;
+      overflow: hidden;
+    }
+
+    .preview-player-art-link:focus-visible {
+      z-index: 1;
     }
 
     .preview-player-art {
@@ -906,6 +912,11 @@
       object-fit: cover;
       display: block;
       background: #1a1917;
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .preview-player-art-link:hover .preview-player-art {
+      transform: scale(1.08);
     }
 
     .preview-player-toggle {
@@ -926,6 +937,11 @@
     .preview-player-toggle:hover {
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    .preview-player-toggle:focus-visible {
+      position: relative;
+      z-index: 1;
     }
 
     .preview-player-toggle:active {
