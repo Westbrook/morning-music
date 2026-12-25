@@ -867,6 +867,108 @@
       z-index: 2;
     }
 
+    /* Native audio preview player for non-Bandcamp entries */
+    .preview-player {
+      grid-area: 1 / 1;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      height: 52px;
+      padding: 0 0.75rem 0 0.35rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(17, 16, 15, 0.96);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      min-width: 0;
+    }
+
+    .preview-player-art {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #1a1917;
+    }
+
+    .preview-player-toggle {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 150ms var(--ease-out), opacity 160ms ease;
+    }
+
+    .preview-player-toggle:hover {
+      opacity: 0.9;
+    }
+
+    .preview-player-toggle:active {
+      transform: scale(0.92);
+    }
+
+    .preview-player-toggle svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .preview-player-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .preview-player-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .preview-player-title {
+      font-size: 0.75rem;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-player-time {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-faint);
+      flex-shrink: 0;
+    }
+
+    .preview-player-seek {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--line-strong);
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .preview-player-seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: none;
+    }
+
     .player-dock-close {
       position: relative;
       width: var(--close-size);
@@ -1958,7 +2060,8 @@
         },
         embed: {
           trackId: "1649350062",
-          iframeSrc: "https://embed.music.apple.com/us/album/leise-rieselt-der-schnee/1649350058?i=1649350062&theme=dark"
+          iframeSrc: "https://embed.music.apple.com/us/album/leise-rieselt-der-schnee/1649350058?i=1649350062&theme=dark",
+          previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/18/0c/8f/180c8fdd-4e93-703c-4c44-fc4cca20fee1/mzaf_1810942481704109635.plus.aac.p.m4a"
         }
       },
       {
@@ -1986,7 +2089,8 @@
         },
         embed: {
           trackId: "1542322737",
-          iframeSrc: "https://embed.music.apple.com/us/album/we-three-kings-of-orient-are-remastered-2003/1542322316?i=1542322737&theme=dark"
+          iframeSrc: "https://embed.music.apple.com/us/album/we-three-kings-of-orient-are-remastered-2003/1542322316?i=1542322737&theme=dark",
+          previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/8f/4d/84/8f4d84bb-fa68-ff49-e5aa-73f017399a7c/mzaf_303536486574544631.plus.aac.p.m4a"
         }
       },
       {
@@ -2014,7 +2118,8 @@
         },
         embed: {
           trackId: "338740350",
-          iframeSrc: "https://embed.music.apple.com/us/album/medley-in-dulce-jubilo-det-kimer-n%C3%A5-til-julefest/338739980?i=338740350&theme=dark"
+          iframeSrc: "https://embed.music.apple.com/us/album/medley-in-dulce-jubilo-det-kimer-n%C3%A5-til-julefest/338739980?i=338740350&theme=dark",
+          previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/cf/b0/2a/cfb02a38-6fc6-f5d8-8ec6-67b512eaa4c9/mzaf_12989595627444789213.plus.aac.p.m4a"
         }
       },
       {
@@ -2877,11 +2982,31 @@
       togglePlayerBtn.setAttribute("aria-label", isViewingPlaying ? "Stop" : "Listen");
     }
 
+    function formatAudioTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function clearPreviewPlayers() {
+      playerEmbed.querySelectorAll(".preview-player").forEach((el) => {
+        const audio = el.querySelector("audio");
+        if (audio) {
+          audio.pause();
+          audio.removeAttribute("src");
+          audio.load();
+        }
+        el.remove();
+      });
+    }
+
     function loadPlayerFor(index) {
       const entry = entries[index];
+      const previewUrl = resolveActiveUrl(entry && entry.embed && entry.embed.previewUrl);
       const rawEmbedSrc = resolveActiveUrl(entry && entry.embed && entry.embed.iframeSrc);
       const embedSrc = compactEmbedSrc(rawEmbedSrc, entry && entry.embed && entry.embed.trackId);
-      if (!embedSrc) return;
+      if (!previewUrl && !embedSrc) return;
 
       clearTimeout(stopTimer);
       if (playingIndex !== index) {
@@ -2890,8 +3015,93 @@
         playingIndex = index;
         isPlayerReady = false;
 
-        // Remove any previously pending (not yet ready) iframes
+        // Remove any previously pending (not yet ready) iframes or preview players
         playerEmbed.querySelectorAll("iframe:not(.is-ready)").forEach((el) => el.remove());
+        clearPreviewPlayers();
+
+        // Native <audio> preview player for non-Bandcamp entries with previewUrl
+        if (previewUrl) {
+          playerEmbed.querySelectorAll("iframe").forEach((el) => el.remove());
+          const wrap = document.createElement("div");
+          wrap.className = "preview-player";
+
+          const art = document.createElement("img");
+          art.className = "preview-player-art";
+          art.src = resolveActiveUrl(entry.artworkUrl) || "";
+          art.alt = "";
+
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "preview-player-toggle";
+          toggle.setAttribute("aria-label", "Play preview");
+          const playIcon = `<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.25 3.1a.6.6 0 0 1 .9-.52l7.8 4.9a.6.6 0 0 1 0 1.04l-7.8 4.9a.6.6 0 0 1-.9-.52V3.1Z"/></svg>`;
+          const pauseIcon = `<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3.2" height="11" rx="0.8"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="0.8"/></svg>`;
+          toggle.innerHTML = playIcon;
+
+          const body = document.createElement("div");
+          body.className = "preview-player-body";
+
+          const meta = document.createElement("div");
+          meta.className = "preview-player-meta";
+
+          const title = document.createElement("span");
+          title.className = "preview-player-title";
+          title.textContent = entry.track;
+
+          const time = document.createElement("span");
+          time.className = "preview-player-time";
+          time.textContent = "0:00 / 0:30";
+
+          const seek = document.createElement("input");
+          seek.type = "range";
+          seek.className = "preview-player-seek";
+          seek.min = "0";
+          seek.max = "100";
+          seek.value = "0";
+          seek.setAttribute("aria-label", "Seek preview");
+
+          const audio = document.createElement("audio");
+          audio.preload = "metadata";
+          audio.src = previewUrl;
+
+          audio.addEventListener("loadedmetadata", () => {
+            time.textContent = `0:00 / ${formatAudioTime(audio.duration)}`;
+          });
+          audio.addEventListener("timeupdate", () => {
+            if (!audio.duration) return;
+            seek.value = String((audio.currentTime / audio.duration) * 100);
+            time.textContent = `${formatAudioTime(audio.currentTime)} / ${formatAudioTime(audio.duration)}`;
+          });
+          audio.addEventListener("play", () => {
+            toggle.innerHTML = pauseIcon;
+            toggle.setAttribute("aria-label", "Pause preview");
+          });
+          audio.addEventListener("pause", () => {
+            toggle.innerHTML = playIcon;
+            toggle.setAttribute("aria-label", "Play preview");
+          });
+          audio.addEventListener("ended", () => {
+            toggle.innerHTML = playIcon;
+            toggle.setAttribute("aria-label", "Play preview");
+          });
+          toggle.addEventListener("click", () => {
+            if (audio.paused) audio.play().catch(() => {});
+            else audio.pause();
+          });
+          seek.addEventListener("input", () => {
+            if (audio.duration) audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+          });
+
+          meta.append(title, time);
+          body.append(meta, seek);
+          wrap.append(art, toggle, body, audio);
+          playerEmbed.appendChild(wrap);
+
+          isPlayerReady = true;
+          updatePlayerControls();
+          audio.play().catch(() => {});
+          return;
+        }
 
         // Retract old player cleanly while loading the new one in parallel
         if (wasOpen) {
@@ -2948,6 +3158,7 @@
       playerRequestId++;
       playingIndex = null;
       isPlayerReady = false;
+      clearPreviewPlayers();
       updatePlayerControls();
       clearTimeout(stopTimer);
       stopTimer = setTimeout(() => {
