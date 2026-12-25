@@ -867,33 +867,50 @@
       z-index: 2;
     }
 
-    /* Native audio preview player for non-Bandcamp entries */
+    /* Native audio preview player — matches Bandcamp compact iframe (42px, hard corners, no shadow) */
     .preview-player {
       grid-area: 1 / 1;
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      height: 52px;
-      padding: 0 0.75rem 0 0.35rem;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: rgba(17, 16, 15, 0.96);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      gap: 0.55rem;
+      height: 42px;
+      padding: 0 0.65rem 0 0;
+      border-radius: 0;
+      border: 0;
+      background: #111111;
+      box-shadow: none;
       min-width: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out);
+    }
+
+    .preview-player.is-ready {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .preview-player-art-link {
+      display: block;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      line-height: 0;
     }
 
     .preview-player-art {
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
+      width: 42px;
+      height: 42px;
+      border-radius: 0;
       object-fit: cover;
-      flex-shrink: 0;
+      display: block;
       background: #1a1917;
     }
 
     .preview-player-toggle {
-      width: 30px;
-      height: 30px;
+      width: 26px;
+      height: 26px;
       border-radius: 999px;
       background: var(--accent);
       color: var(--bg);
@@ -913,8 +930,8 @@
     }
 
     .preview-player-toggle svg {
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
     }
 
     .preview-player-body {
@@ -3021,14 +3038,30 @@
 
         // Native <audio> preview player for non-Bandcamp entries with previewUrl
         if (previewUrl) {
-          playerEmbed.querySelectorAll("iframe").forEach((el) => el.remove());
+          if (wasOpen) {
+            playerDock.classList.remove("is-active");
+          }
+
           const wrap = document.createElement("div");
           wrap.className = "preview-player";
 
           const art = document.createElement("img");
           art.className = "preview-player-art";
           art.src = resolveActiveUrl(entry.artworkUrl) || "";
-          art.alt = "";
+          art.alt = `${entry.album} cover`;
+
+          const sourceUrl = resolveActiveUrl(entry.listenUrls && entry.listenUrls.appleMusic);
+          let artNode = art;
+          if (sourceUrl) {
+            const artLink = document.createElement("a");
+            artLink.className = "preview-player-art-link";
+            artLink.href = sourceUrl;
+            artLink.target = "_blank";
+            artLink.rel = "noopener noreferrer";
+            artLink.title = `Listen to full track on Apple Music`;
+            artLink.appendChild(art);
+            artNode = artLink;
+          }
 
           const toggle = document.createElement("button");
           toggle.type = "button";
@@ -3094,12 +3127,26 @@
 
           meta.append(title, time);
           body.append(meta, seek);
-          wrap.append(art, toggle, body, audio);
+          wrap.append(artNode, toggle, body, audio);
           playerEmbed.appendChild(wrap);
 
-          isPlayerReady = true;
-          updatePlayerControls();
-          audio.play().catch(() => {});
+          const revealPreview = () => {
+            if (reqId !== playerRequestId || playingIndex === null) {
+              if (reqId !== playerRequestId) wrap.remove();
+              return;
+            }
+            playerEmbed.querySelectorAll("iframe").forEach((el) => el.remove());
+            wrap.classList.add("is-ready");
+            isPlayerReady = true;
+            updatePlayerControls();
+            audio.play().catch(() => {});
+          };
+
+          if (wasOpen) {
+            setTimeout(revealPreview, 190);
+          } else {
+            revealPreview();
+          }
           return;
         }
 
