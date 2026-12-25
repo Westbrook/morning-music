@@ -1,5 +1,71 @@
 [
   {
+    "id": "2026-12-25-jesse-makes-sounds-deck-the-halls",
+    "dateSuggested": "2026-12-25",
+    "track": "Deck the Halls",
+    "duration": "2:49",
+    "artist": "jesse makes sounds",
+    "album": "XMSTBN: A Trombone Christmas EP",
+    "label": "jesse makes sounds (Independent)",
+    "releaseYear": 2024,
+    "releaseDate": "2024-04-15",
+    "recordingDate": "2024",
+    "recordingLocation": "California, United States",
+    "hometown": "Los Angeles, California, United States",
+    "members": [
+      {
+        "name": "Jesse Brandt",
+        "instruments": [
+          "trombone",
+          "electronics",
+          "synthesizers",
+          "production",
+          "improvisation"
+        ],
+        "hometown": "Los Angeles, California, United States"
+      }
+    ],
+    "genres": [
+      "Indietronica",
+      "Holiday",
+      "Experimental Brass",
+      "Electropop",
+      "Alternative Christmas",
+      "Lo-Fi Electronic"
+    ],
+    "instruments": [
+      "Trombone",
+      "Electronics",
+      "Synthesizers",
+      "Beats"
+    ],
+    "sonicTags": [
+      "christmas",
+      "holiday",
+      "xmstbn",
+      "indietronica",
+      "lofi",
+      "brass-electronics",
+      "los-angeles",
+      "deck-the-halls"
+    ],
+    "intro": "A bright, mischievous Christmas Day detour: California producer and trombonist Jesse Brandt (jesse makes sounds) turns classic carols into crunchy indietronica on XMSTBN: A Trombone Christmas EP. Opening track “Deck the Halls” layers warped, playful trombone lines and spontaneous brass flourishes over skewed electronic percussion and warm synth haze.",
+    "whyListen": "Instead of polite brass-choir nostalgia, Brandt lets the trombone bend, bounce, and improvise against crisp electronic textures—unmistakably festive, slightly off-kilter, and built to cut right through standard holiday playlists.",
+    "artworkUrl": "https://f4.bcbits.com/img/a2732087421_16.jpg",
+    "artworkFocalPoint": "50% 50%",
+    "accent": "#d95b5b",
+    "listenUrls": {
+      "bandcamp": "https://jessemakessounds.bandcamp.com/album/xmstbn-a-trombone-christmas-ep",
+      "artistSite": "https://jessebrandtmusic.com/"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "albumId": "529642751",
+      "trackId": "2162039223",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=529642751/size=large/bgcol=111111/linkcol=d95b5b/tracklist=true/artwork=small/track=2162039223/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-24-rennie-carr-birchall-murmuring-music",
     "dateSuggested": "2026-12-24",
     "track": "murmuring music",
