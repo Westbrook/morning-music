@@ -17,6 +17,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/build.mjs --validate-only",
+    "prestart": "npm run build",
+    "start": "python3 -m http.server 8080",
     "test": "node scripts/build.mjs --validate-only"
   }
 }
