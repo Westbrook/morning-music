@@ -1,5 +1,152 @@
 [
   {
+    "id": "2026-12-26-julian-priester-prologue-love-love",
+    "dateSuggested": "2026-12-26",
+    "track": "Prologue - Love, Love",
+    "duration": "19:25",
+    "artist": "Julian Priester Pepo Mtoto",
+    "album": "Love, Love",
+    "catalogNumber": "ECM 1044",
+    "label": "ECM Records",
+    "releaseYear": 1974,
+    "releaseDate": "1974-01-01",
+    "recordingDate": "1973-06-28 / 1973-09-12",
+    "recordingLocation": "Different Fur Music, San Francisco, CA",
+    "hometown": "Chicago, IL / San Francisco, CA",
+    "members": [
+      {
+        "name": "Julian Priester",
+        "instruments": [
+          "trombone",
+          "baritone horn",
+          "post horn",
+          "ARP 2600 synthesizer",
+          "prototype ARP string synthesizer",
+          "percussion"
+        ],
+        "hometown": "Chicago, IL"
+      },
+      {
+        "name": "Patrick Gleeson",
+        "instruments": [
+          "ARP 2600 synthesizer",
+          "ARP Odyssey synthesizer",
+          "Moog III",
+          "Oberheim digital sequencer"
+        ],
+        "hometown": "San Francisco, CA"
+      },
+      {
+        "name": "Hadley Caliman",
+        "instruments": [
+          "flute",
+          "saxophone",
+          "bass clarinet"
+        ],
+        "hometown": "Idyllwild, CA"
+      },
+      {
+        "name": "Bayete Umbra Zindiko (Todd Cochran)",
+        "instruments": [
+          "Fender Rhodes",
+          "piano",
+          "clavinet D-6"
+        ],
+        "hometown": "San Francisco, CA"
+      },
+      {
+        "name": "Mguanda David Johnson",
+        "instruments": [
+          "flute",
+          "soprano saxophone"
+        ],
+        "hometown": "United States"
+      },
+      {
+        "name": "Nyimbo Henry Franklin",
+        "instruments": [
+          "Fender bass",
+          "acoustic bass"
+        ],
+        "hometown": "Los Angeles, CA"
+      },
+      {
+        "name": "Ndugu Leon Chancler",
+        "instruments": [
+          "drums"
+        ],
+        "hometown": "Shreveport, LA"
+      },
+      {
+        "name": "Ron McClure",
+        "instruments": [
+          "Fender bass"
+        ],
+        "hometown": "New Haven, CT"
+      },
+      {
+        "name": "Bill Connors",
+        "instruments": [
+          "electric guitar"
+        ],
+        "hometown": "Los Angeles, CA"
+      },
+      {
+        "name": "Kamau Eric Gravatt",
+        "instruments": [
+          "drums",
+          "congas"
+        ],
+        "hometown": "Philadelphia, PA"
+      }
+    ],
+    "genres": [
+      "Spiritual Jazz",
+      "Fusion",
+      "Electroacoustic Improvisation",
+      "Experimental Brass",
+      "Avant-Garde Jazz"
+    ],
+    "instruments": [
+      "Trombone",
+      "ARP 2600 Synthesizer",
+      "Moog III",
+      "Fender Rhodes",
+      "Electric Guitar",
+      "Bass Clarinet",
+      "Live Electronics"
+    ],
+    "sonicTags": [
+      "ecm",
+      "analog-synthesizers",
+      "space-jazz",
+      "cosmic-groove",
+      "modal-improvisation",
+      "1970s",
+      "san-francisco"
+    ],
+    "intro": "Recorded in San Francisco in 1973 for ECM Records, Julian Priester’s *Love, Love* is a dazzling, under-heard landmark of cosmic brass and early analog synthesis. The nineteen-minute opening suite drifts out of shimmering ARP 2600 clouds and breathy reeds before locking into a cavernous, slow-burn groove anchored by Priester’s elastic trombone.",
+    "whyListen": "It captures a rare crossroads where modal jazz improvisation collides with early Moog and ARP experimentation—never sounding dated or gimmicky, just vast, tactile, and deeply alive.",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/56/73/90/567390de-77a8-079e-0e44-5fc1bac8a593/00602498717738.rgb.jpg/600x600bb.jpg",
+    "artworkFocalPoint": "50% 46%",
+    "accent": "#8cb4c9",
+    "credits": [
+      "Trombones, synthesizers & composition: Julian Priester",
+      "Synthesizers & Oberheim sequencer: Patrick Gleeson",
+      "Producer: Manfred Eicher",
+      "Recorded at Different Fur Music, San Francisco, CA"
+    ],
+    "listenUrls": {
+      "appleMusic": "https://music.apple.com/us/album/prologue-love-love/1443236014?i=1443236018&uo=4"
+    },
+    "embed": {
+      "provider": "apple-music",
+      "trackId": "1443236018",
+      "iframeSrc": "https://embed.music.apple.com/us/album/prologue-love-love/1443236014?i=1443236018&theme=dark",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f6/5a/4b/f65a4ba4-1f3f-6351-345b-f665705ed91b/mzaf_14587864010671712581.plus.aac.p.m4a"
+    }
+  },
+  {
     "id": "2026-12-25-george-lewis-voyager",
     "dateSuggested": "2026-12-25",
     "track": "Voyager",
