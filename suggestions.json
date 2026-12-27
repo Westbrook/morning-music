@@ -1,5 +1,96 @@
 [
   {
+    "id": "2026-12-27-t-on-between-crystal-and-smoke",
+    "dateSuggested": "2026-12-27",
+    "track": "CD 1 - Between Crystal and Smoke",
+    "duration": "15:03",
+    "artist": "T.ON",
+    "album": "plays La Berge | Greenstone | Pluta | Wooley",
+    "label": "Impakt Records",
+    "releaseYear": 2022,
+    "releaseDate": "2022-03-20",
+    "recordingDate": "2021-07",
+    "recordingLocation": "Cologne & North Rhine-Westphalia churches, Germany",
+    "hometown": "Cologne, Germany",
+    "members": [
+      {
+        "name": "Matthias Muche",
+        "instruments": [
+          "trombone"
+        ],
+        "hometown": "Cologne, Germany"
+      },
+      {
+        "name": "Constantin Herzog",
+        "instruments": [
+          "double bass"
+        ],
+        "hometown": "Cologne, Germany"
+      },
+      {
+        "name": "Etienne Nillesen",
+        "instruments": [
+          "extended snare drum"
+        ],
+        "hometown": "Cologne, Germany"
+      },
+      {
+        "name": "Sam Pluta",
+        "instruments": [
+          "composition",
+          "fixed media",
+          "electronics"
+        ],
+        "hometown": "New York City, NY / Chicago, IL"
+      }
+    ],
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Experimental Brass",
+      "Contemporary Classical",
+      "Free Improvisation",
+      "Sound Art"
+    ],
+    "instruments": [
+      "Trombone",
+      "Double Bass",
+      "Extended Snare Drum",
+      "Fixed Media",
+      "Electronics"
+    ],
+    "sonicTags": [
+      "cologne",
+      "church-acoustics",
+      "microtonal",
+      "spatial-resonance",
+      "improvisation",
+      "electroacoustic",
+      "sam-pluta"
+    ],
+    "intro": "Recorded in reverberant churches across Cologne and North Rhine-Westphalia, T.ON—trombonist Matthias Muche, double bassist Constantin Herzog, and extended snare drummer Etienne Nillesen—collaborates with composer and electronics artist Sam Pluta on *Between Crystal and Smoke*. Over fifteen patient, suspended minutes, fixed-media electronics fuse with acoustic friction and soaring brass resonance.",
+    "whyListen": "It blurs the boundary between instrument, tape, and architecture: Muche’s trombone blooms into the room’s cavernous decay alongside glistening electronic textures, bowed bass harmonics, and tactile snare detail—all streamable in full.",
+    "artworkUrl": "https://f4.bcbits.com/img/a0603588972_10.jpg",
+    "artworkFocalPoint": "50% 50%",
+    "accent": "#c8b8a6",
+    "credits": [
+      "Composition & fixed media: Sam Pluta",
+      "Trombone: Matthias Muche",
+      "Double bass: Constantin Herzog",
+      "Extended snare drum: Etienne Nillesen",
+      "Recorded July 2021 & mixed December 2021 by Stefan Deistler",
+      "Mastered January 2022 by Giuseppe Ielasi"
+    ],
+    "listenUrls": {
+      "bandcamp": "https://impakt-koeln.bandcamp.com/track/cd-1-between-crystal-and-smoke",
+      "artistSite": "https://www.matthiasmuche.com"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "trackId": "587849693",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=453107600/size=large/bgcol=0a0908/linkcol=c8b8a6/tracklist=false/artwork=small/track=587849693/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-26-julian-priester-prologue-love-love",
     "dateSuggested": "2026-12-26",
     "track": "Prologue - Love, Love",
