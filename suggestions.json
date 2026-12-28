@@ -1,5 +1,100 @@
 [
   {
+    "id": "2026-12-28-berndt-schmidt-gecko-lazzaro",
+    "dateSuggested": "2026-12-28",
+    "track": "Gecko Lazzaro",
+    "duration": "6:18",
+    "artist": "M.C. Schmidt & John Berndt",
+    "album": "Cloud Machines",
+    "label": "Thrill Jockey",
+    "releaseYear": 2026,
+    "releaseDate": "2026-06-12",
+    "recordingDate": "2020s",
+    "recordingLocation": "Baltimore, MD",
+    "hometown": "Baltimore, MD",
+    "members": [
+      {
+        "name": "M.C. Schmidt",
+        "instruments": [
+          "V-Synth",
+          "noise gates",
+          "resonator delays",
+          "TC Helicon choir"
+        ],
+        "hometown": "Baltimore, MD"
+      },
+      {
+        "name": "John Berndt",
+        "instruments": [
+          "Rhythm Prism (bass, bodhran, drum kit, Sdrassi organ)",
+          "V-Synth"
+        ],
+        "hometown": "Baltimore, MD"
+      },
+      {
+        "name": "Patrick Crossland",
+        "instruments": [
+          "trombones"
+        ],
+        "hometown": "Baltimore, MD"
+      },
+      {
+        "name": "Owen Gardner",
+        "instruments": [
+          "guitar"
+        ],
+        "hometown": "Baltimore, MD"
+      }
+    ],
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Experimental Electronic",
+      "Avant-Garde Jazz",
+      "Psychedelic Groove",
+      "Experimental Brass"
+    ],
+    "instruments": [
+      "Trombone",
+      "V-Synth",
+      "Resonator Delays",
+      "Noise Gates",
+      "Guitar",
+      "Bass",
+      "Drum Kit",
+      "Bodhran",
+      "Sdrassi Organ"
+    ],
+    "sonicTags": [
+      "baltimore",
+      "thrill-jockey",
+      "matmos",
+      "high-zero",
+      "electroacoustic",
+      "slow-burn-groove",
+      "live-processing"
+    ],
+    "intro": "Drawn from *Cloud Machines*—a long-gestating collaboration between M.C. Schmidt (of Matmos) and Baltimore experimentalist John Berndt—*Gecko Lazzaro* locks sinuous bass and percussive pulse into a humid, neon-lit electronic maze. Patrick Crossland’s multi-tracked trombones slice through resonator delays and gated synth textures before Owen Gardner’s scorched guitar breaks the surface.",
+    "whyListen": "Instead of treating electronics as distant backdrop, the track weaves trombone, organ, bodhran, and digital choir into one lunging, unpredictable organism—equal parts playful funk, free-improv friction, and sci-fi brass.",
+    "artworkUrl": "https://f4.bcbits.com/img/a2792224700_10.jpg",
+    "artworkFocalPoint": "50% 45%",
+    "accent": "#e5c158",
+    "credits": [
+      "V-Synth, noise gates, resonator delays & TC Helicon choir: M.C. Schmidt",
+      "Rhythm Prism (bass, bodhran, drum kit, Sdrassi Organ) & V-Synth: John Berndt",
+      "Trombones: Patrick Crossland",
+      "Guitar: Owen Gardner"
+    ],
+    "listenUrls": {
+      "bandcamp": "https://matmos.bandcamp.com/track/gecko-lazzaro",
+      "appleMusic": "https://music.apple.com/us/album/gecko-lazzaro/1877982895?i=1877983534&uo=4"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "trackId": "1950337874",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=2707655629/size=large/bgcol=0a0908/linkcol=e5c158/tracklist=false/artwork=small/track=1950337874/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-27-t-on-between-crystal-and-smoke",
     "dateSuggested": "2026-12-27",
     "track": "CD 1 - Between Crystal and Smoke",
