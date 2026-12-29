@@ -1,5 +1,82 @@
 [
   {
+    "id": "2026-12-29-colin-babcock-concrete",
+    "dateSuggested": "2026-12-29",
+    "track": "Concrete",
+    "duration": "8:08",
+    "artist": "Colin Babcock",
+    "album": "Concrete",
+    "label": "Very Much Recordings",
+    "releaseYear": 2024,
+    "releaseDate": "2024-04-15",
+    "recordingDate": "2020s",
+    "recordingLocation": "New York, NY",
+    "hometown": "New York, NY",
+    "members": [
+      {
+        "name": "Colin Babcock",
+        "instruments": [
+          "trombone",
+          "electronics",
+          "ARP 2600",
+          "Ableton Live"
+        ],
+        "hometown": "New York, NY"
+      },
+      {
+        "name": "Bryan Cowan",
+        "instruments": [
+          "woodwinds",
+          "mixing",
+          "mastering"
+        ],
+        "hometown": "New York, NY"
+      }
+    ],
+    "genres": [
+      "Electroacoustic Improvisation",
+      "Experimental Brass",
+      "Avant-Garde Jazz",
+      "Ambient Electronic",
+      "Contemporary Classical"
+    ],
+    "instruments": [
+      "Trombone",
+      "ARP 2600",
+      "Ableton Live",
+      "Electronics",
+      "Woodwinds"
+    ],
+    "sonicTags": [
+      "new-york",
+      "very-much-recordings",
+      "arp-2600",
+      "live-looping",
+      "electroacoustic",
+      "nocturnal",
+      "slow-burn"
+    ],
+    "intro": "The title track from New York trombonist and composer Colin Babcock’s 2024 album *Concrete* (Very Much Recordings, VMR031) pairs resonant acoustic trombone with ARP 2600 synthesis and Ableton Live processing. Over eight unhurried minutes, brass tones drift through layered woodwind textures and shadowed electronic space like headlights streaking past after midnight.",
+    "whyListen": "Babcock balances jazz-informed improvisational phrasing with the tactile patience of modular synthesis—letting raw trombone breath and analog oscillator warmth dissolve into one another without losing the human pulse at the center.",
+    "artworkUrl": "https://f4.bcbits.com/img/a1210366634_10.jpg",
+    "artworkFocalPoint": "50% 42%",
+    "accent": "#f28c28",
+    "credits": [
+      "Trombone, electronics & composition: Colin Babcock",
+      "Woodwinds, mixing & mastering: Bryan Cowan",
+      "Label: Very Much Recordings (VMR031)"
+    ],
+    "listenUrls": {
+      "bandcamp": "https://colinbabcock.bandcamp.com/track/concrete",
+      "appleMusic": "https://music.apple.com/us/album/concrete/1739283199?i=1739283202&uo=4"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "trackId": "3933441767",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=2791800693/size=large/bgcol=0a0908/linkcol=f28c28/tracklist=false/artwork=small/track=3933441767/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-28-berndt-schmidt-gecko-lazzaro",
     "dateSuggested": "2026-12-28",
     "track": "Gecko Lazzaro",
