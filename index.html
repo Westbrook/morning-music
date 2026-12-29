@@ -510,8 +510,23 @@ playerEmbed.innerHTML = "";
 }
 }, 240);
 }
+function renderInlineEmphasis(el, text) {
+el.textContent = "";
+if (!text) return;
+const parts = String(text).split(/(\*[^*]+\*)/g);
+parts.forEach((part) => {
+if (!part) return;
+if (part.length > 2 && part.startsWith("*") && part.endsWith("*")) {
+const em = document.createElement("em");
+em.textContent = part.slice(1, -1);
+el.appendChild(em);
+} else {
+el.appendChild(document.createTextNode(part));
+}
+});
+}
 function renderEntryNotes(entry) {
-notesWhy.textContent = entry.whyListen || "";
+renderInlineEmphasis(notesWhy, entry.whyListen);
 notesMembers.innerHTML = "";
 (entry.members || []).forEach((member) => {
 const li = document.createElement("li");
@@ -541,7 +556,7 @@ heroArtist.appendChild(document.createTextNode(` (${entry.releaseYear})`));
 function applyEntryContent(entry) {
 heroTitle.textContent = entry.track;
 renderHeroArtist(entry);
-heroNote.textContent = entry.intro || "";
+renderInlineEmphasis(heroNote, entry.intro);
 const bandcampHref = resolveActiveUrl(entry.listenUrls && entry.listenUrls.bandcamp);
 const appleMusicHref = resolveActiveUrl(entry.listenUrls && entry.listenUrls.appleMusic);
 if (bandcampHref) {
