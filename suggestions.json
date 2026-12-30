@@ -1,5 +1,116 @@
 [
   {
+    "id": "2026-12-30-alex-paxton-ilolli-pop-2lolli-pop",
+    "dateSuggested": "2026-12-30",
+    "track": "ilolli-pop, 2lolli-pop",
+    "duration": "6:13",
+    "artist": "Alex Paxton",
+    "album": "ilolli-pop",
+    "label": "Nonclassical",
+    "releaseYear": 2022,
+    "releaseDate": "2022-10-06",
+    "recordingDate": "2020s",
+    "recordingLocation": "London, UK",
+    "hometown": "London, UK",
+    "members": [
+      {
+        "name": "Alex Paxton",
+        "instruments": [
+          "solo trombone",
+          "composition",
+          "electronics"
+        ],
+        "hometown": "London, UK"
+      },
+      {
+        "name": "Benny Vernon",
+        "instruments": [
+          "trombone"
+        ],
+        "hometown": "London, UK"
+      },
+      {
+        "name": "Richard Blake",
+        "instruments": [
+          "trumpet"
+        ],
+        "hometown": "London, UK"
+      },
+      {
+        "name": "Zoë Tweed",
+        "instruments": [
+          "French horn"
+        ],
+        "hometown": "London, UK"
+      },
+      {
+        "name": "Beibei Wang",
+        "instruments": [
+          "percussion"
+        ],
+        "hometown": "London, UK"
+      },
+      {
+        "name": "Joy Boole",
+        "instruments": [
+          "keyboard"
+        ],
+        "hometown": "London, UK"
+      },
+      {
+        "name": "Lloyd Coleman",
+        "instruments": [
+          "keyboard"
+        ],
+        "hometown": "London, UK"
+      }
+    ],
+    "genres": [
+      "Avant-Garde Jazz",
+      "Contemporary Classical",
+      "Electroacoustic Improvisation",
+      "Experimental Brass",
+      "Maximalist"
+    ],
+    "instruments": [
+      "Trombone",
+      "Electronics",
+      "Keyboards",
+      "Percussion",
+      "Brass",
+      "Woodwinds",
+      "Strings"
+    ],
+    "sonicTags": [
+      "london",
+      "nonclassical",
+      "maximalist",
+      "free-improvisation",
+      "electroacoustic",
+      "hyperactive",
+      "technicolor"
+    ],
+    "intro": "From UK composer and trombonist Alex Paxton’s *ilolli-pop* (Nonclassical, NONCLSS054), *2lolli-pop* crashes free-improvised solo trombone headlong into a technicolor chamber ensemble, glitching electronic keyboards, and jagged brass fanfares. Across six breathless minutes, the piece flips between cartoon-rollercoaster chaos, luminous harmonic swells, and sudden pockets of raw breath.",
+    "whyListen": "Paxton treats the boundary between intricate chamber writing and feral trombone improvisation as a springboard—delivering a joyous, unhinged burst of energy where precision and abandon amplify each other.",
+    "artworkUrl": "https://f4.bcbits.com/img/a0224563294_10.jpg",
+    "artworkFocalPoint": "50% 45%",
+    "accent": "#ff6b9d",
+    "credits": [
+      "Solo trombone & composition: Alex Paxton",
+      "Ensemble: Dreammusics Ensemble (Benny Vernon, Richard Blake, Zoë Tweed, Beibei Wang, Joy Boole, Lloyd Coleman & strings/woodwinds)",
+      "Label: Nonclassical (NONCLSS054)"
+    ],
+    "listenUrls": {
+      "bandcamp": "https://alexpaxton.bandcamp.com/track/ilolli-pop-2lolli-pop",
+      "appleMusic": "https://music.apple.com/us/album/ilolli-pop-2lolli-pop/1639666269?i=1639666271&uo=4"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "trackId": "2044854992",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=2779166097/size=large/bgcol=0a0908/linkcol=ff6b9d/tracklist=false/artwork=small/track=2044854992/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-29-colin-babcock-concrete",
     "dateSuggested": "2026-12-29",
     "track": "Concrete",
