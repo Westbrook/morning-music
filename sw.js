@@ -1,4 +1,4 @@
-const SHELL_CACHE = "morning-music-shell-88b5c602";
+const SHELL_CACHE = "morning-music-shell-0ffd0710";
 const ART_CACHE = "morning-music-art-v1";
 const MAX_ART_ENTRIES = 50;
 const SHELL_ASSETS = [

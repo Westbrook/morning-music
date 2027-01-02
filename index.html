@@ -1131,4 +1131,124 @@ showUpdateToast(installing);
 })
 .catch(() => {});
 });
-}</script></body></html>
+}
+(function registerWebMCPTools() {
+const mc = document.modelContext || navigator.modelContext;
+if (!mc || typeof mc.registerTool !== "function") return;
+const norm = (v) => String(v || "").trim().toLowerCase();
+const summarize = (e) => ({
+id: e.id,
+dateSuggested: e.dateSuggested,
+artist: e.artist,
+track: e.track,
+album: e.album,
+label: e.label,
+releaseYear: e.releaseYear,
+duration: e.duration,
+genres: e.genres || [],
+instruments: e.instruments || [],
+sonicTags: e.sonicTags || [],
+listenUrls: e.listenUrls || {}
+});
+const ensureLoaded = async () => {
+if (!entries.length) {
+const loaded = await loadEntryIndex();
+if (Array.isArray(loaded) && loaded.length) entries = loaded;
+}
+return entries;
+};
+const tools = [
+{
+name: "search_archive",
+title: "Search Archive",
+description: "Search and filter the morning-music archive of trombone, electronics, and improvisation suggestions.",
+readOnlyHint: true,
+inputSchema: {
+type: "object",
+properties: {
+query: { type: "string", description: "Free-text search across artist, track, album, label, genres, instruments, and tags." },
+genre: { type: "string", description: "Filter by genre (case-insensitive substring match)." },
+instrument: { type: "string", description: "Filter by instrument (case-insensitive substring match)." },
+tag: { type: "string", description: "Filter by sonic tag (case-insensitive substring match)." },
+year: { type: "number", description: "Filter by releaseYear." },
+limit: { type: "number", description: "Maximum number of results to return (default 10, max 50)." }
+}
+},
+execute: async (input = {}) => {
+const list = await ensureLoaded();
+const q = norm(input.query);
+const g = norm(input.genre);
+const inst = norm(input.instrument);
+const tag = norm(input.tag);
+const yr = typeof input.year === "number" ? input.year : null;
+const limit = Math.min(Math.max(Number(input.limit) || 10, 1), 50);
+const matches = list.filter((e) => {
+if (yr !== null && e.releaseYear !== yr) return false;
+if (g && !(e.genres || []).some((x) => norm(x).includes(g))) return false;
+if (inst && !(e.instruments || []).some((x) => norm(x).includes(inst))) return false;
+if (tag && !(e.sonicTags || []).some((x) => norm(x).includes(tag))) return false;
+if (q) {
+const hay = [
+e.artist, e.track, e.album, e.label, e.hometown,
+e.recordingLocation, ...(e.genres || []),
+...(e.instruments || []), ...(e.sonicTags || [])
+].map(norm).join(" ");
+if (!hay.includes(q)) return false;
+}
+return true;
+});
+return JSON.stringify({
+totalMatches: matches.length,
+returned: Math.min(matches.length, limit),
+results: matches.slice(0, limit).map(summarize)
+});
+}
+},
+{
+name: "get_entry",
+title: "Get Archive Entry",
+description: "Retrieve the full details for a single archive entry by its id.",
+readOnlyHint: true,
+inputSchema: {
+type: "object",
+properties: {
+id: { type: "string", description: "The entry id returned by search_archive." }
+},
+required: ["id"]
+},
+execute: async (input = {}) => {
+const list = await ensureLoaded();
+const id = String(input.id || "").trim();
+const entry = list.find((e) => e.id === id);
+if (!entry) return JSON.stringify({ error: `Entry not found: ${id}` });
+const detail = await ensureEntryDetail(entry);
+return JSON.stringify(detail || entry);
+}
+},
+{
+name: "list_filters",
+title: "List Archive Filters",
+description: "Return available genres, instruments, and sonic tags in the archive for filtering.",
+readOnlyHint: true,
+inputSchema: {
+type: "object",
+properties: {}
+},
+execute: async () => {
+const list = await ensureLoaded();
+const uniq = (key) => [...new Set(list.flatMap((e) => e[key] || []))].sort((a, b) => a.localeCompare(b));
+return JSON.stringify({
+totalRecords: list.length,
+genres: uniq("genres"),
+instruments: uniq("instruments"),
+sonicTags: uniq("sonicTags")
+});
+}
+}
+];
+tools.forEach((tool) => {
+try {
+Promise.resolve(mc.registerTool(tool)).catch(() => {});
+} catch (_) {}
+});
+})();</script></body></html>
