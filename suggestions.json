@@ -1,5 +1,117 @@
 [
   {
+    "id": "2027-01-01-naomi-moon-siegel-shatter-it",
+    "dateSuggested": "2027-01-01",
+    "track": "III. Shatter It - Shatter The Glass Sanctuary Suite",
+    "duration": "6:17",
+    "artist": "Naomi Moon Siegel",
+    "album": "Shatter The Glass Sanctuary",
+    "label": "Self-released (Naomi Moon Siegel)",
+    "releaseYear": 2024,
+    "releaseDate": "2024-11-08",
+    "recordingDate": "2023-04-29 to 2023-04-30",
+    "recordingLocation": "Studio Litho, Seattle, WA",
+    "hometown": "Missoula, MT",
+    "members": [
+      {
+        "name": "Naomi Moon Siegel",
+        "instruments": [
+          "trombone",
+          "composition"
+        ],
+        "hometown": "Missoula, MT"
+      },
+      {
+        "name": "Ray Larsen",
+        "instruments": [
+          "trumpet"
+        ],
+        "hometown": "Seattle, WA"
+      },
+      {
+        "name": "Marina Albero",
+        "instruments": [
+          "piano"
+        ],
+        "hometown": "Seattle, WA"
+      },
+      {
+        "name": "Andy Coe",
+        "instruments": [
+          "electric guitar",
+          "electronics"
+        ],
+        "hometown": "Seattle, WA"
+      },
+      {
+        "name": "Kelsey Mines",
+        "instruments": [
+          "bass"
+        ],
+        "hometown": "Seattle, WA"
+      },
+      {
+        "name": "Christopher Icasiano",
+        "instruments": [
+          "drums"
+        ],
+        "hometown": "Seattle, WA"
+      }
+    ],
+    "genres": [
+      "Avant-Garde Jazz",
+      "Experimental Jazz",
+      "Chamber Jazz",
+      "Improvised Music",
+      "Indie Jazz"
+    ],
+    "instruments": [
+      "Trombone",
+      "Trumpet",
+      "Piano",
+      "Electric Guitar",
+      "Electronics",
+      "Bass",
+      "Drums"
+    ],
+    "sonicTags": [
+      "missoula",
+      "seattle",
+      "cathartic",
+      "chamber-jazz",
+      "brass-improvisation",
+      "electric-texture",
+      "studio-litho"
+    ],
+    "intro": "Closing out Naomi Moon Siegel’s *Shatter The Glass Sanctuary* suite, *III. Shatter It* turns Montana-born solitude into collective release. Siegel’s raw, vocal trombone locks in with Ray Larsen’s trumpet over Marina Albero’s shimmering piano, Andy Coe’s electric guitar textures, and the elastic pulse of Kelsey Mines and Christopher Icasiano.",
+    "whyListen": "Siegel balances sculptural composition with fearless, physical improvisation—letting breath, brass overtones, and electric grit build slowly before breaking wide open into a deeply human climax.",
+    "artworkUrl": "https://f4.bcbits.com/img/a3605653833_10.jpg",
+    "artworkFocalPoint": "50% 45%",
+    "accent": "#e8a87c",
+    "credits": [
+      "Trombone & compositions: Naomi Moon Siegel",
+      "Trumpet: Ray Larsen",
+      "Piano: Marina Albero",
+      "Electric guitar: Andy Coe",
+      "Bass: Kelsey Mines",
+      "Drums: Christopher Icasiano",
+      "Produced by Allison Miller and Naomi Moon Siegel",
+      "Recorded by Floyd Reitsma at Studio Litho, Seattle, WA (April 29–30, 2023)",
+      "Mixed by Todd Sickafoose at Earycanal",
+      "Mastered by Nick Lloyd at Firehouse 12",
+      "Artwork by Ashe Walker; photo by Rio Chantel; design by Dylan Marcus McConnell"
+    ],
+    "listenUrls": {
+      "bandcamp": "https://naomimoonsiegel.bandcamp.com/track/iii-shatter-it-shatter-the-glass-sanctuary-suite",
+      "appleMusic": "https://music.apple.com/us/album/iii-shatter-it-shatter-the-glass-sanctuary-suite-feat/1768342645?i=1768342759&uo=4"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "trackId": "1834603397",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=781969110/size=large/bgcol=0a0908/linkcol=e8a87c/tracklist=false/artwork=small/track=1834603397/transparent=true/"
+    }
+  },
+  {
     "id": "2026-12-30-alex-paxton-ilolli-pop-2lolli-pop",
     "dateSuggested": "2026-12-30",
     "track": "ilolli-pop, 2lolli-pop",
