@@ -1,5 +1,69 @@
 [
   {
+    "id": "2027-01-02-rosie-turton-wandering-wondering",
+    "dateSuggested": "2027-01-02",
+    "track": "wandering wondering",
+    "duration": "5:32",
+    "artist": "Rosie Turton",
+    "album": "Wandering Wondering",
+    "label": "Self-released (Rosie Turton)",
+    "releaseYear": 2023,
+    "releaseDate": "2023-08-04",
+    "recordingDate": "2023",
+    "recordingLocation": "London, UK",
+    "hometown": "London, UK",
+    "members": [
+      {
+        "name": "Rosie Turton",
+        "instruments": [
+          "trombone",
+          "modular synthesizer",
+          "composition",
+          "production"
+        ],
+        "hometown": "London, UK"
+      }
+    ],
+    "genres": [
+      "Ambient Jazz",
+      "Experimental Ambient",
+      "Improvised Music",
+      "Electroacoustic",
+      "UK Jazz",
+      "Nu-Jazz"
+    ],
+    "instruments": [
+      "Trombone",
+      "Modular Synthesizer",
+      "Electronics"
+    ],
+    "sonicTags": [
+      "london",
+      "ambient-trombone",
+      "modular-synth",
+      "nature-inspired",
+      "meditative",
+      "deep-listening",
+      "improvised"
+    ],
+    "intro": "Closing her self-produced EP *Wandering Wondering*, London trombonist and modular synthesist Rosie Turton sets long, breath-warmed horn lines adrift across rippling analog pulses. The piece feels like standing at the edge of a quiet pond—unhurried, observant, and gently alive with shifting natural detail.",
+    "whyListen": "Rather than treating electronics as heavy processing, Turton lets her modular rig breathe alongside her trombone as an equal improvisational partner, turning simple melodic gestures into a luminous, deeply restorative soundscape.",
+    "artworkUrl": "https://f4.bcbits.com/img/a3277403172_10.jpg",
+    "artworkFocalPoint": "65% 50%",
+    "accent": "#a8c27a",
+    "credits": [
+      "Trombone, modular synthesizer, composition, production, mixing & mastering: Rosie Turton"
+    ],
+    "listenUrls": {
+      "bandcamp": "https://rosieturton.bandcamp.com/track/wandering-wondering"
+    },
+    "embed": {
+      "provider": "bandcamp",
+      "trackId": "3717319176",
+      "iframeSrc": "https://bandcamp.com/EmbeddedPlayer/album=106476640/size=large/bgcol=0a0908/linkcol=a8c27a/tracklist=false/artwork=small/track=3717319176/transparent=true/"
+    }
+  },
+  {
     "id": "2027-01-01-naomi-moon-siegel-shatter-it",
     "dateSuggested": "2027-01-01",
     "track": "III. Shatter It - Shatter The Glass Sanctuary Suite",
@@ -2735,12 +2799,22 @@
     "members": [
       {
         "name": "Henrik Munkeby Nørstebø",
-        "instruments": ["trombone", "close amplification", "extended techniques", "analog electronics"],
+        "instruments": [
+          "trombone",
+          "close amplification",
+          "extended techniques",
+          "analog electronics"
+        ],
         "hometown": "Trondheim, Norway / Berlin, Germany"
       },
       {
         "name": "Audrey Chen",
-        "instruments": ["voice", "close amplification", "extended vocal techniques", "analog electronics"],
+        "instruments": [
+          "voice",
+          "close amplification",
+          "extended vocal techniques",
+          "analog electronics"
+        ],
         "hometown": "Chicago, IL / Berlin, Germany"
       }
     ],
@@ -2800,12 +2874,21 @@
     "members": [
       {
         "name": "Mattie Barbier",
-        "instruments": ["trombone", "extended techniques", "electronics"],
+        "instruments": [
+          "trombone",
+          "extended techniques",
+          "electronics"
+        ],
         "hometown": "Los Angeles, CA"
       },
       {
         "name": "Weston Olencki",
-        "instruments": ["trombone", "preparations", "electronics", "synthesis"],
+        "instruments": [
+          "trombone",
+          "preparations",
+          "electronics",
+          "synthesis"
+        ],
         "hometown": "Berlin, Germany"
       }
     ],
